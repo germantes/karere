@@ -535,4 +535,63 @@ function countShow(sandbox) {
   assert.equal(ctx.chatWindow.style._.position, "");
 }
 
+// WhatsApp replaces #main after the row click, often on a later turn, and
+// re-renders the row as selected. Neither may slide the list back over the chat.
+function swapMain(ctx) {
+  const old = ctx.doc.getElementById("main");
+  if (old) old.remove();
+  ctx.sandbox.backupBackButton();
+  ctx.sandbox.karereOnLeftPanelMutation();
+  const main = ctx.el("div", { id: "main" }, ctx.chatWindow);
+  const header = ctx.el("header", null, main);
+  ctx.el("span", null, header).textContent = "opened";
+  ctx.sandbox.backupBackButton();
+  ctx.sandbox.karereOnLeftPanelMutation();
+  return main;
+}
+
+{
+  calls.show = 0;
+  const ctx = createDom();
+  countShow(ctx.sandbox);
+  const stale = ctx.el("div", { id: "main" }, ctx.chatWindow);
+  ctx.el("header", null, stale);
+  ctx.fire(ctx.archivedBtn, "click");
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  const grid = ctx.panel.querySelector('[role="grid"]') || ctx.el("div", { role: "grid" }, ctx.panel);
+  const row = ctx.el("div", { role: "row", id: "lc" }, grid);
+  const cell = ctx.el("div", { role: "gridcell" }, row);
+  cell.setAttribute("aria-selected", "false");
+  ctx.fire(row, "mousedown");
+  cell.setAttribute("aria-selected", "true");
+  ctx.sandbox.karereOnLeftPanelMutation();
+  ctx.fire(row, "click");
+  ctx.flushRaf();
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)", "archived row click must slide the chat in");
+  assert.equal(ctx.chatWindow.style._.left, "0");
+  swapMain(ctx);
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)", "#main swap must not restore the archived list");
+  assert.equal(ctx.chatWindow.style._.position, "absolute");
+  ctx.sandbox.showchatlist();
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  assert.equal(ctx.sandbox.karereArchivedListActive, true);
+  assert.equal(ctx.doc.querySelector("header").style._.display, "none");
+}
+
+{
+  calls.show = 0;
+  const ctx = createDom();
+  countShow(ctx.sandbox);
+  ctx.fire(ctx.row, "mousedown");
+  ctx.fire(ctx.row, "click");
+  ctx.flushRaf();
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)", "a main-list chat must still open");
+  swapMain(ctx);
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)", "#main swap must not restore the main list");
+  ctx.sandbox.showchatlist();
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  assert.equal(ctx.sandbox.karereArchivedListActive, false);
+  assert.equal(ctx.chatWindow.style._.position, "");
+}
+
 console.log("mobile_archived: ok");

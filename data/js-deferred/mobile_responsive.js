@@ -537,6 +537,7 @@ function showchatlist(){
   // own header control, or ours) returns to the main chat list.
   var restoreArchived = karereChatOpenedFromArchived;
   karereChatOpenedFromArchived = false;
+  karereChatWanted = false;
   karereUncoverChat();
 
   if (restoreArchived) {
@@ -572,6 +573,7 @@ function showchatWindow(){
   // must not slide that stale chat over the list.
   if (karereShowingChat || karereSuppressChatOpen) return;
   if (karereArchivedListActive && !karereOpeningArchivedChat) return;
+  karereChatWanted = true;
   karereShowingChat = true;
   try {
   karereBackButtonAttempts = 0;
@@ -675,10 +677,12 @@ function backupBackButton()
     }
     else karereBackButtonAttempts = 0;
  }
- else
+ else if (!karereChatWanted)
  {
     // Slid off-screen without a conversation (archived list/overlay). Put the
-    // list back once; showchatWindow() is what had hidden it.
+    // list back once; showchatWindow() is what had hidden it. A chat the user
+    // just opened is not this case: WhatsApp removes #main and mounts the new
+    // one a moment later, and sliding back here hides that chat.
     karereRestoringList = true;
     try { showchatlist(); }
     finally { karereRestoringList = false; }
@@ -971,6 +975,9 @@ var karereArchivedListActive = false;
 var karereOpeningArchivedChat = false;
 // Set while Back from the archived list returns to the main list.
 var karereSuppressChatOpen = false;
+// showchatWindow() ran because the user opened a chat. WhatsApp then replaces
+// #main asynchronously; that gap must not be treated as "slide back to the list".
+var karereChatWanted = false;
 
 function karereHasArchiveIcon(root) {
   if (!root || !root.querySelectorAll) return false;
@@ -1026,11 +1033,13 @@ function karereUncoverChat() {
 }
 
 function karerePresentArchivedList() {
+  // A row click re-renders this pane (selection) and then replaces #main.
+  // Pulling the list back on that mutation is what left the chat hidden.
+  if (karereChatWanted || karereOpeningArchivedChat) return;
   // Same full-bleed treatment as the main chat list: the nav rail stays hidden
   // and the list uses the whole window. toggleLeftMenu() is the Settings path
   // and would show the rail with the list at 85% width.
   karereArchivedListActive = true;
-  karereOpeningArchivedChat = false;
   try { if (My.leftMenu()) My.leftMenu().style.display = "none"; } catch (e) { /* safe */ }
   setMenuButtonState(false);
   try {
@@ -1074,6 +1083,7 @@ function karereShowMainList() {
   karereArchivedListActive = false;
   karereChatOpenedFromArchived = false;
   karereOpeningArchivedChat = false;
+  karereChatWanted = false;
   karereUncoverChat();
   try { if (My.leftMenu()) My.leftMenu().style.display = "none"; } catch (e) { /* safe */ }
   setMenuButtonState(false);
@@ -1108,6 +1118,7 @@ function karerePanelLooksArchived() {
 }
 
 function karereOnLeftPanelMutation() {
+  if (karereChatWanted || karereOpeningArchivedChat) return;
   var list = null;
   var menu = null;
   try { list = My.chatList(); menu = My.leftMenu(); } catch (e) { return; }
