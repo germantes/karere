@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Archived chats freeze the narrow layout**: below 768 px, opening Archived or an archived chat ran `showchatWindow()` and then blurred the composer. WhatsApp put focus back, the focus handler called `showchatWindow()` again, and that loop never returned. The archived list is not a conversation, so it stays on screen, archived chats still open, and Back returns to the list it came from.
+
 ## [4.6.4] - 2026-11-27
 
 ### Added

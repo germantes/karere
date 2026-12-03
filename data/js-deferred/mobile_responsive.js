@@ -93,7 +93,16 @@ const My= {
   smileyPanel: () => document.querySelector('#expressions-panel-container > :first-child > :first-child'),
   
   newChatButton: () => document.querySelector('[data-icon="new-chat-outline"]').parentElement.parentElement,
-  archivedChatButton: () => document.querySelector('#pane-side').childNodes[0], 
+  // The archived entry sits above the conversation grid. childNodes[0] is often a
+  // text node, and the grid itself must not be treated as the archived control.
+  archivedChatButton: () => {
+    var pane = document.querySelector('#pane-side');
+    if (!pane) return null;
+    var first = pane.firstElementChild;
+    if (!first || first.getAttribute('role') === 'grid') return null;
+    if (first.querySelector('[role="grid"]')) return null;
+    return first;
+  }, 
   
   //Landing elements (Only present temporarilly while whatsapp is loading)
   landingWrapper: () => document.querySelector('.landing-wrapper'),
@@ -351,6 +360,7 @@ document.addEventListener('keydown', (e) => {
     }
     
     backupBackButton()
+    karereEnsureArchivedBack()
     
   });
   // Observe the whole body
@@ -396,7 +406,7 @@ document.addEventListener("mousedown", (event) => {
    // Important section: Handle navigation towards chatWindow
    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   //----------------------------------------------------------------------------------  
-  if (My.isElementInChatlist(event.target))
+  if (My.isElementInChatlist(event.target) && !karereIsArchivedListTarget(event.target))
     requestAnimationFrame(() => {
      showchatWindow();
     })
@@ -406,7 +416,7 @@ window.addEventListener("click", function() {
   //Register Last clicked element
   lastClickEl=event.target;  
   
-  if (My.isElementInChatlist(lastClickEl) && My.chatList().style.transform != "translateX(-100%)" )
+  if (My.isElementInChatlist(lastClickEl) && !karereIsArchivedListTarget(lastClickEl) && My.chatList().style.transform != "translateX(-100%)" )
   {
     showchatWindow();
   }
@@ -447,6 +457,15 @@ window.addEventListener("click", function() {
 
 function calculateSecondaryChatWindowOpen()
 {
+  // KARERE: showchatWindow() blurs the composer, and WhatsApp focuses it again.
+  // While a chat is already on screen — or while showchatWindow is still on the
+  // stack — calling it from this focus path loops forever (archived overlay).
+  if (karereShowingChat) return;
+  try {
+    if (My.chatList() && My.chatList().style.transform == "translateX(-100%)") return;
+  } catch (e) { return; }
+  if (karereIsArchivedListTarget(lastClickEl)) return;
+
   if ( My.isInCommunityPannel() )
   {
   //Special detect for in-community Panel
@@ -492,7 +511,11 @@ window.addEventListener("click", function() {
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 //---------------------------------------------------------------------
 function showchatlist(){
-  
+  // Coming back from a chat opened out of the archived overlay: reveal that
+  // list again. WhatsApp's own header control then returns to the main list.
+  var restoreArchived = karereChatOpenedFromArchived;
+  karereChatOpenedFromArchived = false;
+
  if ( My.leftMenu().style.display != 'none')
    toggleLeftMenu()
   
@@ -506,11 +529,28 @@ function showchatlist(){
     el2.classList.remove('contenteditableDisabled') 
     el2.setAttribute("contenteditable", "true");
   });
+
+  if (restoreArchived) {
+    try {
+      var panel = My.leftSettingPannel();
+      if (panel) panel.style.display = '';
+      if (My.overlayMenus()) {
+        My.overlayMenus().style.width = '100%';
+        My.overlayMenus().style.minWidth = '100%';
+      }
+    } catch (e) { /* safe */ }
+  }
 }
 
 function showchatWindow(){
+  // Re-entering from our own blur (focusin → calculateSecondary) never returns.
+  if (karereShowingChat) return;
+  karereShowingChat = true;
+  try {
+  karereBackButtonAttempts = 0;
   //Make sure to unfocus any focused élément of previous view
-   document.activeElement.blur();
+   var active = document.activeElement;
+   if (active && active.blur) active.blur();
    
    My.chatWindow().style.position=""
    My.chatWindow().style.left=""
@@ -534,6 +574,12 @@ function showchatWindow(){
     My.uploadPannel().style.width="100%";
     My.uploadPannel().style.minWidth="100%";   
     My.leftSettingPannel().style.display="none"; 
+
+    try {
+      var archivedPanel = My.leftSettingPannel();
+      if (archivedPanel && lastClickEl && archivedPanel.contains(lastClickEl) && !karereIsArchivedListTarget(lastClickEl))
+        karereChatOpenedFromArchived = true;
+    } catch (e) { /* safe */ }
     
     // Handle contactInfo Openned panel
     if (My.contactInfo() !== undefined){
@@ -542,6 +588,9 @@ function showchatWindow(){
   
     addBackButtonToChatViewWithTimeout();
     mainCompleted = true;
+  } finally {
+    karereShowingChat = false;
+  }
 }
 
 function addBackButtonToChatViewWithTimeout()
@@ -563,19 +612,36 @@ function addBackButtonToChatViewWithTimeout()
 
 function backupBackButton()
 {
- if (My.chatList().style.transform== "translateX(-100%)") {
-  if ( My.mainDiv() && My.chatHeader() )
-  {
-    if (! My.chatHeader().querySelector('#back_button') )
+ var list;
+ try { list = My.chatList(); } catch (e) { return; }
+ if (!list || list.style.transform != "translateX(-100%)") return;
+ if (karereRestoringList) return;
+ var mainEl = null;
+ var headerEl = null;
+ try { mainEl = My.mainDiv(); } catch (e) { mainEl = null; }
+ if (mainEl) {
+   try { headerEl = My.chatHeader(); } catch (e) { headerEl = null; }
+ }
+ if ( mainEl && headerEl )
+ {
+    if (! headerEl.querySelector('#back_button') )
     {
-    addBackButtonToChatView();  
+      // A header that immediately drops the node must not be fought forever.
+      if (karereBackButtonAttempts >= 5) return;
+      karereBackButtonAttempts++;
+      addBackButtonToChatView();
     }
-  }
-  else
-  {
-    showchatlist()
-  }
-} 
+    else karereBackButtonAttempts = 0;
+ }
+ else
+ {
+    // Slid off-screen without a conversation (archived list/overlay). Put the
+    // list back once; showchatWindow() is what had hidden it.
+    karereRestoringList = true;
+    try { showchatlist(); }
+    finally { karereRestoringList = false; }
+ }
+ karereEnsureArchivedBack();
 }
 
 
@@ -617,6 +683,10 @@ function addLeftMenuButtonToChatList(){
 //----------------------------------------------------------------------------
 function addBackButtonToChatView(){
 
+    var header = null;
+    try { header = My.chatHeader(); } catch (e) { header = null; }
+    if (!header) return;
+
     if (!document.getElementById('karere-back-button-css'))
     addCss(".back_button span { display:block; height: 100%; width: 100%;}.back_button {  z-index:200; width:37px; height:45px; } html[dir] .back_button { border-radius:50%; } html[dir=ltr] .back_button { right:11px } html[dir=rtl] .back_button { left:11px } .back_button { color:inherit } .back_button path { fill:currentColor; fill-opacity:1 } .svg_back { transform: rotate(90deg); height: 100%;}", 'karere-back-button-css');
     
@@ -626,8 +696,8 @@ function addBackButtonToChatView(){
     newHTML.addEventListener("click", showchatlist);
     newHTML.innerHTML   = "<span data-icon='left' id='back_button' ><svg class='svg_back' id='Layer_1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' width='21' height='21'><path fill='currentColor' fill-opacity='1' d='M4.8 6.1l5.7 5.7 5.7-5.7 1.6 1.6-7.3 7.2-7.3-7.2 1.6-1.6z'></path></svg></span>";
 
-    if (! My.chatHeader().querySelector('#back_button') )
-        My.chatHeader().prepend(newHTML);
+    if (! header.querySelector('#back_button') )
+        header.prepend(newHTML);
 }
 
 //------------------------------------------------------------------------------------
@@ -843,6 +913,95 @@ allownotification = 0;
 var lastClickEl=null;
 var lastFocusEl=null;
 var firstChatLoad=1;
+
+// KARERE: archived-list navigation. The archived view is an overlay (or a list
+// swapped into the side pane), not a #main conversation. showchatWindow() must
+// not run for it, and must not re-enter while its own blur() is moving focus.
+var karereShowingChat = false;
+var karereChatOpenedFromArchived = false;
+var karereRestoringList = false;
+var karereBackButtonAttempts = 0;
+var karereArchivedBackAttempts = 0;
+
+function karereHasArchiveIcon(root) {
+  if (!root || !root.querySelectorAll) return false;
+  var icons = root.querySelectorAll('[data-icon]');
+  for (var i = 0; i < icons.length; i++) {
+    var name = icons[i].getAttribute('data-icon') || '';
+    if (/archive/i.test(name) && !/unarchive/i.test(name)) return true;
+  }
+  var titles = root.querySelectorAll('svg title');
+  for (var j = 0; j < titles.length; j++) {
+    var text = titles[j].textContent || '';
+    if (/archive/i.test(text) && !/unarchive/i.test(text)) return true;
+  }
+  return false;
+}
+
+function karereIsArchivedListTarget(el) {
+  if (!el) return false;
+  if (el.nodeType !== 1) el = el.parentElement;
+  if (!el || !el.closest) return false;
+  // Our own back controls navigate; they must not be treated as opening a chat.
+  if (el.closest('#karere_archived_back') || el.closest('#back_button')) return true;
+  var control = null;
+  try { control = My.archivedChatButton(); } catch (e) { control = null; }
+  if (control && control.nodeType === 1 && (control === el || control.contains(el))) return true;
+  // The archived entry is a button (locale-independent archive icon). A conversation
+  // row is not a button; icons inside an open chat are not the list toggle.
+  if (el.closest('#main')) return false;
+  var button = el.closest('button, [role="button"]');
+  if (button && karereHasArchiveIcon(button)) return true;
+  return false;
+}
+
+function karereLeaveArchivedList() {
+  var panel = null;
+  try { panel = My.leftSettingPannel(); } catch (e) { panel = null; }
+  karereChatOpenedFromArchived = false;
+  if (panel) {
+    var buttons = panel.querySelectorAll('header button, header [role="button"]');
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].id === 'karere_archived_back' || buttons[i].closest('#karere_archived_back')) continue;
+      buttons[i].click();
+      return;
+    }
+    panel.style.display = 'none';
+  }
+  try {
+    if (My.overlayMenus()) {
+      My.overlayMenus().style.width = '0';
+      My.overlayMenus().style.minWidth = '0';
+    }
+  } catch (e) { /* safe */ }
+  showchatlist();
+}
+
+function karereEnsureArchivedBack() {
+  if (karereArchivedBackAttempts >= 5) return;
+  var panel = null;
+  try { panel = My.leftSettingPannel(); } catch (e) { return; }
+  if (!panel || panel.style.display === 'none') return;
+  if (!panel.querySelector('[role="grid"]')) return;
+  try {
+    if (My.chatList() && My.chatList().style.transform == 'translateX(-100%)' && My.mainDiv()) return;
+  } catch (e) { /* safe */ }
+  var header = panel.querySelector('header');
+  if (!header || header.querySelector('#karere_archived_back')) return;
+  if (header.querySelector('button, [role="button"]')) return;
+  karereArchivedBackAttempts++;
+  if (!document.getElementById('karere-back-button-css'))
+    addCss(".back_button span { display:block; height: 100%; width: 100%;}.back_button {  z-index:200; width:37px; height:45px; } html[dir] .back_button { border-radius:50%; } html[dir=ltr] .back_button { right:11px } html[dir=rtl] .back_button { left:11px } .back_button { color:inherit } .back_button path { fill:currentColor; fill-opacity:1 } .svg_back { transform: rotate(90deg); height: 100%;}", 'karere-back-button-css');
+  var btn = document.createElement('div');
+  btn.className = 'back_button';
+  btn.id = 'karere_archived_back';
+  btn.addEventListener('click', function (ev) {
+    if (ev.stopPropagation) ev.stopPropagation();
+    karereLeaveArchivedList();
+  });
+  btn.innerHTML = "<span data-icon='left'><svg class='svg_back' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' width='21' height='21'><path fill='currentColor' fill-opacity='1' d='M4.8 6.1l5.7 5.7 5.7-5.7 1.6 1.6-7.3 7.2-7.3-7.2 1.6-1.6z'></path></svg></span>";
+  header.prepend(btn);
+}
 
   function addCss(cssString, cssId) {
       var head = document.getElementsByTagName('head')[0];
