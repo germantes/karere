@@ -356,6 +356,7 @@ document.addEventListener('keydown', (e) => {
     
     backupBackButton()
     karereEnsureArchivedBack()
+    karereOnMainMaybeChanged()
     
   });
   // Observe the whole body
@@ -401,43 +402,13 @@ document.addEventListener("mousedown", (event) => {
    // Important section: Handle navigation towards chatWindow
    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   //----------------------------------------------------------------------------------  
-  if (karereIsArchivedListTarget(event.target)) {
-    karereArchivedListActive = true;
-    karereOpeningArchivedChat = false;
-  } else if (My.isElementInChatlist(event.target) && !karereIsOwnNavTarget(event.target)) {
-    if (karereArchivedListActive) {
-      karereOpeningArchivedChat = true;
-      karereChatOpenedFromArchived = true;
-    }
-    requestAnimationFrame(() => {
-     showchatWindow();
-    })
-  }
+  karereOnChatPointer(event.target, true);
 }, true);
 
 window.addEventListener("click", function() {
   //Register Last clicked element
-  lastClickEl=event.target;  
-  
-  if (karereIsOwnNavTarget(lastClickEl)) {
-    // Chat back calls showchatlist. Archived-list back returns to the main list.
-    if (karereArchivedListActive && lastClickEl.closest && lastClickEl.closest('#karere_archived_back'))
-      karereNoteLeaveArchivedList();
-  } else if (karereIsArchivedBackTarget(lastClickEl)) {
-    karereNoteLeaveArchivedList();
-  } else if (karereIsArchivedListTarget(lastClickEl)) {
-    karereArchivedListActive = true;
-    karereOpeningArchivedChat = false;
-    // WhatsApp may focus a previously open chat in #main. That must not slide it over the list.
-    setTimeout(function () { if (karereArchivedListActive) karerePresentArchivedList(); }, 0);
-  } else if (My.isElementInChatlist(lastClickEl) && My.chatList().style.transform != "translateX(-100%)" )
-  {
-    if (karereArchivedListActive) {
-      karereOpeningArchivedChat = true;
-      karereChatOpenedFromArchived = true;
-    }
-    showchatWindow();
-  }
+  lastClickEl=event.target;
+  karereOnChatPointer(lastClickEl, false);
   
   setTimeout( () => {
   calculateSecondaryChatWindowOpen();
@@ -572,7 +543,11 @@ function showchatWindow(){
   // While the archived list is what the user opened, #main staying populated
   // must not slide that stale chat over the list.
   if (karereShowingChat || karereSuppressChatOpen) return;
-  if (karereArchivedListActive && !karereOpeningArchivedChat) return;
+  if (karereArchivedListActive && !karereOpeningArchivedChat) {
+    karereLog("show-chat-blocked", "archived-list");
+    return;
+  }
+  karereLog("show-chat", karereChatOpenedFromArchived ? "from-archived" : "main");
   karereChatWanted = true;
   karereShowingChat = true;
   try {
@@ -602,20 +577,25 @@ function showchatWindow(){
   //Hide left menu (in case it was oppened)
    setMenuButtonState(false);
    My.leftMenu().style.display = 'none';
-   My.unkownSection2().style.minWidth = "100%"    
-   My.overlayMenus().style.minWidth = "100%"
-   My.overlayMenus().style.width="100%"; 
-   
-   //Activate Upload Panel, in case the user will upload some files
-    My.uploadPannel().style.width="100%";
-    My.uploadPannel().style.minWidth="100%";   
-    My.leftSettingPannel().style.display="none"; 
+   My.unkownSection2().style.minWidth = "100%"
 
     try {
       var archivedPanel = My.leftSettingPannel();
-      if (archivedPanel && lastClickEl && archivedPanel.contains(lastClickEl) && !karereIsArchivedListTarget(lastClickEl))
+      if (archivedPanel && lastClickEl && archivedPanel.contains(lastClickEl) && karereIsConversationClick(lastClickEl))
         karereChatOpenedFromArchived = true;
     } catch (e) { /* safe */ }
+
+   // The archived list is the left drawer, a sibling painted over #main.
+   // The Settings layout leaves that drawer at width 100%, so the chat never appears.
+   if (karereChatOpenedFromArchived || karereOpeningArchivedChat)
+     karereHideArchivedDrawer();
+   else {
+    My.overlayMenus().style.minWidth = "100%"
+    My.overlayMenus().style.width="100%";
+    My.uploadPannel().style.width="100%";
+    My.uploadPannel().style.minWidth="100%";
+    try { if (My.leftSettingPannel()) My.leftSettingPannel().style.display="none"; } catch (e) { /* safe */ }
+   }
     
     // Handle contactInfo Openned panel
     if (My.contactInfo() !== undefined){
@@ -978,6 +958,8 @@ var karereSuppressChatOpen = false;
 // showchatWindow() ran because the user opened a chat. WhatsApp then replaces
 // #main asynchronously; that gap must not be treated as "slide back to the list".
 var karereChatWanted = false;
+var karereWatchMain = false;
+var karereMainKey = "";
 
 function karereHasArchiveIcon(root) {
   if (!root || !root.querySelectorAll) return false;
@@ -1020,6 +1002,132 @@ function karereIsArchivedListTarget(el) {
   return false;
 }
 
+function karereInArchivedDrawer(el) {
+  if (!el || !el.closest) return false;
+  var panel = null;
+  try { panel = My.leftSettingPannel(); } catch (e) { panel = null; }
+  if (panel && panel.contains(el)) return true;
+  if (!karereArchivedListActive) return false;
+  try { return !!(My.chatList() && My.chatList().contains(el)); } catch (e) { return false; }
+}
+
+function karereIsConversationClick(el) {
+  if (!el || el.nodeType !== 1 || !el.closest) return false;
+  if (el.closest("#main") || karereIsOwnNavTarget(el) || karereIsArchivedBackTarget(el)) return false;
+  var row = el.closest('[role="row"], [role="listitem"], [role="gridcell"]');
+  if (!row) return false;
+  // The Archivados screen is the left drawer, not the main chat grid. Every
+  // row there is a conversation. The grid check is only how the main list opens.
+  if (karereInArchivedDrawer(el)) return true;
+  if (karereIsArchivedListTarget(el)) return false;
+  return !!el.closest('[role="grid"]');
+}
+
+function karereOnChatPointer(el, fromMouseDown) {
+  if (!el) return;
+  var kind = "other";
+  if (karereIsOwnNavTarget(el)) kind = "own-back";
+  else if (karereIsArchivedBackTarget(el)) kind = "archived-back";
+  else if (karereIsConversationClick(el) && karereInArchivedDrawer(el)) kind = "archived-row";
+  else if (karereIsArchivedListTarget(el)) kind = "archived-toggle";
+  else if (My.isElementInChatlist(el)) kind = "main-row";
+  karereLog("click", kind + (fromMouseDown ? " down" : ""));
+  if (kind === "own-back") {
+    if (karereArchivedListActive && el.closest && el.closest("#karere_archived_back"))
+      karereNoteLeaveArchivedList();
+    return;
+  }
+  if (kind === "archived-back") {
+    karereNoteLeaveArchivedList();
+    return;
+  }
+  if (kind === "archived-row") {
+    karereOpeningArchivedChat = true;
+    karereChatOpenedFromArchived = true;
+    karereArmMainWatch();
+    if (fromMouseDown) requestAnimationFrame(function () { showchatWindow(); });
+    else showchatWindow();
+    return;
+  }
+  if (kind === "archived-toggle") {
+    karereArchivedListActive = true;
+    karereOpeningArchivedChat = false;
+    karereChatWanted = false;
+    karereWatchMain = false;
+    setTimeout(function () {
+      if (karereArchivedListActive && !karereChatWanted) karerePresentArchivedList();
+    }, 0);
+    return;
+  }
+  if (kind === "main-row" && (fromMouseDown || My.chatList().style.transform != "translateX(-100%)")) {
+    karereArmMainWatch();
+    if (fromMouseDown) requestAnimationFrame(function () { showchatWindow(); });
+    else showchatWindow();
+  }
+}
+
+function karereHideArchivedDrawer() {
+  karereLog("hide-drawer", "");
+  try {
+    var overlay = My.overlayMenus();
+    if (overlay) {
+      overlay.style.width = "0";
+      overlay.style.minWidth = "0";
+      overlay.style.maxWidth = "0";
+      overlay.style.visibility = "hidden";
+      overlay.style.pointerEvents = "none";
+    }
+  } catch (e) { /* safe */ }
+  try {
+    var panel = My.leftSettingPannel();
+    if (panel) {
+      panel.style.display = "none";
+      panel.style.visibility = "hidden";
+    }
+  } catch (e) { /* safe */ }
+  try {
+    var chat = My.chatWindow();
+    if (chat) {
+      chat.style.position = "fixed";
+      chat.style.left = "0";
+      chat.style.top = "0";
+      chat.style.right = "0";
+      chat.style.width = "100%";
+      chat.style.height = "100%";
+      chat.style.zIndex = "20";
+    }
+  } catch (e) { /* safe */ }
+}
+
+function karereMainKeyNow() {
+  var main = null;
+  var header = null;
+  try { main = My.mainDiv(); } catch (e) { main = null; }
+  if (!main) return "";
+  try { header = My.chatHeader(); } catch (e) { header = null; }
+  var titled = header && header.querySelector("[title]");
+  var text = (titled && (titled.getAttribute("title") || titled.textContent)) || (header && header.textContent) || "";
+  return String(text).replace(/\s+/g, " ").trim().slice(0, 120);
+}
+
+function karereArmMainWatch() {
+  karereWatchMain = true;
+  karereMainKey = karereMainKeyNow();
+  karereLog("arm-main", karereMainKey);
+}
+
+function karereOnMainMaybeChanged() {
+  if (!karereWatchMain) return;
+  var key = karereMainKeyNow();
+  if (!key || key === karereMainKey) return;
+  karereLog("main-changed", karereMainKey + " -> " + key);
+  karereMainKey = key;
+  karereWatchMain = false;
+  if (karereChatOpenedFromArchived) karereOpeningArchivedChat = true;
+  showchatWindow();
+  if (karereChatOpenedFromArchived) karereHideArchivedDrawer();
+}
+
 function karereUncoverChat() {
   try {
     var chat = My.chatWindow();
@@ -1028,11 +1136,25 @@ function karereUncoverChat() {
     chat.style.left = "";
     chat.style.right = "";
     chat.style.top = "";
+    chat.style.height = "";
     chat.style.zIndex = "";
   } catch (e) { /* safe */ }
 }
 
+function karereDebug() {
+  try {
+    var store = window.localStorage;
+    return !!(store && store.getItem("karere-mobile-debug") === "1");
+  } catch (e) { return false; }
+}
+
+function karereLog(event, detail) {
+  if (!karereDebug()) return;
+  try { console.log("[karere-mobile]", event, detail == null ? "" : detail); } catch (e) { /* safe */ }
+}
+
 function karerePresentArchivedList() {
+  karereLog("show-archived-list", "");
   // A row click re-renders this pane (selection) and then replaces #main.
   // Pulling the list back on that mutation is what left the chat hidden.
   if (karereChatWanted || karereOpeningArchivedChat) return;
@@ -1049,6 +1171,8 @@ function karerePresentArchivedList() {
   try {
     var overlay = My.overlayMenus();
     if (overlay) {
+      overlay.style.visibility = "visible";
+      overlay.style.pointerEvents = "";
       overlay.style.width = "100%";
       overlay.style.minWidth = "100%";
       overlay.style.maxWidth = "100%";
@@ -1058,6 +1182,7 @@ function karerePresentArchivedList() {
     var panel = My.leftSettingPannel();
     if (panel) {
       panel.style.display = "";
+      panel.style.visibility = "visible";
       panel.style.width = "100%";
       panel.style.minWidth = "100%";
       panel.style.maxWidth = "100%";

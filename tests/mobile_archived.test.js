@@ -412,9 +412,10 @@ function countShow(sandbox) {
   assert.ok(calls.show >= 1 && calls.show <= 4, `archived chat opened ${calls.show} times`);
   assert.equal(ctx.chatList.style._.transform, "translateX(-100%)");
   assert.equal(ctx.panel.style._.display, "none");
-  assert.equal(ctx.chatWindow.style._.position, "absolute");
+  assert.equal(ctx.chatWindow.style._.position, "fixed");
   assert.equal(ctx.chatWindow.style._.left, "0");
   assert.equal(ctx.chatWindow.style._.width, "100%");
+  assert.equal(ctx.panel.parentElement.style._.visibility, "hidden");
   assert.equal(ctx.sandbox.karereChatOpenedFromArchived, true);
   ctx.sandbox.showchatlist();
   assert.equal(ctx.chatList.style._.transform, "translateX(0)");
@@ -569,9 +570,12 @@ function swapMain(ctx) {
   ctx.flushRaf();
   assert.equal(ctx.chatList.style._.transform, "translateX(-100%)", "archived row click must slide the chat in");
   assert.equal(ctx.chatWindow.style._.left, "0");
+  assert.equal(ctx.chatWindow.style._.position, "fixed");
+  assert.equal(ctx.panel.parentElement.style._.visibility, "hidden");
   swapMain(ctx);
   assert.equal(ctx.chatList.style._.transform, "translateX(-100%)", "#main swap must not restore the archived list");
-  assert.equal(ctx.chatWindow.style._.position, "absolute");
+  assert.equal(ctx.chatWindow.style._.position, "fixed");
+  assert.equal(ctx.panel.style._.display, "none");
   ctx.sandbox.showchatlist();
   assert.equal(ctx.chatList.style._.transform, "translateX(0)");
   assert.equal(ctx.sandbox.karereArchivedListActive, true);
@@ -592,6 +596,45 @@ function swapMain(ctx) {
   assert.equal(ctx.chatList.style._.transform, "translateX(0)");
   assert.equal(ctx.sandbox.karereArchivedListActive, false);
   assert.equal(ctx.chatWindow.style._.position, "");
+}
+
+// Archivados rows are in the left drawer and are not the main chat grid.
+// A click must still open the chat and keep the drawer from covering #main,
+// including when #main's conversation arrives afterwards.
+{
+  calls.show = 0;
+  const ctx = createDom();
+  countShow(ctx.sandbox);
+  const stale = ctx.el("div", { id: "main" }, ctx.chatWindow);
+  const staleHeader = ctx.el("header", null, stale);
+  ctx.el("span", { title: "Old chat" }, staleHeader);
+  ctx.sandbox.karereArchivedListActive = true;
+  ctx.sandbox.karerePresentArchivedList();
+  const row = ctx.el("div", { role: "listitem", id: "drawer-chat" }, ctx.panel);
+  ctx.el("span", { title: "B'roomies" }, row);
+  assert.equal(ctx.row.closest('[role="grid"]') != null, true);
+  assert.equal(row.closest('[role="grid"]'), null);
+  ctx.fire(row, "mousedown");
+  ctx.fire(row, "click");
+  ctx.flushRaf();
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)");
+  assert.equal(ctx.chatWindow.style._.position, "fixed");
+  assert.equal(ctx.chatWindow.style._.zIndex, "20");
+  assert.equal(ctx.panel.style._.display, "none");
+  assert.equal(ctx.panel.parentElement.style._.visibility, "hidden");
+  assert.equal(ctx.panel.parentElement.style._.width, "0");
+  staleHeader.querySelector("span").setAttribute("title", "B'roomies");
+  ctx.sandbox.karereOnMainMaybeChanged();
+  assert.equal(ctx.panel.style._.display, "none");
+  assert.equal(ctx.chatWindow.style._.position, "fixed");
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)");
+  ctx.sandbox.showchatlist();
+  assert.equal(ctx.panel.style._.visibility, "visible");
+  assert.equal(ctx.panel.parentElement.style._.visibility, "visible");
+  assert.equal(ctx.panel.style._.minWidth, "100%");
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  ctx.sandbox.localStorage = { getItem: (key) => (key === "karere-mobile-debug" ? "1" : null) };
+  assert.doesNotThrow(() => ctx.sandbox.karereLog("click", "archived-row"));
 }
 
 console.log("mobile_archived: ok");
