@@ -298,7 +298,10 @@ function createDom() {
     },
     getComputedStyle: () => ({ getPropertyValue: () => "" }),
     requestAnimationFrame(fn) { sandbox._rafs.push(fn); return sandbox._rafs.length; },
-    setTimeout() { return 0; },
+    setTimeout(fn, delay) {
+      if (typeof fn === "function" && (!delay || delay < 1)) fn();
+      return 0;
+    },
     setInterval() { return 0; },
     clearInterval() {},
     clearTimeout() {},
@@ -409,6 +412,9 @@ function countShow(sandbox) {
   assert.ok(calls.show >= 1 && calls.show <= 4, `archived chat opened ${calls.show} times`);
   assert.equal(ctx.chatList.style._.transform, "translateX(-100%)");
   assert.equal(ctx.panel.style._.display, "none");
+  assert.equal(ctx.chatWindow.style._.position, "absolute");
+  assert.equal(ctx.chatWindow.style._.left, "0");
+  assert.equal(ctx.chatWindow.style._.width, "100%");
   assert.equal(ctx.sandbox.karereChatOpenedFromArchived, true);
   ctx.sandbox.showchatlist();
   assert.equal(ctx.chatList.style._.transform, "translateX(0)");
@@ -456,6 +462,77 @@ function countShow(sandbox) {
   for (let i = 0; i < 20; i++) ctx.sandbox.backupBackButton();
   assert.ok(ctx.sandbox.karereBackButtonAttempts <= 5);
   assert.equal(ctx.chatList.style._.transform, "translateX(-100%)");
+}
+
+// Archivados is full-bleed: the nav rail stays hidden and the pane is not the
+// 85% Settings width. A populated #main must not slide over the list.
+{
+  calls.show = 0;
+  const ctx = createDom();
+  countShow(ctx.sandbox);
+  const rail = ctx.doc.querySelector("header");
+  rail.style._.display = "block";
+  const main = ctx.el("div", { id: "main" }, ctx.chatWindow);
+  const convHeader = ctx.el("header", null, main);
+  const composer = ctx.el("div", null, main);
+  composer.contentEditable = "true";
+  composer._onBlur = () => composer.focus();
+  composer._onFocus = () => {
+    for (const entry of ctx.listeners.document.focusin || []) entry.fn({ target: composer });
+  };
+  ctx.doc.activeElement = composer;
+  ctx.fire(ctx.archivedBtn, "mousedown");
+  ctx.fire(ctx.archivedBtn, "click");
+  composer.focus();
+  assert.equal(calls.show, 0, "opening Archivados must not reveal the chat behind it");
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  assert.equal(ctx.sandbox.karereArchivedListActive, true);
+  assert.equal(rail.style._.display, "none");
+  assert.equal(ctx.panel.style._.width, "100%");
+  assert.equal(ctx.panel.style._.minWidth, "100%");
+  assert.equal(ctx.panel.style._.maxWidth, "100%");
+  // The left-panel observer used to open the Settings rail. It must not.
+  rail.style._.display = "none";
+  ctx.panel.style._.minWidth = "85%";
+  ctx.sandbox.karereOnLeftPanelMutation();
+  assert.equal(rail.style._.display, "none");
+  assert.equal(ctx.panel.style._.minWidth, "100%");
+  assert.notEqual(ctx.panel.style._.maxWidth, "85%");
+  void convHeader;
+}
+
+// Back from an archived chat returns to that list, not to some earlier chat,
+// and Back from the list returns to the main list without opening #main.
+{
+  calls.show = 0;
+  const ctx = createDom();
+  countShow(ctx.sandbox);
+  const grid = ctx.el("div", { role: "grid" }, ctx.panel);
+  const row = ctx.el("div", { role: "row", id: "roomies" }, grid);
+  ctx.el("div", { role: "gridcell" }, row);
+  const main = ctx.el("div", { id: "main" }, ctx.chatWindow);
+  ctx.el("header", null, main);
+  ctx.sandbox.karereArchivedListActive = true;
+  ctx.fire(row, "mousedown");
+  ctx.fire(row, "click");
+  ctx.flushRaf();
+  assert.ok(calls.show >= 1);
+  assert.equal(ctx.chatList.style._.transform, "translateX(-100%)");
+  assert.equal(ctx.sandbox.karereArchivedListActive, false);
+  const opened = calls.show;
+  ctx.sandbox.showchatlist();
+  assert.equal(calls.show, opened, "Back must not open another chat");
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  assert.equal(ctx.sandbox.karereArchivedListActive, true);
+  assert.equal(ctx.panel.style._.minWidth, "100%");
+  assert.equal(ctx.doc.querySelector("header").style._.display, "none");
+  const back = ctx.el("button", { "aria-label": "Back" }, ctx.panel.querySelector("header") || ctx.el("header", null, ctx.panel));
+  ctx.fire(back, "click");
+  assert.equal(ctx.sandbox.karereArchivedListActive, false);
+  assert.equal(ctx.sandbox.karereSuppressChatOpen, true);
+  ctx.sandbox.showchatWindow();
+  assert.equal(ctx.chatList.style._.transform, "translateX(0)");
+  assert.equal(ctx.chatWindow.style._.position, "");
 }
 
 console.log("mobile_archived: ok");

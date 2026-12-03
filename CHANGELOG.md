@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Archived chats freeze the narrow layout**: below 768 px, opening Archived or an archived chat ran `showchatWindow()` and then blurred the composer. WhatsApp put focus back, the focus handler called `showchatWindow()` again, and that loop never returned. The archived list is not a conversation, so it stays on screen, archived chats still open, and Back returns to the list it came from.
+- **Archived list layout and back stack**: the archived list used the Settings pane, so the navigation rail stayed visible and the list was not full width. Opening it also revealed whatever chat was already in the conversation pane, and Back walked through that ghost chat. The list now uses the full window with the rail hidden, an archived chat covers the window, and Back returns to the archived list, then to the main list.
 
 ## [4.6.4] - 2026-11-27
 

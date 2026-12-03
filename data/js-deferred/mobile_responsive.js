@@ -197,12 +197,7 @@ function main(){
   if (My.leftSettingPannel()) {
     setTimeout( () => {
     const observer = new MutationObserver((mutationsList) => {
-          if ( My.leftMenu().style.display == 'none' && My.chatList().style.transform != "translateX(-100%)" 
-            && !(lastClickEl != null &&  My.isAPossibleChatOpener(lastClickEl) &&  ! My.app().contains(lastClickEl)  )  )
-          {
-              console.log("toggle menu")
-              toggleLeftMenu();
-          }
+          karereOnLeftPanelMutation();
     });
     observer.observe(My.leftSettingPannel(), { childList: true, subtree: true });
     },35)
@@ -406,18 +401,41 @@ document.addEventListener("mousedown", (event) => {
    // Important section: Handle navigation towards chatWindow
    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   //----------------------------------------------------------------------------------  
-  if (My.isElementInChatlist(event.target) && !karereIsArchivedListTarget(event.target))
+  if (karereIsArchivedListTarget(event.target)) {
+    karereArchivedListActive = true;
+    karereOpeningArchivedChat = false;
+  } else if (My.isElementInChatlist(event.target) && !karereIsOwnNavTarget(event.target)) {
+    if (karereArchivedListActive) {
+      karereOpeningArchivedChat = true;
+      karereChatOpenedFromArchived = true;
+    }
     requestAnimationFrame(() => {
      showchatWindow();
     })
+  }
 }, true);
 
 window.addEventListener("click", function() {
   //Register Last clicked element
   lastClickEl=event.target;  
   
-  if (My.isElementInChatlist(lastClickEl) && !karereIsArchivedListTarget(lastClickEl) && My.chatList().style.transform != "translateX(-100%)" )
+  if (karereIsOwnNavTarget(lastClickEl)) {
+    // Chat back calls showchatlist. Archived-list back returns to the main list.
+    if (karereArchivedListActive && lastClickEl.closest && lastClickEl.closest('#karere_archived_back'))
+      karereNoteLeaveArchivedList();
+  } else if (karereIsArchivedBackTarget(lastClickEl)) {
+    karereNoteLeaveArchivedList();
+  } else if (karereIsArchivedListTarget(lastClickEl)) {
+    karereArchivedListActive = true;
+    karereOpeningArchivedChat = false;
+    // WhatsApp may focus a previously open chat in #main. That must not slide it over the list.
+    setTimeout(function () { if (karereArchivedListActive) karerePresentArchivedList(); }, 0);
+  } else if (My.isElementInChatlist(lastClickEl) && My.chatList().style.transform != "translateX(-100%)" )
   {
+    if (karereArchivedListActive) {
+      karereOpeningArchivedChat = true;
+      karereChatOpenedFromArchived = true;
+    }
     showchatWindow();
   }
   
@@ -460,7 +478,10 @@ function calculateSecondaryChatWindowOpen()
   // KARERE: showchatWindow() blurs the composer, and WhatsApp focuses it again.
   // While a chat is already on screen — or while showchatWindow is still on the
   // stack — calling it from this focus path loops forever (archived overlay).
-  if (karereShowingChat) return;
+  if (karereShowingChat || karereSuppressChatOpen) return;
+  // The archived list is the foreground. A focused #main chat (often the previously
+  // open one, or the first archived row WhatsApp selects) must not cover it.
+  if (karereArchivedListActive && !karereOpeningArchivedChat) return;
   try {
     if (My.chatList() && My.chatList().style.transform == "translateX(-100%)") return;
   } catch (e) { return; }
@@ -511,18 +532,30 @@ window.addEventListener("click", function() {
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 //---------------------------------------------------------------------
 function showchatlist(){
-  // Coming back from a chat opened out of the archived overlay: reveal that
-  // list again. WhatsApp's own header control then returns to the main list.
+  // Coming back from a chat opened out of the archived list: reveal that
+  // list again, full width, with the nav rail hidden. A second Back (WhatsApp's
+  // own header control, or ours) returns to the main chat list.
   var restoreArchived = karereChatOpenedFromArchived;
   karereChatOpenedFromArchived = false;
+  karereUncoverChat();
 
- if ( My.leftMenu().style.display != 'none')
-   toggleLeftMenu()
+  if (restoreArchived) {
+    karereArchivedListActive = true;
+    karerePresentArchivedList();
+  } else {
+    // The rail is visible for Settings and the other left menus. Archived
+    // keeps it hidden, so this only runs for those menus.
+    if ( My.leftMenu() && My.leftMenu().style.display != 'none')
+      toggleLeftMenu()
+    karereArchivedListActive = false;
+  }
   
   //Slide back Chatlist panel to main view  
   My.chatList().style.transition= "transform 0.25s ease-in-out !important";
   My.chatList().style.position= 'absolute';
   My.chatList().style.transform= 'translateX(0)'; 
+  My.chatList().style.left = "0";
+  My.chatList().style.visibility = "visible";
   
   
   document.querySelectorAll(".contenteditableDisabled").forEach(el2 => {
@@ -530,21 +563,15 @@ function showchatlist(){
     el2.setAttribute("contenteditable", "true");
   });
 
-  if (restoreArchived) {
-    try {
-      var panel = My.leftSettingPannel();
-      if (panel) panel.style.display = '';
-      if (My.overlayMenus()) {
-        My.overlayMenus().style.width = '100%';
-        My.overlayMenus().style.minWidth = '100%';
-      }
-    } catch (e) { /* safe */ }
-  }
+  if (restoreArchived) karerePresentArchivedList();
 }
 
 function showchatWindow(){
   // Re-entering from our own blur (focusin → calculateSecondary) never returns.
-  if (karereShowingChat) return;
+  // While the archived list is what the user opened, #main staying populated
+  // must not slide that stale chat over the list.
+  if (karereShowingChat || karereSuppressChatOpen) return;
+  if (karereArchivedListActive && !karereOpeningArchivedChat) return;
   karereShowingChat = true;
   try {
   karereBackButtonAttempts = 0;
@@ -552,11 +579,18 @@ function showchatWindow(){
    var active = document.activeElement;
    if (active && active.blur) active.blur();
    
-   My.chatWindow().style.position=""
-   My.chatWindow().style.left=""
+   // Fill the window from the left edge. translateX(-100%) on a list that is
+   // inset by the nav rail otherwise leaves a strip of avatars beside the chat.
+   My.chatWindow().style.position="absolute"
+   My.chatWindow().style.left="0"
+   My.chatWindow().style.right="0"
+   My.chatWindow().style.top="0"
    My.chatWindow().style.minWidth = "100%" 
    My.chatWindow().style.maxWidth = "100%"  
    My.chatWindow().style.width = "100%"
+   My.chatWindow().style.zIndex = "2"
+   try { if (My.mainWrapper()) My.mainWrapper().style.overflow = "hidden"; } catch (e) { /* safe */ }
+   try { My.chatList().style.visibility = "visible"; } catch (e) { /* safe */ }
    
    //Slide Chatlist panel to the left
    My.chatList().style.transition= "transform 0.25s ease-in-out !important";
@@ -587,9 +621,17 @@ function showchatWindow(){
     }
   
     addBackButtonToChatViewWithTimeout();
+    setTimeout(function () {
+      try {
+        if (My.chatList() && My.chatList().style.transform == "translateX(-100%)")
+          My.chatList().style.visibility = "hidden";
+      } catch (e) { /* safe */ }
+    }, 300);
     mainCompleted = true;
+    if (karereOpeningArchivedChat) karereArchivedListActive = false;
   } finally {
     karereShowingChat = false;
+    karereOpeningArchivedChat = false;
   }
 }
 
@@ -898,6 +940,7 @@ function inchatcontactandgroupinfo(){
       My.contactInfo().style.width = "100%";
       My.contactInfo().style.maxWidth = "100%";  
       My.contactInfo().style.pointerEvents="none";
+      My.contactInfo().style.zIndex = "3";
   }
 }
 
@@ -922,6 +965,12 @@ var karereChatOpenedFromArchived = false;
 var karereRestoringList = false;
 var karereBackButtonAttempts = 0;
 var karereArchivedBackAttempts = 0;
+// The archived list itself is on screen. A populated #main must not cover it.
+var karereArchivedListActive = false;
+// Set only for the click that opens a chat out of that list, so showchatWindow may run.
+var karereOpeningArchivedChat = false;
+// Set while Back from the archived list returns to the main list.
+var karereSuppressChatOpen = false;
 
 function karereHasArchiveIcon(root) {
   if (!root || !root.querySelectorAll) return false;
@@ -938,27 +987,174 @@ function karereHasArchiveIcon(root) {
   return false;
 }
 
+function karereIsOwnNavTarget(el) {
+  return !!(el && el.closest && (el.closest('#karere_archived_back') || el.closest('#back_button')));
+}
+
 function karereIsArchivedListTarget(el) {
   if (!el) return false;
   if (el.nodeType !== 1) el = el.parentElement;
   if (!el || !el.closest) return false;
-  // Our own back controls navigate; they must not be treated as opening a chat.
-  if (el.closest('#karere_archived_back') || el.closest('#back_button')) return true;
   var control = null;
   try { control = My.archivedChatButton(); } catch (e) { control = null; }
   if (control && control.nodeType === 1 && (control === el || control.contains(el))) return true;
   // The archived entry is a button (locale-independent archive icon). A conversation
   // row is not a button; icons inside an open chat are not the list toggle.
   if (el.closest('#main')) return false;
+  var host = el.closest('button, [role="button"], [role="row"], [role="listitem"], [role="gridcell"]');
+  if (host && karereHasArchiveIcon(host)) return true;
+  // European locales label the control "Archived", "Archivados", "Archiviert", …
+  // Keep this to the control itself; a conversation title must not match.
   var button = el.closest('button, [role="button"]');
-  if (button && karereHasArchiveIcon(button)) return true;
+  if (button && !button.closest('#main')) {
+    var label = (button.getAttribute('aria-label') || '').trim();
+    if (/^archiv/i.test(label) && label.length < 32) return true;
+  }
   return false;
+}
+
+function karereUncoverChat() {
+  try {
+    var chat = My.chatWindow();
+    if (!chat) return;
+    chat.style.position = "";
+    chat.style.left = "";
+    chat.style.right = "";
+    chat.style.top = "";
+    chat.style.zIndex = "";
+  } catch (e) { /* safe */ }
+}
+
+function karerePresentArchivedList() {
+  // Same full-bleed treatment as the main chat list: the nav rail stays hidden
+  // and the list uses the whole window. toggleLeftMenu() is the Settings path
+  // and would show the rail with the list at 85% width.
+  karereArchivedListActive = true;
+  karereOpeningArchivedChat = false;
+  try { if (My.leftMenu()) My.leftMenu().style.display = "none"; } catch (e) { /* safe */ }
+  setMenuButtonState(false);
+  try {
+    var section = My.unkownSection2();
+    if (section) section.style.minWidth = "100%";
+  } catch (e) { /* safe */ }
+  try {
+    var overlay = My.overlayMenus();
+    if (overlay) {
+      overlay.style.width = "100%";
+      overlay.style.minWidth = "100%";
+      overlay.style.maxWidth = "100%";
+    }
+  } catch (e) { /* safe */ }
+  try {
+    var panel = My.leftSettingPannel();
+    if (panel) {
+      panel.style.display = "";
+      panel.style.width = "100%";
+      panel.style.minWidth = "100%";
+      panel.style.maxWidth = "100%";
+    }
+  } catch (e) { /* safe */ }
+  try {
+    var list = My.chatList();
+    if (list) {
+      list.style.transition = "transform 0.25s ease-in-out";
+      list.style.position = "absolute";
+      list.style.left = "0";
+      list.style.width = "100%";
+      list.style.minWidth = "100%";
+      list.style.transform = "translateX(0)";
+      list.style.visibility = "visible";
+    }
+  } catch (e) { /* safe */ }
+  karereUncoverChat();
+  karereEnsureArchivedBack();
+}
+
+function karereShowMainList() {
+  karereArchivedListActive = false;
+  karereChatOpenedFromArchived = false;
+  karereOpeningArchivedChat = false;
+  karereUncoverChat();
+  try { if (My.leftMenu()) My.leftMenu().style.display = "none"; } catch (e) { /* safe */ }
+  setMenuButtonState(false);
+  try {
+    var overlay = My.overlayMenus();
+    if (overlay) {
+      overlay.style.width = "0";
+      overlay.style.minWidth = "0";
+      overlay.style.maxWidth = "";
+    }
+  } catch (e) { /* safe */ }
+  try {
+    var list = My.chatList();
+    if (list) {
+      list.style.position = "absolute";
+      list.style.left = "0";
+      list.style.width = "100%";
+      list.style.minWidth = "100%";
+      list.style.transform = "translateX(0)";
+      list.style.visibility = "visible";
+    }
+  } catch (e) { /* safe */ }
+}
+
+function karerePanelLooksArchived() {
+  var panel = null;
+  try { panel = My.leftSettingPannel(); } catch (e) { return false; }
+  if (!panel) return false;
+  if (karereHasArchiveIcon(panel)) return true;
+  // The click already identified Archivados; the pane then grows a chat grid.
+  return karereArchivedListActive && !!panel.querySelector('[role="grid"]');
+}
+
+function karereOnLeftPanelMutation() {
+  var list = null;
+  var menu = null;
+  try { list = My.chatList(); menu = My.leftMenu(); } catch (e) { return; }
+  if (!menu || !list) return;
+  if (menu.style.display != "none") return;
+  if (list.style.transform == "translateX(-100%)") return;
+  if (lastClickEl != null && My.isAPossibleChatOpener(lastClickEl) && !My.app().contains(lastClickEl)) return;
+  if (karereArchivedListActive || karerePanelLooksArchived()) {
+    karerePresentArchivedList();
+    return;
+  }
+  console.log("toggle menu");
+  toggleLeftMenu();
+}
+
+function karereIsArchivedBackTarget(el) {
+  if (!el || el.nodeType !== 1 || !el.closest) return false;
+  if (el.closest("#karere_archived_back")) return true;
+  if (!karereArchivedListActive) return false;
+  if (el.closest("#main")) return false;
+  var header = el.closest("header");
+  if (!header) return false;
+  var onArchivedSurface = false;
+  try { onArchivedSurface = My.leftSettingPannel() && My.leftSettingPannel().contains(header); } catch (e) {}
+  if (!onArchivedSurface) {
+    try { onArchivedSurface = My.chatList() && My.chatList().contains(header) && karereHasArchiveIcon(My.chatList()); } catch (e) {}
+  }
+  if (!onArchivedSurface) return false;
+  var button = el.closest("button, [role='button']");
+  if (!button || !header.contains(button)) return false;
+  if (karereHasArchiveIcon(button)) return false;
+  return true;
+}
+
+function karereNoteLeaveArchivedList() {
+  karereSuppressChatOpen = true;
+  karereArchivedListActive = false;
+  karereChatOpenedFromArchived = false;
+  karereOpeningArchivedChat = false;
+  setTimeout(function () { karereShowMainList(); }, 0);
+  setTimeout(function () { karereSuppressChatOpen = false; }, 600);
 }
 
 function karereLeaveArchivedList() {
   var panel = null;
   try { panel = My.leftSettingPannel(); } catch (e) { panel = null; }
-  karereChatOpenedFromArchived = false;
+  karereNoteLeaveArchivedList();
   if (panel) {
     var buttons = panel.querySelectorAll('header button, header [role="button"]');
     for (var i = 0; i < buttons.length; i++) {
@@ -968,13 +1164,7 @@ function karereLeaveArchivedList() {
     }
     panel.style.display = 'none';
   }
-  try {
-    if (My.overlayMenus()) {
-      My.overlayMenus().style.width = '0';
-      My.overlayMenus().style.minWidth = '0';
-    }
-  } catch (e) { /* safe */ }
-  showchatlist();
+  karereShowMainList();
 }
 
 function karereEnsureArchivedBack() {
