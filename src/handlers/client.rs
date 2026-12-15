@@ -216,6 +216,21 @@ mod generated_client {
                     }
                     1
                 }
+                Ok(RendererMessage::TranscribeVoice {
+                    request_id,
+                    message_id,
+                    mime,
+                    audio_base64,
+                }) => {
+                    crate::voice::request_transcription(
+                        cef_id,
+                        request_id,
+                        message_id,
+                        mime,
+                        audio_base64,
+                    );
+                    1
+                }
                 Ok(RendererMessage::AwaitingPairing) => {
                     if let Some(id) = account_id.as_deref() {
                         // On the logout transition (paired → QR), drop the cached

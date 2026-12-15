@@ -31,6 +31,9 @@ build-options:
     CARGO_NET_OFFLINE: 'true'
     CEF_PATH: /app/lib/cef
     CARGO_BUILD_JOBS: '6'
+    # whisper-rs-sys ships bindings and must not tune ggml to the build CPU.
+    WHISPER_DONT_GENERATE_BINDINGS: '1'
+    GGML_NATIVE: 'OFF'
 
 finish-args:
   - --share=ipc

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:30+0000\n"
+"POT-Creation-Date: 2026-12-15 20:44+0000\n"
 "PO-Revision-Date: 2026-06-06 21:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,11 @@ msgstr "Kuhusu"
 msgid "About dialog showing application information"
 msgstr "Kidirisha cha kuhusu kinachoonyesha taarifa za programu"
 
-#: data/ui/preferences.ui:354
+#: data/ui/preferences.ui:409
 msgid "Accessibility"
 msgstr "Ufikivu"
 
-#: data/ui/preferences.ui:378
+#: data/ui/preferences.ui:433
 msgid "Accessibility Zoom"
 msgstr "Ukuzaji wa Ufikivu"
 
@@ -62,7 +62,7 @@ msgstr "Lugha ya programu. Inahitaji kuanzisha upya."
 msgid "Application preferences and settings dialog"
 msgstr "Kidirisha cha mapendeleo na mipangilio ya programu"
 
-#: data/ui/preferences.ui:385
+#: data/ui/preferences.ui:440
 msgid "Applied to all webviews"
 msgstr "Inatumika kwa webview zote"
 
@@ -83,6 +83,15 @@ msgstr "Otomatiki"
 msgid "Auto-Detect Language"
 msgstr "Tambua Lugha Kiotomatiki"
 
+#: data/ui/preferences.ui:366
+#, fuzzy
+msgid "Auto-detect"
+msgstr "Tambua Lugha Kiotomatiki"
+
+#: data/ui/preferences.ui:362
+msgid "Auto-detect, or force a language. Spanish works with either model."
+msgstr ""
+
 #: data/ui/preferences.ui:52
 msgid "Auto: shown when a system tray is available"
 msgstr "Otomatiki: huonyeshwa wakati treya ya mfumo inapatikana"
@@ -90,6 +99,14 @@ msgstr "Otomatiki: huonyeshwa wakati treya ya mfumo inapatikana"
 #: data/ui/preferences.ui:312
 msgid "Automatically fix common spelling mistakes"
 msgstr "Sahihisha kiotomatiki makosa ya kawaida ya tahajia"
+
+#: data/ui/preferences.ui:352
+msgid "Base (about 142 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:372
+msgid "Basque"
+msgstr ""
 
 #: data/ui/preferences.ui:93
 msgid "Blend the window and header bar with WhatsApp Web's background"
@@ -115,6 +132,10 @@ msgstr ""
 "yenye kasi na uoanifu zaidi huku ikidumisha ganda lile lile asili la GTK4/"
 "libadwaita."
 
+#: data/ui/preferences.ui:370
+msgid "Catalan"
+msgstr ""
+
 #: data/ui/preferences.ui:182
 msgid "Change Tray Icon on Message"
 msgstr "Badilisha Ikoni ya Treya kwa Ujumbe"
@@ -135,7 +156,7 @@ msgstr "Chagua mpangilio wa rangi wa programu"
 msgid "Choose…"
 msgstr "Chagua…"
 
-#: data/ui/preferences.ui:341
+#: data/ui/preferences.ui:396
 msgid "Clear All"
 msgstr "Futa Vyote"
 
@@ -151,7 +172,7 @@ msgstr "Funga Dirisha"
 msgid "Close the window"
 msgstr "Funga dirisha"
 
-#: data/ui/window.ui:265 src/window.rs:1662
+#: data/ui/window.ui:265 src/window.rs:1730
 msgid "Copy Diagnostic Info"
 msgstr ""
 
@@ -167,7 +188,7 @@ msgstr "Nyeusi"
 msgid "Decrease the zoom level"
 msgstr "Punguza kiwango cha ukuzaji"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:426 src/preferences.rs:434
+#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
 msgid "Default (Downloads)"
 msgstr "Chaguo-msingi (Vipakuliwa)"
 
@@ -196,7 +217,7 @@ msgstr "Onyesha maudhui ya ujumbe katika arifa"
 msgid "Display the contact name in notifications"
 msgstr "Onyesha jina la mawasiliano katika arifa"
 
-#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:159
+#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:179
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -211,6 +232,10 @@ msgstr "Arifa za Vipakuliwa"
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "Vipakuliwa"
+
+#: data/ui/preferences.ui:376
+msgid "Dutch"
+msgstr ""
 
 #: data/ui/preferences.ui:311
 msgid "Enable Auto-Correct"
@@ -228,6 +253,10 @@ msgstr "Wezesha Ukaguzi wa Tahajia"
 msgid "Enabled"
 msgstr "Imewezeshwa"
 
+#: data/ui/preferences.ui:368
+msgid "English"
+msgstr ""
+
 #: data/ui/preferences.ui:145
 msgid "Experimental"
 msgstr ""
@@ -240,7 +269,7 @@ msgstr "Tafuta katika Ukurasa"
 msgid "Find in page"
 msgstr "Tafuta katika ukurasa"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:422
 msgid "Focus Indicators"
 msgstr "Viashiria vya Umakini"
 
@@ -251,6 +280,10 @@ msgstr "Fuata Mfumo"
 #: data/ui/keyboard-shortcuts.ui:22
 msgid "Force Reload"
 msgstr "Lazimisha Kupakia Upya"
+
+#: data/ui/preferences.ui:373
+msgid "French"
+msgstr ""
 
 #: data/ui/keyboard-shortcuts.ui:67
 msgid "Fullscreen"
@@ -264,15 +297,23 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "Mteja wa WhatsApp Web wa GTK4"
 
+#: data/ui/preferences.ui:371
+msgid "Galician"
+msgstr ""
+
 #: data/ui/preferences.ui:13 data/ui/preferences.ui:162
 msgid "General"
 msgstr "Jumla"
+
+#: data/ui/preferences.ui:374
+msgid "German"
+msgstr ""
 
 #: data/ui/preferences.ui:317
 msgid "Header Bar Language Control"
 msgstr "Kidhibiti cha Lugha cha Upau wa Kichwa"
 
-#: data/ui/preferences.ui:400
+#: data/ui/preferences.ui:455
 msgid "Header Bar Zoom Controls"
 msgstr "Vidhibiti vya Ukuzaji vya Upau wa Kichwa"
 
@@ -284,7 +325,7 @@ msgstr "Jinsi arifa za vipakuliwa zinavyoonyeshwa"
 msgid "How much of the message to show"
 msgstr "Ni kiasi gani cha ujumbe cha kuonyesha"
 
-#: data/ui/preferences.ui:412
+#: data/ui/preferences.ui:467
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "Boresha uoanifu na teknolojia saidizi — kuanzisha upya kunahitajika"
 
@@ -300,12 +341,16 @@ msgstr "Ongeza kiwango cha ukuzaji"
 msgid "Inspect Element"
 msgstr "Kagua Kipengele"
 
+#: data/ui/preferences.ui:375
+msgid "Italian"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:56
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "Rukia akaunti 1–9 (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:534 src/tray.rs:60
-#: src/tray.rs:84 src/tray.rs:92 src/notifications.rs:306
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
 
@@ -327,7 +372,7 @@ msgstr ""
 msgid "Key features include:"
 msgstr "Vipengele muhimu ni pamoja na:"
 
-#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:172
+#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:192
 msgid "Keyboard Shortcuts"
 msgstr "Njia za Mkato za Kibodi"
 
@@ -336,6 +381,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "Njia za mkato za kibodi na vipengele vya tija"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
+#: data/ui/preferences.ui:361
 msgid "Language"
 msgstr "Lugha"
 
@@ -392,7 +438,7 @@ msgstr "Ujumbe"
 msgid "Minimize Window"
 msgstr "Punguza Dirisha"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:417
 msgid "Minimize animations and transitions"
 msgstr "Punguza uhuishaji na mipito"
 
@@ -400,7 +446,7 @@ msgstr "Punguza uhuishaji na mipito"
 msgid "Minimize the window"
 msgstr "Punguza dirisha"
 
-#: data/ui/preferences.ui:384
+#: data/ui/preferences.ui:439
 msgid "Minimum Zoom Level"
 msgstr "Kiwango cha Chini cha Ukuzaji"
 
@@ -408,7 +454,7 @@ msgstr "Kiwango cha Chini cha Ukuzaji"
 msgid "Mobile Layout"
 msgstr "Mpangilio wa Simu"
 
-#: data/ui/preferences.ui:358
+#: data/ui/preferences.ui:413
 msgid "Motion and Focus"
 msgstr "Mwendo na Kuangazia"
 
@@ -445,7 +491,7 @@ msgstr "Arifa"
 msgid "Notify when a file download completes"
 msgstr "Arifu wakati upakuaji wa faili unapokamilika"
 
-#: data/ui/preferences.ui:123 src/window.rs:1702 src/window.rs:1758
+#: data/ui/preferences.ui:123 src/window.rs:1770 src/window.rs:1826
 msgid "Open"
 msgstr "Fungua"
 
@@ -481,8 +527,12 @@ msgstr "Chagua kipengele cha kukagua"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "Cheza sauti ya arifa ya WhatsApp kwa ujumbe mpya"
 
+#: data/ui/preferences.ui:369
+msgid "Portuguese"
+msgstr ""
+
 #: data/ui/window.ui:255 data/ui/preferences.ui:10
-#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:166
+#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:186
 msgid "Preferences"
 msgstr "Mapendeleo"
 
@@ -498,7 +548,7 @@ msgstr "Akaunti Iliyopita"
 msgid "Previous match"
 msgstr "Iliyopita"
 
-#: data/ui/preferences.ui:333
+#: data/ui/preferences.ui:388
 msgid "Privacy"
 msgstr "Faragha"
 
@@ -510,7 +560,7 @@ msgstr "Vidhibiti vya faragha na mipangilio kamili ya ukaguzi wa tahajia"
 msgid "Proper clipboard integration for text and images"
 msgstr "Uunganishaji sahihi wa ubao wa kunakili kwa maandishi na picha"
 
-#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:185
+#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:205
 msgid "Quit"
 msgstr "Toka"
 
@@ -522,7 +572,7 @@ msgstr "Toka kwenye Programu"
 msgid "Quit Karere"
 msgstr "Toka kwenye Karere"
 
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:416
 msgid "Reduce Motion"
 msgstr "Punguza Mwendo"
 
@@ -568,11 +618,11 @@ msgstr "Endesha kwa Mandharinyuma"
 msgid "Run on Startup"
 msgstr "Endesha Wakati wa Kuanza"
 
-#: data/ui/preferences.ui:411
+#: data/ui/preferences.ui:466
 msgid "Screen Reader Optimizations"
 msgstr "Maboresho ya Kisomaji cha Skrini"
 
-#: data/ui/preferences.ui:408
+#: data/ui/preferences.ui:463
 msgid "Screen Reader Support"
 msgstr "Usaidizi wa Kisomaji cha Skrini"
 
@@ -580,7 +630,7 @@ msgstr "Usaidizi wa Kisomaji cha Skrini"
 msgid "Search the current page"
 msgstr "Tafuta ukurasa wa sasa"
 
-#: data/ui/preferences.ui:379
+#: data/ui/preferences.ui:434
 msgid "Set a minimum zoom level for all accounts"
 msgstr "Weka kiwango cha chini cha ukuzaji kwa akaunti zote"
 
@@ -596,6 +646,10 @@ msgstr "Onyesha Maandishi ya Ujumbe"
 msgid "Show Sender Name"
 msgstr "Onyesha Jina la Mtumaji"
 
+#: data/ui/preferences.ui:342
+msgid "Show a Transcribe button on each voice message"
+msgstr ""
+
 #: data/ui/preferences.ui:177
 msgid "Show notifications for incoming messages"
 msgstr "Onyesha arifa za ujumbe unaoingia"
@@ -609,11 +663,11 @@ msgstr ""
 msgid "Show this shortcuts dialog"
 msgstr "Onyesha kidirisha hiki cha njia za mkato"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:423
 msgid "Show visible outlines around focused elements"
 msgstr "Onyesha mistari inayoonekana kuzunguka vipengele vinavyolengwa"
 
-#: data/ui/preferences.ui:401
+#: data/ui/preferences.ui:456
 msgid "Show zoom buttons in the header bar"
 msgstr "Onyesha vitufe vya ukuzaji kwenye upau wa kichwa"
 
@@ -625,9 +679,19 @@ msgstr ""
 "Mpangilio wa paneli moja. Otomatiki: kwenye maganda ya simu au madirisha "
 "membamba; Imewezeshwa/Imezimwa: lazimisha kuwasha au kuzima kwa ukubwa wowote"
 
-#: data/ui/preferences.ui:337
+#: data/ui/preferences.ui:392
 msgid "Site Permissions"
 msgstr "Ruhusa za Tovuti"
+
+#: data/ui/preferences.ui:353
+msgid "Small (about 466 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:348
+msgid ""
+"Small is slower and about 466 MB, and handles Spanish better. Base is about "
+"142 MB."
+msgstr ""
 
 #: data/io.github.tobagin.karere.metainfo.xml.in:35
 msgid "Smooth performance with hardware acceleration"
@@ -636,6 +700,14 @@ msgstr "Utendaji laini ukiwa na uongezaji kasi wa maunzi"
 #: data/ui/preferences.ui:223
 msgid "Sounds"
 msgstr "Sauti"
+
+#: data/ui/preferences.ui:367
+msgid "Spanish"
+msgstr ""
+
+#: data/ui/preferences.ui:347
+msgid "Speech Model"
+msgstr ""
 
 #: data/ui/preferences.ui:296
 msgid "Spell Checking"
@@ -665,7 +737,7 @@ msgstr "Anza ukiwa umepunguzwa bila kuonyesha dirisha"
 msgid "Startup"
 msgstr "Kuanza"
 
-#: data/ui/preferences.ui:338
+#: data/ui/preferences.ui:393
 msgid "Stored allow/deny decisions for websites"
 msgstr "Maamuzi ya kuruhusu/kukataa yaliyohifadhiwa kwa tovuti"
 
@@ -706,9 +778,29 @@ msgstr "Thiago Fernandes"
 msgid "Toggle fullscreen mode"
 msgstr "Geuza hali ya skrini nzima"
 
+#: data/ui/preferences.ui:341
+msgid "Transcribe Voice Messages"
+msgstr ""
+
+#: data/ui/preferences.ui:337
+msgid "Transcription"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:139
 msgid "Turn notification banners and sounds off or on"
 msgstr ""
+
+#: data/ui/preferences.ui:338
+msgid ""
+"Turns a voice message into text on this computer. Nothing is sent to a "
+"transcription service. The speech model downloads the first time you "
+"transcribe."
+msgstr ""
+
+#: data/ui/preferences.ui:333
+#, fuzzy
+msgid "Voice Messages"
+msgstr "Ujumbe usiosomwa"
 
 #: data/ui/preferences.ui:38
 msgid "What happens when you close the window"
@@ -730,7 +822,7 @@ msgstr "Dirisha"
 msgid "Window Close Behavior"
 msgstr "Tabia ya Kufunga Dirisha"
 
-#: data/ui/preferences.ui:375 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "Ukuzaji"
 
@@ -767,28 +859,28 @@ msgid "whatsapp;chat;messaging;web;communication;"
 msgstr "whatsapp;mazungumzo;kutuma ujumbe;wavuti;mawasiliano;"
 
 #. Logged here, not before the split, so CEF subprocesses stay quiet.
-#: src/main.rs:123
+#: src/main.rs:125
 msgid "Karere starting"
 msgstr "Karere inaanza"
 
-#: src/web_view/clipboard_dnd.rs:112
+#: src/web_view/clipboard_dnd.rs:114
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:601
+#: src/web_view/clipboard_dnd.rs:624
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:603
+#: src/web_view/clipboard_dnd.rs:626
 #, fuzzy
 msgid "Choose File…"
 msgstr "Chagua…"
 
-#: src/web_view/clipboard_dnd.rs:619
+#: src/web_view/clipboard_dnd.rs:642
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:620
+#: src/web_view/clipboard_dnd.rs:643
 msgid "Attach"
 msgstr ""
 
@@ -800,157 +892,157 @@ msgstr ""
 msgid "Copy Link Address"
 msgstr ""
 
-#: src/window.rs:306
+#: src/window.rs:354
 msgid "Account"
 msgstr "Akaunti"
 
-#: src/window.rs:342
+#: src/window.rs:390
 #, fuzzy
 msgid "No connection"
 msgstr "mawasiliano"
 
-#: src/window.rs:343
+#: src/window.rs:391
 msgid "Waiting for the network — retrying…"
 msgstr ""
 
-#: src/window.rs:426
+#: src/window.rs:474
 msgid "{active} of {count}"
 msgstr ""
 
-#: src/window.rs:707
+#: src/window.rs:755
 msgid "Waiting for QR scan…"
 msgstr "Inasubiri uchanganuzi wa QR…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:731 src/tray.rs:86
+#: src/window.rs:778 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "ambazo hazijasomwa"
 msgstr[1] "ambazo hazijasomwa"
 
-#: src/window.rs:753
+#: src/window.rs:796
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:757
+#: src/window.rs:800
 #, fuzzy
 msgid "Mute notifications"
 msgstr "Arifa"
 
-#: src/window.rs:790
+#: src/window.rs:833
 msgid "Edit account"
 msgstr "Hariri akaunti"
 
-#: src/window.rs:806
+#: src/window.rs:849
 msgid "Remove account"
 msgstr "Ondoa akaunti"
 
-#: src/window.rs:808
+#: src/window.rs:851
 msgid "Can't remove the only account"
 msgstr "Haiwezi kuondoa akaunti pekee"
 
-#: src/window.rs:896
+#: src/window.rs:939
 msgid "Maximum of 9 accounts reached"
 msgstr "Kiwango cha juu cha akaunti 9 kimefikiwa"
 
-#: src/window.rs:922
+#: src/window.rs:965
 msgid "Label"
 msgstr "Lebo"
 
-#: src/window.rs:937
+#: src/window.rs:980
 msgid "Name"
 msgstr "Jina"
 
-#: src/window.rs:941
+#: src/window.rs:984
 msgid "WhatsApp ID"
 msgstr "Kitambulisho cha WhatsApp"
 
-#: src/window.rs:947
+#: src/window.rs:990
 #, fuzzy
 msgid "Position"
 msgstr "Eneo"
 
-#: src/window.rs:949
+#: src/window.rs:992
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:950
+#: src/window.rs:993
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:996 src/window.rs:1056 src/window.rs:1661
+#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
 msgid "Cancel"
 msgstr "Ghairi"
 
-#: src/window.rs:997
+#: src/window.rs:1040
 msgid "Save"
 msgstr "Hifadhi"
 
-#: src/window.rs:1005
+#: src/window.rs:1048
 msgid "Edit Account"
 msgstr "Hariri Akaunti"
 
-#: src/window.rs:1048
+#: src/window.rs:1091
 msgid "Remove account?"
 msgstr "Ondoa akaunti?"
 
-#: src/window.rs:1051
+#: src/window.rs:1094
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1057
+#: src/window.rs:1100
 msgid "Remove"
 msgstr "Ondoa"
 
-#: src/window.rs:1368
+#: src/window.rs:1412
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1411
+#: src/window.rs:1457
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
-#: src/window.rs:1663
+#: src/window.rs:1731
 #, fuzzy
 msgid "Open logs"
 msgstr "Fungua"
 
-#: src/window.rs:1697
+#: src/window.rs:1765
 msgid "{name} downloaded"
 msgstr ""
 
-#: src/window.rs:1704
+#: src/window.rs:1772
 #, fuzzy
 msgid "Show in Folder"
 msgstr "Onyesha Dirisha"
 
-#: src/window.rs:1749
+#: src/window.rs:1817
 #, fuzzy
 msgid "Download complete"
 msgstr "Saraka ya Vipakuliwa"
 
-#: src/window.rs:1776
+#: src/window.rs:1845
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "Saraka ya Vipakuliwa"
 
-#: src/window.rs:1780
+#: src/window.rs:1850
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1783
+#: src/window.rs:1853
 msgid "OK"
 msgstr ""
 
-#: src/actions.rs:198
+#: src/actions.rs:200
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:539
+#: src/actions.rs:542
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -960,85 +1052,152 @@ msgstr ""
 "uunganishaji wa eneo-kazi usio na mshono ukiwa na uwezo kamili wa ukataji "
 "miti na uripoti wa kuanguka"
 
-#: src/actions.rs:558
+#: src/actions.rs:561
 msgid "Source"
 msgstr "Chanzo"
 
-#: src/actions.rs:561
+#: src/actions.rs:564
 msgid "Special Thanks"
 msgstr "Shukrani za Pekee"
 
-#: src/actions.rs:592
+#: src/actions.rs:597
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:645
+#: src/actions.rs:652
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:649
+#: src/actions.rs:656
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
 msgstr ""
 
-#: src/tray.rs:111
+#: src/tray.rs:131
 msgid "Hide Window"
 msgstr "Ficha Dirisha"
 
-#: src/tray.rs:113
+#: src/tray.rs:133
 msgid "Show Window"
 msgstr "Onyesha Dirisha"
 
-#: src/tray.rs:178
+#: src/tray.rs:198
 msgid "About Karere"
 msgstr "Kuhusu Karere"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:104
 msgid "Restart Karere?"
 msgstr "Anzisha upya Karere?"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:105
 msgid "Later"
 msgstr "Baadaye"
 
-#: src/preferences.rs:107
+#: src/preferences.rs:106
 msgid "Restart Now"
 msgstr "Anzisha Upya Sasa"
 
-#: src/preferences.rs:291
+#: src/preferences.rs:298
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Mabadiliko ya lugha yatatumika baada ya Karere kuanzishwa upya."
 
-#: src/preferences.rs:326
+#: src/preferences.rs:333
 msgid "System Default"
 msgstr "Chaguo-msingi la Mfumo"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:360
 msgid "The language change takes effect after Karere restarts."
 msgstr "Mabadiliko ya lugha yatatumika baada ya Karere kuanzishwa upya."
 
-#: src/preferences.rs:399
+#: src/preferences.rs:406
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:509
+#: src/preferences.rs:547
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:510
+#: src/preferences.rs:548
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:511
+#: src/preferences.rs:549
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:521
+#: src/preferences.rs:559
 msgid "Remove this decision"
+msgstr ""
+
+#: src/voice/mod.rs:215
+msgid "Transcribe"
+msgstr ""
+
+#: src/voice/mod.rs:216
+msgid "Transcribing…"
+msgstr ""
+
+#: src/voice/mod.rs:217
+msgid "Downloading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:218
+msgid "Loading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:219
+msgid "Couldn't find this voice message. Scroll it into view and try again."
+msgstr ""
+
+#: src/voice/mod.rs:220
+msgid "View-once voice messages are not transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:221
+msgid "This is not a voice message."
+msgstr ""
+
+#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+msgid "Couldn't read this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:223 src/voice/mod.rs:441
+msgid "This voice message is too large to transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:404
+msgid "Only the first 15 minutes were transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:438
+msgid "Voice transcription is turned off in Preferences."
+msgstr ""
+
+#: src/voice/mod.rs:443
+msgid ""
+"Couldn't download the speech model. Check your connection and try again."
+msgstr ""
+
+#: src/voice/mod.rs:446
+msgid ""
+"The speech model file looks damaged. It will be downloaded again the next "
+"time you transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:448
+msgid "Couldn't load the speech model."
+msgstr ""
+
+#: src/voice/mod.rs:449
+msgid "Couldn't transcribe this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:450
+msgid "No speech recognized."
 msgstr ""
 
 #: src/notifications.rs:235
@@ -1153,15 +1312,15 @@ msgstr ""
 msgid "MIDI device access"
 msgstr ""
 
-#: src/handlers/request.rs:127
+#: src/handlers/request.rs:130
 msgid "Web view crashed — reconnecting…"
 msgstr ""
 
-#: src/handlers/request.rs:130
+#: src/handlers/request.rs:133
 msgid "Web view keeps crashing."
 msgstr ""
 
-#: src/handlers/request.rs:132
+#: src/handlers/request.rs:135
 msgid ""
 "The embedded WhatsApp view crashed repeatedly. Open the logs to investigate."
 msgstr ""

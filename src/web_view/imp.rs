@@ -564,6 +564,53 @@ impl KarereWebView {
         }
     }
 
+    fn execute_in(browser: &Browser, script: &str) {
+        if let Some(frame) = browser.main_frame() {
+            frame.execute_java_script(
+                Some(&CefString::from(script)),
+                Some(&CefString::from("karere://voice")),
+                0,
+            );
+        }
+    }
+
+    /// Run `script` in every account browser (and the legacy single browser).
+    pub fn run_js_all(&self, script: &str) {
+        let browsers: Vec<Browser> = self.browsers.lock().values().cloned().collect();
+        if browsers.is_empty() {
+            if let Some(browser) = self.browser.lock().clone() {
+                Self::execute_in(&browser, script);
+            }
+            return;
+        }
+        for browser in &browsers {
+            Self::execute_in(browser, script);
+        }
+    }
+
+    /// Run `script` in the browser with this CEF id, if this view owns it.
+    pub fn run_js_on_browser(&self, browser_id: i32, script: &str) -> bool {
+        let browser = {
+            let pooled = self
+                .browsers
+                .lock()
+                .values()
+                .find(|browser| browser.identifier() == browser_id)
+                .cloned();
+            pooled.or_else(|| {
+                self.browser
+                    .lock()
+                    .clone()
+                    .filter(|browser| browser.identifier() == browser_id)
+            })
+        };
+        let Some(browser) = browser else {
+            return false;
+        };
+        Self::execute_in(&browser, script);
+        true
+    }
+
     pub fn reload(&self) {
         if let Some(browser) = self.browser.lock().as_ref() {
             browser.reload();

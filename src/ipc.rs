@@ -111,6 +111,14 @@ pub enum RendererMessage {
     PageBackground {
         color: String,
     },
+    /// One voice note to transcribe locally. `audio_base64` is the Ogg/Opus
+    /// blob; the page reads it without playing the note.
+    TranscribeVoice {
+        request_id: String,
+        message_id: String,
+        mime: String,
+        audio_base64: String,
+    },
     #[cfg(debug_assertions)]
     Pong,
 }
@@ -219,6 +227,7 @@ impl RendererMessage {
         "SetClipboard",
         "SetClipboardImage",
         "PageBackground",
+        "TranscribeVoice",
         #[cfg(debug_assertions)]
         "Pong",
     ];
@@ -235,6 +244,7 @@ impl RendererMessage {
             RendererMessage::SetClipboard { .. } => "SetClipboard",
             RendererMessage::SetClipboardImage { .. } => "SetClipboardImage",
             RendererMessage::PageBackground { .. } => "PageBackground",
+            RendererMessage::TranscribeVoice { .. } => "TranscribeVoice",
             #[cfg(debug_assertions)]
             RendererMessage::Pong => "Pong",
         }
@@ -365,6 +375,12 @@ mod tests {
             },
             RendererMessage::PageBackground {
                 color: "rgb(29, 31, 31)".into(),
+            },
+            RendererMessage::TranscribeVoice {
+                request_id: "r1".into(),
+                message_id: "3EB0".into(),
+                mime: "audio/ogg; codecs=opus".into(),
+                audio_base64: "T2dnUw==".into(),
             },
             #[cfg(debug_assertions)]
             RendererMessage::Pong,

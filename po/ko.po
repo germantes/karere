@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:30+0000\n"
+"POT-Creation-Date: 2026-12-15 20:44+0000\n"
 "PO-Revision-Date: 2026-06-06 20:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,11 @@ msgstr "정보"
 msgid "About dialog showing application information"
 msgstr "애플리케이션 정보를 표시하는 정보 대화 상자"
 
-#: data/ui/preferences.ui:354
+#: data/ui/preferences.ui:409
 msgid "Accessibility"
 msgstr "접근성"
 
-#: data/ui/preferences.ui:378
+#: data/ui/preferences.ui:433
 msgid "Accessibility Zoom"
 msgstr "접근성 확대/축소"
 
@@ -62,7 +62,7 @@ msgstr "애플리케이션 언어입니다. 다시 시작이 필요합니다."
 msgid "Application preferences and settings dialog"
 msgstr "애플리케이션 기본 설정 및 설정 대화 상자"
 
-#: data/ui/preferences.ui:385
+#: data/ui/preferences.ui:440
 msgid "Applied to all webviews"
 msgstr "모든 웹뷰에 적용됨"
 
@@ -83,6 +83,15 @@ msgstr "자동"
 msgid "Auto-Detect Language"
 msgstr "언어 자동 감지"
 
+#: data/ui/preferences.ui:366
+#, fuzzy
+msgid "Auto-detect"
+msgstr "언어 자동 감지"
+
+#: data/ui/preferences.ui:362
+msgid "Auto-detect, or force a language. Spanish works with either model."
+msgstr ""
+
 #: data/ui/preferences.ui:52
 msgid "Auto: shown when a system tray is available"
 msgstr "자동: 시스템 트레이를 사용할 수 있을 때 표시"
@@ -90,6 +99,14 @@ msgstr "자동: 시스템 트레이를 사용할 수 있을 때 표시"
 #: data/ui/preferences.ui:312
 msgid "Automatically fix common spelling mistakes"
 msgstr "흔한 맞춤법 실수를 자동으로 수정합니다"
+
+#: data/ui/preferences.ui:352
+msgid "Base (about 142 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:372
+msgid "Basque"
+msgstr ""
 
 #: data/ui/preferences.ui:93
 msgid "Blend the window and header bar with WhatsApp Web's background"
@@ -114,6 +131,10 @@ msgstr ""
 "높은 렌더링 엔진을 제공하면서도 동일한 네이티브 GTK4/libadwaita 셸을 유지합니"
 "다."
 
+#: data/ui/preferences.ui:370
+msgid "Catalan"
+msgstr ""
+
 #: data/ui/preferences.ui:182
 msgid "Change Tray Icon on Message"
 msgstr "메시지 수신 시 트레이 아이콘 변경"
@@ -134,7 +155,7 @@ msgstr "애플리케이션 색 구성표를 선택합니다"
 msgid "Choose…"
 msgstr "선택…"
 
-#: data/ui/preferences.ui:341
+#: data/ui/preferences.ui:396
 msgid "Clear All"
 msgstr "모두 지우기"
 
@@ -150,7 +171,7 @@ msgstr "창 닫기"
 msgid "Close the window"
 msgstr "창을 닫습니다"
 
-#: data/ui/window.ui:265 src/window.rs:1662
+#: data/ui/window.ui:265 src/window.rs:1730
 msgid "Copy Diagnostic Info"
 msgstr ""
 
@@ -166,7 +187,7 @@ msgstr "어둡게"
 msgid "Decrease the zoom level"
 msgstr "확대/축소 수준을 낮춥니다"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:426 src/preferences.rs:434
+#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
 msgid "Default (Downloads)"
 msgstr "기본값 (다운로드)"
 
@@ -195,7 +216,7 @@ msgstr "알림에 메시지 내용을 표시합니다"
 msgid "Display the contact name in notifications"
 msgstr "알림에 연락처 이름을 표시합니다"
 
-#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:159
+#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:179
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -210,6 +231,10 @@ msgstr "다운로드 알림"
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "다운로드"
+
+#: data/ui/preferences.ui:376
+msgid "Dutch"
+msgstr ""
 
 #: data/ui/preferences.ui:311
 msgid "Enable Auto-Correct"
@@ -227,6 +252,10 @@ msgstr "맞춤법 검사 사용"
 msgid "Enabled"
 msgstr "사용함"
 
+#: data/ui/preferences.ui:368
+msgid "English"
+msgstr ""
+
 #: data/ui/preferences.ui:145
 msgid "Experimental"
 msgstr ""
@@ -239,7 +268,7 @@ msgstr "페이지에서 찾기"
 msgid "Find in page"
 msgstr "페이지에서 찾기"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:422
 msgid "Focus Indicators"
 msgstr "초점 표시기"
 
@@ -250,6 +279,10 @@ msgstr "시스템 설정 따르기"
 #: data/ui/keyboard-shortcuts.ui:22
 msgid "Force Reload"
 msgstr "강제로 다시 불러오기"
+
+#: data/ui/preferences.ui:373
+msgid "French"
+msgstr ""
 
 #: data/ui/keyboard-shortcuts.ui:67
 msgid "Fullscreen"
@@ -263,15 +296,23 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "GTK4 WhatsApp Web 클라이언트"
 
+#: data/ui/preferences.ui:371
+msgid "Galician"
+msgstr ""
+
 #: data/ui/preferences.ui:13 data/ui/preferences.ui:162
 msgid "General"
 msgstr "일반"
+
+#: data/ui/preferences.ui:374
+msgid "German"
+msgstr ""
 
 #: data/ui/preferences.ui:317
 msgid "Header Bar Language Control"
 msgstr "헤더 바 언어 컨트롤"
 
-#: data/ui/preferences.ui:400
+#: data/ui/preferences.ui:455
 msgid "Header Bar Zoom Controls"
 msgstr "헤더 바 확대/축소 컨트롤"
 
@@ -283,7 +324,7 @@ msgstr "다운로드 알림 표시 방식"
 msgid "How much of the message to show"
 msgstr "표시할 메시지 분량"
 
-#: data/ui/preferences.ui:412
+#: data/ui/preferences.ui:467
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "보조 기술과의 호환성을 개선합니다 — 다시 시작해야 함"
 
@@ -299,12 +340,16 @@ msgstr "확대/축소 수준을 높입니다"
 msgid "Inspect Element"
 msgstr "요소 검사"
 
+#: data/ui/preferences.ui:375
+msgid "Italian"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:56
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "계정 1–9로 이동 (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:534 src/tray.rs:60
-#: src/tray.rs:84 src/tray.rs:92 src/notifications.rs:306
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
 
@@ -325,7 +370,7 @@ msgstr ""
 msgid "Key features include:"
 msgstr "주요 기능:"
 
-#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:172
+#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:192
 msgid "Keyboard Shortcuts"
 msgstr "키보드 단축키"
 
@@ -334,6 +379,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "키보드 단축키 및 생산성 기능"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
+#: data/ui/preferences.ui:361
 msgid "Language"
 msgstr "언어"
 
@@ -390,7 +436,7 @@ msgstr "메시지"
 msgid "Minimize Window"
 msgstr "창 최소화"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:417
 msgid "Minimize animations and transitions"
 msgstr "애니메이션과 전환을 최소화합니다"
 
@@ -398,7 +444,7 @@ msgstr "애니메이션과 전환을 최소화합니다"
 msgid "Minimize the window"
 msgstr "창을 최소화합니다"
 
-#: data/ui/preferences.ui:384
+#: data/ui/preferences.ui:439
 msgid "Minimum Zoom Level"
 msgstr "최소 확대/축소 수준"
 
@@ -406,7 +452,7 @@ msgstr "최소 확대/축소 수준"
 msgid "Mobile Layout"
 msgstr "모바일 레이아웃"
 
-#: data/ui/preferences.ui:358
+#: data/ui/preferences.ui:413
 msgid "Motion and Focus"
 msgstr "모션 및 포커스"
 
@@ -443,7 +489,7 @@ msgstr "알림"
 msgid "Notify when a file download completes"
 msgstr "파일 다운로드가 완료되면 알립니다"
 
-#: data/ui/preferences.ui:123 src/window.rs:1702 src/window.rs:1758
+#: data/ui/preferences.ui:123 src/window.rs:1770 src/window.rs:1826
 msgid "Open"
 msgstr "열기"
 
@@ -477,8 +523,12 @@ msgstr "검사할 요소를 선택합니다"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "새 메시지에 WhatsApp 알림 소리를 재생합니다"
 
+#: data/ui/preferences.ui:369
+msgid "Portuguese"
+msgstr ""
+
 #: data/ui/window.ui:255 data/ui/preferences.ui:10
-#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:166
+#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:186
 msgid "Preferences"
 msgstr "기본 설정"
 
@@ -494,7 +544,7 @@ msgstr "이전 계정"
 msgid "Previous match"
 msgstr "이전 일치 항목"
 
-#: data/ui/preferences.ui:333
+#: data/ui/preferences.ui:388
 msgid "Privacy"
 msgstr "개인 정보"
 
@@ -506,7 +556,7 @@ msgstr "개인 정보 컨트롤 및 포괄적인 맞춤법 검사 설정"
 msgid "Proper clipboard integration for text and images"
 msgstr "텍스트 및 이미지에 대한 적절한 클립보드 통합"
 
-#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:185
+#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:205
 msgid "Quit"
 msgstr "종료"
 
@@ -518,7 +568,7 @@ msgstr "애플리케이션 종료"
 msgid "Quit Karere"
 msgstr "Karere 종료"
 
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:416
 msgid "Reduce Motion"
 msgstr "동작 줄이기"
 
@@ -564,11 +614,11 @@ msgstr "백그라운드에서 실행"
 msgid "Run on Startup"
 msgstr "시작 시 실행"
 
-#: data/ui/preferences.ui:411
+#: data/ui/preferences.ui:466
 msgid "Screen Reader Optimizations"
 msgstr "스크린 리더 최적화"
 
-#: data/ui/preferences.ui:408
+#: data/ui/preferences.ui:463
 msgid "Screen Reader Support"
 msgstr "스크린 리더 지원"
 
@@ -576,7 +626,7 @@ msgstr "스크린 리더 지원"
 msgid "Search the current page"
 msgstr "현재 페이지를 검색합니다"
 
-#: data/ui/preferences.ui:379
+#: data/ui/preferences.ui:434
 msgid "Set a minimum zoom level for all accounts"
 msgstr "모든 계정에 최소 확대/축소 수준을 설정합니다"
 
@@ -592,6 +642,10 @@ msgstr "메시지 내용 표시"
 msgid "Show Sender Name"
 msgstr "보낸 사람 이름 표시"
 
+#: data/ui/preferences.ui:342
+msgid "Show a Transcribe button on each voice message"
+msgstr ""
+
 #: data/ui/preferences.ui:177
 msgid "Show notifications for incoming messages"
 msgstr "수신 메시지에 대한 알림을 표시합니다"
@@ -604,11 +658,11 @@ msgstr "헤더 바에 맞춤법 검사 언어 드롭다운을 표시합니다"
 msgid "Show this shortcuts dialog"
 msgstr "이 단축키 대화 상자 표시"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:423
 msgid "Show visible outlines around focused elements"
 msgstr "초점이 있는 요소 주위에 윤곽선을 표시합니다"
 
-#: data/ui/preferences.ui:401
+#: data/ui/preferences.ui:456
 msgid "Show zoom buttons in the header bar"
 msgstr "헤더 바에 확대/축소 버튼을 표시합니다"
 
@@ -620,9 +674,19 @@ msgstr ""
 "단일 창 레이아웃. 자동: 모바일 셸이나 좁은 창에서 적용; 사용함/사용 안 함: 크"
 "기와 관계없이 강제로 켜거나 끔"
 
-#: data/ui/preferences.ui:337
+#: data/ui/preferences.ui:392
 msgid "Site Permissions"
 msgstr "사이트 권한"
+
+#: data/ui/preferences.ui:353
+msgid "Small (about 466 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:348
+msgid ""
+"Small is slower and about 466 MB, and handles Spanish better. Base is about "
+"142 MB."
+msgstr ""
 
 #: data/io.github.tobagin.karere.metainfo.xml.in:35
 msgid "Smooth performance with hardware acceleration"
@@ -631,6 +695,14 @@ msgstr "하드웨어 가속을 통한 부드러운 성능"
 #: data/ui/preferences.ui:223
 msgid "Sounds"
 msgstr "소리"
+
+#: data/ui/preferences.ui:367
+msgid "Spanish"
+msgstr ""
+
+#: data/ui/preferences.ui:347
+msgid "Speech Model"
+msgstr ""
 
 #: data/ui/preferences.ui:296
 msgid "Spell Checking"
@@ -660,7 +732,7 @@ msgstr "창을 표시하지 않고 최소화된 상태로 시작합니다"
 msgid "Startup"
 msgstr "시작"
 
-#: data/ui/preferences.ui:338
+#: data/ui/preferences.ui:393
 msgid "Stored allow/deny decisions for websites"
 msgstr "웹사이트에 저장된 허용/거부 결정"
 
@@ -701,9 +773,29 @@ msgstr "Thiago Fernandes"
 msgid "Toggle fullscreen mode"
 msgstr "전체 화면 모드 전환"
 
+#: data/ui/preferences.ui:341
+msgid "Transcribe Voice Messages"
+msgstr ""
+
+#: data/ui/preferences.ui:337
+msgid "Transcription"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:139
 msgid "Turn notification banners and sounds off or on"
 msgstr ""
+
+#: data/ui/preferences.ui:338
+msgid ""
+"Turns a voice message into text on this computer. Nothing is sent to a "
+"transcription service. The speech model downloads the first time you "
+"transcribe."
+msgstr ""
+
+#: data/ui/preferences.ui:333
+#, fuzzy
+msgid "Voice Messages"
+msgstr "읽지 않은 메시지"
 
 #: data/ui/preferences.ui:38
 msgid "What happens when you close the window"
@@ -725,7 +817,7 @@ msgstr "창"
 msgid "Window Close Behavior"
 msgstr "창 닫기 동작"
 
-#: data/ui/preferences.ui:375 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "확대/축소"
 
@@ -762,28 +854,28 @@ msgid "whatsapp;chat;messaging;web;communication;"
 msgstr "whatsapp;chat;messaging;web;communication;채팅;메시지;웹;통신;"
 
 #. Logged here, not before the split, so CEF subprocesses stay quiet.
-#: src/main.rs:123
+#: src/main.rs:125
 msgid "Karere starting"
 msgstr "Karere 시작 중"
 
-#: src/web_view/clipboard_dnd.rs:112
+#: src/web_view/clipboard_dnd.rs:114
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:601
+#: src/web_view/clipboard_dnd.rs:624
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:603
+#: src/web_view/clipboard_dnd.rs:626
 #, fuzzy
 msgid "Choose File…"
 msgstr "선택…"
 
-#: src/web_view/clipboard_dnd.rs:619
+#: src/web_view/clipboard_dnd.rs:642
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:620
+#: src/web_view/clipboard_dnd.rs:643
 msgid "Attach"
 msgstr ""
 
@@ -795,156 +887,156 @@ msgstr ""
 msgid "Copy Link Address"
 msgstr ""
 
-#: src/window.rs:306
+#: src/window.rs:354
 msgid "Account"
 msgstr "계정"
 
-#: src/window.rs:342
+#: src/window.rs:390
 #, fuzzy
 msgid "No connection"
 msgstr "통신"
 
-#: src/window.rs:343
+#: src/window.rs:391
 msgid "Waiting for the network — retrying…"
 msgstr ""
 
-#: src/window.rs:426
+#: src/window.rs:474
 msgid "{active} of {count}"
 msgstr ""
 
-#: src/window.rs:707
+#: src/window.rs:755
 msgid "Waiting for QR scan…"
 msgstr "QR 스캔 대기 중…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:731 src/tray.rs:86
+#: src/window.rs:778 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "읽지 않음"
 
-#: src/window.rs:753
+#: src/window.rs:796
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:757
+#: src/window.rs:800
 #, fuzzy
 msgid "Mute notifications"
 msgstr "알림"
 
-#: src/window.rs:790
+#: src/window.rs:833
 msgid "Edit account"
 msgstr "계정 편집"
 
-#: src/window.rs:806
+#: src/window.rs:849
 msgid "Remove account"
 msgstr "계정 제거"
 
-#: src/window.rs:808
+#: src/window.rs:851
 msgid "Can't remove the only account"
 msgstr "유일한 계정은 제거할 수 없습니다"
 
-#: src/window.rs:896
+#: src/window.rs:939
 msgid "Maximum of 9 accounts reached"
 msgstr "최대 9개 계정에 도달했습니다"
 
-#: src/window.rs:922
+#: src/window.rs:965
 msgid "Label"
 msgstr "레이블"
 
-#: src/window.rs:937
+#: src/window.rs:980
 msgid "Name"
 msgstr "이름"
 
-#: src/window.rs:941
+#: src/window.rs:984
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:947
+#: src/window.rs:990
 #, fuzzy
 msgid "Position"
 msgstr "위치"
 
-#: src/window.rs:949
+#: src/window.rs:992
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:950
+#: src/window.rs:993
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:996 src/window.rs:1056 src/window.rs:1661
+#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
 msgid "Cancel"
 msgstr "취소"
 
-#: src/window.rs:997
+#: src/window.rs:1040
 msgid "Save"
 msgstr "저장"
 
-#: src/window.rs:1005
+#: src/window.rs:1048
 msgid "Edit Account"
 msgstr "계정 편집"
 
-#: src/window.rs:1048
+#: src/window.rs:1091
 msgid "Remove account?"
 msgstr "계정을 제거하시겠습니까?"
 
-#: src/window.rs:1051
+#: src/window.rs:1094
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1057
+#: src/window.rs:1100
 msgid "Remove"
 msgstr "제거"
 
-#: src/window.rs:1368
+#: src/window.rs:1412
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1411
+#: src/window.rs:1457
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
-#: src/window.rs:1663
+#: src/window.rs:1731
 #, fuzzy
 msgid "Open logs"
 msgstr "열기"
 
-#: src/window.rs:1697
+#: src/window.rs:1765
 msgid "{name} downloaded"
 msgstr ""
 
-#: src/window.rs:1704
+#: src/window.rs:1772
 #, fuzzy
 msgid "Show in Folder"
 msgstr "창 표시"
 
-#: src/window.rs:1749
+#: src/window.rs:1817
 #, fuzzy
 msgid "Download complete"
 msgstr "다운로드 디렉터리"
 
-#: src/window.rs:1776
+#: src/window.rs:1845
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "다운로드 디렉터리"
 
-#: src/window.rs:1780
+#: src/window.rs:1850
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1783
+#: src/window.rs:1853
 msgid "OK"
 msgstr ""
 
-#: src/actions.rs:198
+#: src/actions.rs:200
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:539
+#: src/actions.rs:542
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -953,85 +1045,152 @@ msgstr ""
 "포괄적인 로깅 및 충돌 보고 기능과 함께 원활한 데스크톱 통합을 제공하는 현대적"
 "인 네이티브 GTK4/LibAdwaita WhatsApp Web 래퍼"
 
-#: src/actions.rs:558
+#: src/actions.rs:561
 msgid "Source"
 msgstr "소스"
 
-#: src/actions.rs:561
+#: src/actions.rs:564
 msgid "Special Thanks"
 msgstr "특별히 감사드립니다"
 
-#: src/actions.rs:592
+#: src/actions.rs:597
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:645
+#: src/actions.rs:652
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:649
+#: src/actions.rs:656
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
 msgstr ""
 
-#: src/tray.rs:111
+#: src/tray.rs:131
 msgid "Hide Window"
 msgstr "창 숨기기"
 
-#: src/tray.rs:113
+#: src/tray.rs:133
 msgid "Show Window"
 msgstr "창 표시"
 
-#: src/tray.rs:178
+#: src/tray.rs:198
 msgid "About Karere"
 msgstr "Karere 정보"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:104
 msgid "Restart Karere?"
 msgstr "Karere를 다시 시작할까요?"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:105
 msgid "Later"
 msgstr "나중에"
 
-#: src/preferences.rs:107
+#: src/preferences.rs:106
 msgid "Restart Now"
 msgstr "지금 다시 시작"
 
-#: src/preferences.rs:291
+#: src/preferences.rs:298
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "언어 변경 사항은 Karere를 다시 시작한 후에 적용됩니다."
 
-#: src/preferences.rs:326
+#: src/preferences.rs:333
 msgid "System Default"
 msgstr "시스템 기본값"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:360
 msgid "The language change takes effect after Karere restarts."
 msgstr "언어 변경 사항은 Karere를 다시 시작한 후에 적용됩니다."
 
-#: src/preferences.rs:399
+#: src/preferences.rs:406
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:509
+#: src/preferences.rs:547
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:510
+#: src/preferences.rs:548
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:511
+#: src/preferences.rs:549
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:521
+#: src/preferences.rs:559
 msgid "Remove this decision"
+msgstr ""
+
+#: src/voice/mod.rs:215
+msgid "Transcribe"
+msgstr ""
+
+#: src/voice/mod.rs:216
+msgid "Transcribing…"
+msgstr ""
+
+#: src/voice/mod.rs:217
+msgid "Downloading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:218
+msgid "Loading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:219
+msgid "Couldn't find this voice message. Scroll it into view and try again."
+msgstr ""
+
+#: src/voice/mod.rs:220
+msgid "View-once voice messages are not transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:221
+msgid "This is not a voice message."
+msgstr ""
+
+#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+msgid "Couldn't read this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:223 src/voice/mod.rs:441
+msgid "This voice message is too large to transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:404
+msgid "Only the first 15 minutes were transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:438
+msgid "Voice transcription is turned off in Preferences."
+msgstr ""
+
+#: src/voice/mod.rs:443
+msgid ""
+"Couldn't download the speech model. Check your connection and try again."
+msgstr ""
+
+#: src/voice/mod.rs:446
+msgid ""
+"The speech model file looks damaged. It will be downloaded again the next "
+"time you transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:448
+msgid "Couldn't load the speech model."
+msgstr ""
+
+#: src/voice/mod.rs:449
+msgid "Couldn't transcribe this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:450
+msgid "No speech recognized."
 msgstr ""
 
 #: src/notifications.rs:235
@@ -1146,15 +1305,15 @@ msgstr ""
 msgid "MIDI device access"
 msgstr ""
 
-#: src/handlers/request.rs:127
+#: src/handlers/request.rs:130
 msgid "Web view crashed — reconnecting…"
 msgstr ""
 
-#: src/handlers/request.rs:130
+#: src/handlers/request.rs:133
 msgid "Web view keeps crashing."
 msgstr ""
 
-#: src/handlers/request.rs:132
+#: src/handlers/request.rs:135
 msgid ""
 "The embedded WhatsApp view crashed repeatedly. Open the logs to investigate."
 msgstr ""

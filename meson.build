@@ -41,6 +41,10 @@ endif
 # matching app-id (.Devel) + GSettings schema and shows the devel headerbar.
 cargo_env += [ 'KARERE_APP_ID=' + base_id ]
 cargo_env += [ 'KARERE_PROFILE=' + profile ]
+# whisper-rs-sys: use the bindings shipped in the crate (no libclang) and do
+# not pass -march=native, so a Flatpak built on one CPU still runs on another.
+cargo_env += [ 'WHISPER_DONT_GENERATE_BINDINGS=1' ]
+cargo_env += [ 'GGML_NATIVE=OFF' ]
 
 custom_target('cargo-build',
   build_by_default: true,

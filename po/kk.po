@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:30+0000\n"
+"POT-Creation-Date: 2026-12-15 20:44+0000\n"
 "PO-Revision-Date: 2026-04-24 00:00+0000\n"
 "Last-Translator: AnmiTaliDev <anmitalidev@nuros.org>\n"
 "Language-Team: Kazakh\n"
@@ -25,11 +25,11 @@ msgstr "Бағдарлама туралы"
 msgid "About dialog showing application information"
 msgstr "Қолданба ақпаратын көрсететін «Туралы» терезесі"
 
-#: data/ui/preferences.ui:354
+#: data/ui/preferences.ui:409
 msgid "Accessibility"
 msgstr "Арнайы мүмкіндіктер"
 
-#: data/ui/preferences.ui:378
+#: data/ui/preferences.ui:433
 msgid "Accessibility Zoom"
 msgstr "Арнайы мүмкіндіктер ұлғайтуы"
 
@@ -57,7 +57,7 @@ msgstr "Қолданба тілі. Қайта іске қосуды талап �
 msgid "Application preferences and settings dialog"
 msgstr "Қолданба параметрлері мен баптаулар терезесі"
 
-#: data/ui/preferences.ui:385
+#: data/ui/preferences.ui:440
 msgid "Applied to all webviews"
 msgstr "Барлық веб-көріністерге қолданылады"
 
@@ -78,6 +78,15 @@ msgstr "Автоматты"
 msgid "Auto-Detect Language"
 msgstr "Тілді автоматты анықтау"
 
+#: data/ui/preferences.ui:366
+#, fuzzy
+msgid "Auto-detect"
+msgstr "Тілді автоматты анықтау"
+
+#: data/ui/preferences.ui:362
+msgid "Auto-detect, or force a language. Spanish works with either model."
+msgstr ""
+
 #: data/ui/preferences.ui:52
 msgid "Auto: shown when a system tray is available"
 msgstr "Авто: жүйе наусы қолжетімді болғанда көрсетіледі"
@@ -85,6 +94,14 @@ msgstr "Авто: жүйе наусы қолжетімді болғанда кө
 #: data/ui/preferences.ui:312
 msgid "Automatically fix common spelling mistakes"
 msgstr "Жиі кездесетін емле қателерін автоматты түзету"
+
+#: data/ui/preferences.ui:352
+msgid "Base (about 142 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:372
+msgid "Basque"
+msgstr ""
 
 #: data/ui/preferences.ui:93
 msgid "Blend the window and header bar with WhatsApp Web's background"
@@ -109,6 +126,10 @@ msgstr ""
 "бойынша масштабты және жылдамырақ әрі үйлесімдірек көрсету қозғалтқышын "
 "әкеледі, сонымен бірге сол нативті GTK4/libadwaita қабығын сақтайды."
 
+#: data/ui/preferences.ui:370
+msgid "Catalan"
+msgstr ""
+
 #: data/ui/preferences.ui:182
 msgid "Change Tray Icon on Message"
 msgstr "Хабарлама келгенде науаша белгішесін өзгерту"
@@ -129,7 +150,7 @@ msgstr "Бағдарламаның түс схемасын таңдау"
 msgid "Choose…"
 msgstr "Таңдау…"
 
-#: data/ui/preferences.ui:341
+#: data/ui/preferences.ui:396
 msgid "Clear All"
 msgstr "Барлығын тазалау"
 
@@ -145,7 +166,7 @@ msgstr "Терезені жабу"
 msgid "Close the window"
 msgstr "Терезені жабу"
 
-#: data/ui/window.ui:265 src/window.rs:1662
+#: data/ui/window.ui:265 src/window.rs:1730
 msgid "Copy Diagnostic Info"
 msgstr ""
 
@@ -161,7 +182,7 @@ msgstr "Қараңғы"
 msgid "Decrease the zoom level"
 msgstr "Масштаб деңгейін азайту"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:426 src/preferences.rs:434
+#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
 msgid "Default (Downloads)"
 msgstr "Әдепкі (Жүктеулер)"
 
@@ -190,7 +211,7 @@ msgstr "Хабарландыруларда хабарлама мазмұнын �
 msgid "Display the contact name in notifications"
 msgstr "Хабарландыруларда контакт атын көрсету"
 
-#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:159
+#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:179
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -205,6 +226,10 @@ msgstr "Жүктеу хабарландырулары"
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "Жүктеулер"
+
+#: data/ui/preferences.ui:376
+msgid "Dutch"
+msgstr ""
 
 #: data/ui/preferences.ui:311
 msgid "Enable Auto-Correct"
@@ -222,6 +247,10 @@ msgstr "Емлені тексеруді қосу"
 msgid "Enabled"
 msgstr "Қосылған"
 
+#: data/ui/preferences.ui:368
+msgid "English"
+msgstr ""
+
 #: data/ui/preferences.ui:145
 msgid "Experimental"
 msgstr ""
@@ -234,7 +263,7 @@ msgstr "Бетте табу"
 msgid "Find in page"
 msgstr "Бетте табу"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:422
 msgid "Focus Indicators"
 msgstr "Фокус индикаторлары"
 
@@ -245,6 +274,10 @@ msgstr "Жүйе параметрін қолдану"
 #: data/ui/keyboard-shortcuts.ui:22
 msgid "Force Reload"
 msgstr "Мәжбүрлеп қайта жүктеу"
+
+#: data/ui/preferences.ui:373
+msgid "French"
+msgstr ""
 
 #: data/ui/keyboard-shortcuts.ui:67
 msgid "Fullscreen"
@@ -258,15 +291,23 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "GTK4 WhatsApp Web клиенті"
 
+#: data/ui/preferences.ui:371
+msgid "Galician"
+msgstr ""
+
 #: data/ui/preferences.ui:13 data/ui/preferences.ui:162
 msgid "General"
 msgstr "Жалпы"
+
+#: data/ui/preferences.ui:374
+msgid "German"
+msgstr ""
 
 #: data/ui/preferences.ui:317
 msgid "Header Bar Language Control"
 msgstr "Тақырып жолағында тіл басқаруы"
 
-#: data/ui/preferences.ui:400
+#: data/ui/preferences.ui:455
 msgid "Header Bar Zoom Controls"
 msgstr "Тақырып жолағындағы ұлғайту басқару элементтері"
 
@@ -278,7 +319,7 @@ msgstr "Жүктеу хабарландырулары қалай көрсеті�
 msgid "How much of the message to show"
 msgstr "Хабардың қанша бөлігін көрсету керек"
 
-#: data/ui/preferences.ui:412
+#: data/ui/preferences.ui:467
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr ""
 "Көмекші технологиялармен үйлесімділікті жақсарту — қайта іске қосу қажет"
@@ -295,12 +336,16 @@ msgstr "Масштаб деңгейін арттыру"
 msgid "Inspect Element"
 msgstr "Элементті тексеру"
 
+#: data/ui/preferences.ui:375
+msgid "Italian"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:56
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "1–9 тіркелгісіне өту (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:534 src/tray.rs:60
-#: src/tray.rs:84 src/tray.rs:92 src/notifications.rs:306
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
 
@@ -322,7 +367,7 @@ msgstr ""
 msgid "Key features include:"
 msgstr "Негізгі мүмкіндіктер:"
 
-#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:172
+#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:192
 msgid "Keyboard Shortcuts"
 msgstr "Пернелер тіркесімдері"
 
@@ -331,6 +376,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "Пернетақта тіркесімдері мен өнімділік мүмкіндіктері"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
+#: data/ui/preferences.ui:361
 msgid "Language"
 msgstr "Тіл"
 
@@ -387,7 +433,7 @@ msgstr "Хабарламалар"
 msgid "Minimize Window"
 msgstr "Терезені кішірейту"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:417
 msgid "Minimize animations and transitions"
 msgstr "Анимациялар мен өтулерді азайту"
 
@@ -395,7 +441,7 @@ msgstr "Анимациялар мен өтулерді азайту"
 msgid "Minimize the window"
 msgstr "Терезені кішірейту"
 
-#: data/ui/preferences.ui:384
+#: data/ui/preferences.ui:439
 msgid "Minimum Zoom Level"
 msgstr "Ең аз ұлғайту деңгейі"
 
@@ -403,7 +449,7 @@ msgstr "Ең аз ұлғайту деңгейі"
 msgid "Mobile Layout"
 msgstr "Мобильді орналасу"
 
-#: data/ui/preferences.ui:358
+#: data/ui/preferences.ui:413
 msgid "Motion and Focus"
 msgstr "Қозғалыс пен фокус"
 
@@ -440,7 +486,7 @@ msgstr "Хабарландырулар"
 msgid "Notify when a file download completes"
 msgstr "Файл жүктелу аяқталғанда хабарландыру"
 
-#: data/ui/preferences.ui:123 src/window.rs:1702 src/window.rs:1758
+#: data/ui/preferences.ui:123 src/window.rs:1770 src/window.rs:1826
 msgid "Open"
 msgstr "Ашу"
 
@@ -475,8 +521,12 @@ msgstr "Тексеру үшін элементті таңдау"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "Жаңа хабарлар үшін WhatsApp хабарландыру дыбысын ойнату"
 
+#: data/ui/preferences.ui:369
+msgid "Portuguese"
+msgstr ""
+
 #: data/ui/window.ui:255 data/ui/preferences.ui:10
-#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:166
+#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:186
 msgid "Preferences"
 msgstr "Параметрлер"
 
@@ -492,7 +542,7 @@ msgstr "Алдыңғы тіркелгі"
 msgid "Previous match"
 msgstr "Алдыңғы сәйкестік"
 
-#: data/ui/preferences.ui:333
+#: data/ui/preferences.ui:388
 msgid "Privacy"
 msgstr "Құпиялылық"
 
@@ -504,7 +554,7 @@ msgstr "Құпиялылық басқаруы мен жан-жақты емле 
 msgid "Proper clipboard integration for text and images"
 msgstr "Мәтін мен суреттер үшін тиісті алмасу буферінің интеграциясы"
 
-#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:185
+#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:205
 msgid "Quit"
 msgstr "Шығу"
 
@@ -516,7 +566,7 @@ msgstr "Бағдарламадан шығу"
 msgid "Quit Karere"
 msgstr "Karere-ден шығу"
 
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:416
 msgid "Reduce Motion"
 msgstr "Қозғалысты азайту"
 
@@ -562,11 +612,11 @@ msgstr "Фонда жұмыс істеу"
 msgid "Run on Startup"
 msgstr "Жүйе іске қосылғанда жұмыс істеу"
 
-#: data/ui/preferences.ui:411
+#: data/ui/preferences.ui:466
 msgid "Screen Reader Optimizations"
 msgstr "Экран оқу құралын оңтайландыру"
 
-#: data/ui/preferences.ui:408
+#: data/ui/preferences.ui:463
 msgid "Screen Reader Support"
 msgstr "Экран оқу құралын қолдау"
 
@@ -574,7 +624,7 @@ msgstr "Экран оқу құралын қолдау"
 msgid "Search the current page"
 msgstr "Ағымдағы бетте іздеу"
 
-#: data/ui/preferences.ui:379
+#: data/ui/preferences.ui:434
 msgid "Set a minimum zoom level for all accounts"
 msgstr "Барлық аккаунттар үшін ең аз ұлғайту деңгейін орнату"
 
@@ -590,6 +640,10 @@ msgstr "Хабар мәтінін көрсету"
 msgid "Show Sender Name"
 msgstr "Жіберушінің атын көрсету"
 
+#: data/ui/preferences.ui:342
+msgid "Show a Transcribe button on each voice message"
+msgstr ""
+
 #: data/ui/preferences.ui:177
 msgid "Show notifications for incoming messages"
 msgstr "Кіріс хабарламалар үшін хабарландыруларды көрсету"
@@ -602,11 +656,11 @@ msgstr "Тақырып жолағында емле тексеру тілі ті�
 msgid "Show this shortcuts dialog"
 msgstr "Осы тіркесімдер терезесін көрсету"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:423
 msgid "Show visible outlines around focused elements"
 msgstr "Фокустелген элементтер айналасында көрінетін жиектерді көрсету"
 
-#: data/ui/preferences.ui:401
+#: data/ui/preferences.ui:456
 msgid "Show zoom buttons in the header bar"
 msgstr "Тақырып жолағында масштаб түймелерін көрсету"
 
@@ -618,9 +672,19 @@ msgstr ""
 "Бір панельді орналасу. Авто: мобильді қабықтарда немесе тар терезелерде; "
 "Қосулы/Өшірулі: кез келген өлшемде мәжбүрлеп қосу немесе өшіру"
 
-#: data/ui/preferences.ui:337
+#: data/ui/preferences.ui:392
 msgid "Site Permissions"
 msgstr "Сайт рұқсаттары"
+
+#: data/ui/preferences.ui:353
+msgid "Small (about 466 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:348
+msgid ""
+"Small is slower and about 466 MB, and handles Spanish better. Base is about "
+"142 MB."
+msgstr ""
 
 #: data/io.github.tobagin.karere.metainfo.xml.in:35
 msgid "Smooth performance with hardware acceleration"
@@ -629,6 +693,14 @@ msgstr "Аппараттық жеделдетумен біркелкі өнім�
 #: data/ui/preferences.ui:223
 msgid "Sounds"
 msgstr "Дыбыстар"
+
+#: data/ui/preferences.ui:367
+msgid "Spanish"
+msgstr ""
+
+#: data/ui/preferences.ui:347
+msgid "Speech Model"
+msgstr ""
 
 #: data/ui/preferences.ui:296
 msgid "Spell Checking"
@@ -658,7 +730,7 @@ msgstr "Терезені көрсетпей кішірейтілген күйд�
 msgid "Startup"
 msgstr "Іске қосу"
 
-#: data/ui/preferences.ui:338
+#: data/ui/preferences.ui:393
 msgid "Stored allow/deny decisions for websites"
 msgstr "Веб-сайттар үшін сақталған рұқсат/тыйым шешімдері"
 
@@ -699,9 +771,29 @@ msgstr "Thiago Fernandes"
 msgid "Toggle fullscreen mode"
 msgstr "Толық экран режимін ауыстыру"
 
+#: data/ui/preferences.ui:341
+msgid "Transcribe Voice Messages"
+msgstr ""
+
+#: data/ui/preferences.ui:337
+msgid "Transcription"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:139
 msgid "Turn notification banners and sounds off or on"
 msgstr ""
+
+#: data/ui/preferences.ui:338
+msgid ""
+"Turns a voice message into text on this computer. Nothing is sent to a "
+"transcription service. The speech model downloads the first time you "
+"transcribe."
+msgstr ""
+
+#: data/ui/preferences.ui:333
+#, fuzzy
+msgid "Voice Messages"
+msgstr "Оқылмаған хабарлар"
 
 #: data/ui/preferences.ui:38
 msgid "What happens when you close the window"
@@ -723,7 +815,7 @@ msgstr "Терезе"
 msgid "Window Close Behavior"
 msgstr "Терезені жабу әрекеті"
 
-#: data/ui/preferences.ui:375 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "Ұлғайту"
 
@@ -760,28 +852,28 @@ msgid "whatsapp;chat;messaging;web;communication;"
 msgstr "whatsapp;чат;хабарлама;веб;байланыс;"
 
 #. Logged here, not before the split, so CEF subprocesses stay quiet.
-#: src/main.rs:123
+#: src/main.rs:125
 msgid "Karere starting"
 msgstr "Karere іске қосылуда"
 
-#: src/web_view/clipboard_dnd.rs:112
+#: src/web_view/clipboard_dnd.rs:114
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:601
+#: src/web_view/clipboard_dnd.rs:624
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:603
+#: src/web_view/clipboard_dnd.rs:626
 #, fuzzy
 msgid "Choose File…"
 msgstr "Таңдау…"
 
-#: src/web_view/clipboard_dnd.rs:619
+#: src/web_view/clipboard_dnd.rs:642
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:620
+#: src/web_view/clipboard_dnd.rs:643
 msgid "Attach"
 msgstr ""
 
@@ -793,156 +885,156 @@ msgstr ""
 msgid "Copy Link Address"
 msgstr ""
 
-#: src/window.rs:306
+#: src/window.rs:354
 msgid "Account"
 msgstr "Тіркелгі"
 
-#: src/window.rs:342
+#: src/window.rs:390
 #, fuzzy
 msgid "No connection"
 msgstr "communication"
 
-#: src/window.rs:343
+#: src/window.rs:391
 msgid "Waiting for the network — retrying…"
 msgstr ""
 
-#: src/window.rs:426
+#: src/window.rs:474
 msgid "{active} of {count}"
 msgstr ""
 
-#: src/window.rs:707
+#: src/window.rs:755
 msgid "Waiting for QR scan…"
 msgstr "QR сканерлеуді күтуде…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:731 src/tray.rs:86
+#: src/window.rs:778 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "оқылмаған"
 
-#: src/window.rs:753
+#: src/window.rs:796
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:757
+#: src/window.rs:800
 #, fuzzy
 msgid "Mute notifications"
 msgstr "Хабарландырулар"
 
-#: src/window.rs:790
+#: src/window.rs:833
 msgid "Edit account"
 msgstr "Тіркелгіні өңдеу"
 
-#: src/window.rs:806
+#: src/window.rs:849
 msgid "Remove account"
 msgstr "Аккаунтты жою"
 
-#: src/window.rs:808
+#: src/window.rs:851
 msgid "Can't remove the only account"
 msgstr "Жалғыз тіркелгіні жою мүмкін емес"
 
-#: src/window.rs:896
+#: src/window.rs:939
 msgid "Maximum of 9 accounts reached"
 msgstr "Ең көбі 9 тіркелгіге жетті"
 
-#: src/window.rs:922
+#: src/window.rs:965
 msgid "Label"
 msgstr "Белгі"
 
-#: src/window.rs:937
+#: src/window.rs:980
 msgid "Name"
 msgstr "Атау"
 
-#: src/window.rs:941
+#: src/window.rs:984
 msgid "WhatsApp ID"
 msgstr "WhatsApp идентификаторы"
 
-#: src/window.rs:947
+#: src/window.rs:990
 #, fuzzy
 msgid "Position"
 msgstr "Орналасу"
 
-#: src/window.rs:949
+#: src/window.rs:992
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:950
+#: src/window.rs:993
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:996 src/window.rs:1056 src/window.rs:1661
+#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
 msgid "Cancel"
 msgstr "Бас тарту"
 
-#: src/window.rs:997
+#: src/window.rs:1040
 msgid "Save"
 msgstr "Сақтау"
 
-#: src/window.rs:1005
+#: src/window.rs:1048
 msgid "Edit Account"
 msgstr "Аккаунтты өңдеу"
 
-#: src/window.rs:1048
+#: src/window.rs:1091
 msgid "Remove account?"
 msgstr "Тіркелгіні жою керек пе?"
 
-#: src/window.rs:1051
+#: src/window.rs:1094
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1057
+#: src/window.rs:1100
 msgid "Remove"
 msgstr "Жою"
 
-#: src/window.rs:1368
+#: src/window.rs:1412
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1411
+#: src/window.rs:1457
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
-#: src/window.rs:1663
+#: src/window.rs:1731
 #, fuzzy
 msgid "Open logs"
 msgstr "Ашу"
 
-#: src/window.rs:1697
+#: src/window.rs:1765
 msgid "{name} downloaded"
 msgstr ""
 
-#: src/window.rs:1704
+#: src/window.rs:1772
 #, fuzzy
 msgid "Show in Folder"
 msgstr "Терезені көрсету"
 
-#: src/window.rs:1749
+#: src/window.rs:1817
 #, fuzzy
 msgid "Download complete"
 msgstr "Жүктеу қалтасы"
 
-#: src/window.rs:1776
+#: src/window.rs:1845
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "Жүктеу қалтасы"
 
-#: src/window.rs:1780
+#: src/window.rs:1850
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1783
+#: src/window.rs:1853
 msgid "OK"
 msgstr ""
 
-#: src/actions.rs:198
+#: src/actions.rs:200
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:539
+#: src/actions.rs:542
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -952,85 +1044,152 @@ msgstr ""
 "мүмкіндіктерімен жұмыс үстелімен тікелей интеграцияны қамтамасыз ететін "
 "заманауи, нативті GTK4/LibAdwaita қаптамасы"
 
-#: src/actions.rs:558
+#: src/actions.rs:561
 msgid "Source"
 msgstr "Бастапқы код"
 
-#: src/actions.rs:561
+#: src/actions.rs:564
 msgid "Special Thanks"
 msgstr "Арнайы алғыс"
 
-#: src/actions.rs:592
+#: src/actions.rs:597
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:645
+#: src/actions.rs:652
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:649
+#: src/actions.rs:656
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
 msgstr ""
 
-#: src/tray.rs:111
+#: src/tray.rs:131
 msgid "Hide Window"
 msgstr "Терезені жасыру"
 
-#: src/tray.rs:113
+#: src/tray.rs:133
 msgid "Show Window"
 msgstr "Терезені көрсету"
 
-#: src/tray.rs:178
+#: src/tray.rs:198
 msgid "About Karere"
 msgstr "Karere туралы"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:104
 msgid "Restart Karere?"
 msgstr "Karere қайта іске қосылсын ба?"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:105
 msgid "Later"
 msgstr "Кейінірек"
 
-#: src/preferences.rs:107
+#: src/preferences.rs:106
 msgid "Restart Now"
 msgstr "Қазір қайта іске қосу"
 
-#: src/preferences.rs:291
+#: src/preferences.rs:298
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Тіл өзгерісі Karere қайта іске қосылғаннан кейін күшіне енеді."
 
-#: src/preferences.rs:326
+#: src/preferences.rs:333
 msgid "System Default"
 msgstr "Жүйенің әдепкісі"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:360
 msgid "The language change takes effect after Karere restarts."
 msgstr "Тіл өзгерісі Karere қайта іске қосылғаннан кейін күшіне енеді."
 
-#: src/preferences.rs:399
+#: src/preferences.rs:406
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:509
+#: src/preferences.rs:547
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:510
+#: src/preferences.rs:548
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:511
+#: src/preferences.rs:549
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:521
+#: src/preferences.rs:559
 msgid "Remove this decision"
+msgstr ""
+
+#: src/voice/mod.rs:215
+msgid "Transcribe"
+msgstr ""
+
+#: src/voice/mod.rs:216
+msgid "Transcribing…"
+msgstr ""
+
+#: src/voice/mod.rs:217
+msgid "Downloading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:218
+msgid "Loading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:219
+msgid "Couldn't find this voice message. Scroll it into view and try again."
+msgstr ""
+
+#: src/voice/mod.rs:220
+msgid "View-once voice messages are not transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:221
+msgid "This is not a voice message."
+msgstr ""
+
+#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+msgid "Couldn't read this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:223 src/voice/mod.rs:441
+msgid "This voice message is too large to transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:404
+msgid "Only the first 15 minutes were transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:438
+msgid "Voice transcription is turned off in Preferences."
+msgstr ""
+
+#: src/voice/mod.rs:443
+msgid ""
+"Couldn't download the speech model. Check your connection and try again."
+msgstr ""
+
+#: src/voice/mod.rs:446
+msgid ""
+"The speech model file looks damaged. It will be downloaded again the next "
+"time you transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:448
+msgid "Couldn't load the speech model."
+msgstr ""
+
+#: src/voice/mod.rs:449
+msgid "Couldn't transcribe this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:450
+msgid "No speech recognized."
 msgstr ""
 
 #: src/notifications.rs:235
@@ -1145,15 +1304,15 @@ msgstr ""
 msgid "MIDI device access"
 msgstr ""
 
-#: src/handlers/request.rs:127
+#: src/handlers/request.rs:130
 msgid "Web view crashed — reconnecting…"
 msgstr ""
 
-#: src/handlers/request.rs:130
+#: src/handlers/request.rs:133
 msgid "Web view keeps crashing."
 msgstr ""
 
-#: src/handlers/request.rs:132
+#: src/handlers/request.rs:135
 msgid ""
 "The embedded WhatsApp view crashed repeatedly. Open the logs to investigate."
 msgstr ""

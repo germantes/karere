@@ -35,6 +35,9 @@ build-options:
     CEF_PATH: /app/lib/cef
     # Cap parallel rustc jobs so the heavy crate graph doesn't OOM-kill (137).
     CARGO_BUILD_JOBS: '6'
+    # whisper-rs-sys ships bindings and must not tune ggml to the build CPU.
+    WHISPER_DONT_GENERATE_BINDINGS: '1'
+    GGML_NATIVE: 'OFF'
 
 finish-args:
   - --share=ipc

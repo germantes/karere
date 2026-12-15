@@ -29,6 +29,7 @@ mod preferences;
 mod spellcheck;
 mod spellcheck_ui;
 mod tray;
+mod voice;
 mod web_view;
 mod window;
 

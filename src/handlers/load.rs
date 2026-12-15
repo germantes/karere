@@ -136,6 +136,9 @@ wrap_load_handler! {
                     .is_some_and(|u| super::request::is_whatsapp_web(&u));
                 if on_whatsapp {
                     crate::web_view::apply_user_css(browser);
+                    if !is_popup {
+                        crate::voice::apply_config_to_browser(browser);
+                    }
                 }
             }
         }

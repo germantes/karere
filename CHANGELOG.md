@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Local voice-message transcription**: an opt-in Transcribe button on each WhatsApp voice note. Audio is read through WhatsApp's own media download (without playing the note) and transcribed on this computer with whisper.cpp. Spanish is supported via auto-detect or an explicit language. The multilingual speech model (base, about 142 MB, or small, about 466 MB) downloads into the application data directory the first time it is needed. Nothing is sent to a transcription service.
+
 ## [4.7.0] - 2026-12-08
 
 ### Added

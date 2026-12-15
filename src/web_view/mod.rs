@@ -218,6 +218,17 @@ impl KarereWebView {
         self.imp().run_js(script);
     }
 
+    /// Run `script` in every account's main frame.
+    pub fn run_js_all(&self, script: &str) {
+        self.imp().run_js_all(script);
+    }
+
+    /// Run `script` in the browser with this CEF id. `false` when it is not in
+    /// this view's pool.
+    pub fn run_js_on_browser(&self, browser_id: i32, script: &str) -> bool {
+        self.imp().run_js_on_browser(browser_id, script)
+    }
+
     /// Run `script` in the main frame of `account_id`'s browser (foreground or
     /// background); no-op when that account has no live browser.
     pub fn run_js_in_account(&self, account_id: &str, script: &str) {

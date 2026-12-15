@@ -88,6 +88,22 @@ impl KarereWindow {
             })
     }
 
+    /// Push the voice-transcription preference into every account browser.
+    pub(crate) fn run_voice_script(&self, script: &str) {
+        if let Some(web) = self.imp().web_view.borrow().as_ref() {
+            web.run_js_all(script);
+        }
+    }
+
+    /// Run `script` in the browser with this CEF id, if this window owns it.
+    pub(crate) fn run_js_on_browser(&self, browser_id: i32, script: &str) -> bool {
+        self.imp()
+            .web_view
+            .borrow()
+            .as_ref()
+            .is_some_and(|web| web.run_js_on_browser(browser_id, script))
+    }
+
     /// Run `script` in `account_id`'s browser, foreground or not (notification
     /// click routing for a specific account).
     pub fn run_account_js(&self, account_id: &str, script: &str) {
@@ -95,6 +111,24 @@ impl KarereWindow {
             web.run_js_in_account(account_id, script);
         }
     }
+}
+
+/// Run `script` in whichever window owns CEF browser `browser_id`.
+pub(crate) fn run_js_in_browser(browser_id: i32, script: &str) -> bool {
+    let Some(app) = gtk::gio::Application::default() else {
+        return false;
+    };
+    let Ok(app) = app.downcast::<gtk::Application>() else {
+        return false;
+    };
+    for win in app.windows() {
+        if let Ok(win) = win.downcast::<KarereWindow>()
+            && win.run_js_on_browser(browser_id, script)
+        {
+            return true;
+        }
+    }
+    false
 }
 
 mod imp {
@@ -268,6 +302,7 @@ mod imp {
             self.setup_search();
             self.setup_focus_withdraw();
             self.setup_spellcheck();
+            self.setup_voice();
             self.setup_account_switcher();
             self.setup_fullscreen_headerbar();
 
@@ -1495,6 +1530,20 @@ mod imp {
             if let Some(main) = self.web_view.borrow().as_ref() {
                 let main = main.clone();
                 glib::idle_add_local_once(move || main.queue_render());
+            }
+        }
+
+        /// Re-inject the voice-transcription flag when its preferences change.
+        fn setup_voice(&self) {
+            let settings = gio::Settings::new(APP_ID);
+            for key in [
+                "enable-voice-transcription",
+                "voice-transcription-model",
+                "voice-transcription-language",
+            ] {
+                settings.connect_changed(Some(key), move |_, _| {
+                    crate::voice::broadcast_config();
+                });
             }
         }
 

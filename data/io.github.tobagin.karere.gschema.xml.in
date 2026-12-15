@@ -195,5 +195,21 @@
       <summary>Message preview length</summary>
       <description>How much of the message body the banner shows: short, medium, or long.</description>
     </key>
+    <!-- Local whisper.cpp transcription. Off until the user opts in. -->
+    <key name="enable-voice-transcription" type="b">
+      <default>false</default>
+      <summary>Transcribe voice messages</summary>
+      <description>Show a Transcribe button on WhatsApp voice messages and transcribe them on this computer. Off by default. The speech model is downloaded once, into the application data directory, the first time a message is transcribed.</description>
+    </key>
+    <key name="voice-transcription-model" type="s">
+      <default>'small'</default>
+      <summary>Voice transcription model</summary>
+      <description>Multilingual whisper.cpp model: base (about 142 MB, faster) or small (about 466 MB, better Spanish). English-only models are not used.</description>
+    </key>
+    <key name="voice-transcription-language" type="s">
+      <default>'auto'</default>
+      <summary>Voice transcription language</summary>
+      <description>Whisper language code, or auto to detect it. Spanish is supported by both models.</description>
+    </key>
   </schema>
 </schemalist>

@@ -159,6 +159,13 @@ mod imp {
         pub row_gpu_render: TemplateChild<adw::SwitchRow>,
 
         #[template_child]
+        pub row_voice_enable: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub row_voice_model: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub row_voice_language: TemplateChild<adw::ComboRow>,
+
+        #[template_child]
         pub row_master_toggle: TemplateChild<adw::SwitchRow>,
         #[template_child]
         pub row_notify_msg: TemplateChild<adw::SwitchRow>,
@@ -244,6 +251,7 @@ mod imp {
             self.bind_notifications(&settings);
             self.bind_downloads(&settings);
             self.bind_spellcheck(&settings);
+            self.bind_voice(&settings);
             self.bind_privacy();
             self.bind_accessibility(&settings);
         }
@@ -431,6 +439,36 @@ mod imp {
                 self.row_download.set_subtitle(&gettext("Default (Downloads)"));
             } else {
                 self.row_download.set_subtitle(&dir);
+            }
+        }
+
+        fn bind_voice(&self, settings: &gio::Settings) {
+            bind_switch(
+                settings,
+                "enable-voice-transcription",
+                &self.row_voice_enable,
+            );
+            bind_combo_string(
+                settings,
+                "voice-transcription-model",
+                &self.row_voice_model,
+                &["base", "small"],
+            );
+            bind_combo_string(
+                settings,
+                "voice-transcription-language",
+                &self.row_voice_language,
+                crate::voice::LANGUAGE_VALUES,
+            );
+            // Model and language only matter while the feature is on.
+            for row in [
+                self.row_voice_model.upcast_ref::<gtk::Widget>(),
+                self.row_voice_language.upcast_ref::<gtk::Widget>(),
+            ] {
+                settings
+                    .bind("enable-voice-transcription", row, "sensitive")
+                    .flags(gio::SettingsBindFlags::GET)
+                    .build();
             }
         }
 

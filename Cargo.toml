@@ -55,6 +55,14 @@ ashpd = { version = "0.14", default-features = false, features = ["gtk4", "backg
 tokio = { version = "1", features = ["rt-multi-thread"] }
 ksni = "0.3"
 zbus = { version = "6", default-features = false, features = ["tokio"] }
+# Local voice-note transcription. whisper.cpp (whisper-rs) runs on CPU.
+# Opus notes are decoded with system libopus. The ggml model is downloaded
+# on demand; native-tls uses the platform OpenSSL already in the GNOME runtime.
+whisper-rs = "0.16"
+opus = "0.3"
+ogg = "0.8"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
 
 [build-dependencies]
 glib-build-tools = "0.22"
