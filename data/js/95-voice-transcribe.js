@@ -66,10 +66,28 @@
     return null;
   }
 
+  // Real WhatsApp Web does not put data-id on div[role="row"]. The hash sits
+  // on a descendant (div[role="row"] > div > div[data-id] > … > [role="slider"]).
+  // The first [data-id] in tree order is this row's message; a quoted message
+  // nested in the bubble carries its own data-id later.
+  function messageIdOf(row) {
+    if (!row || typeof row.getAttribute !== "function") return "";
+    var own = row.getAttribute("data-id");
+    if (own) return own;
+    var nodes = row.querySelectorAll ? row.querySelectorAll("[data-id]") : [];
+    for (var i = 0; i < nodes.length; i++) {
+      var id = nodes[i].getAttribute("data-id");
+      if (id) return id;
+    }
+    return "";
+  }
+
   function isVoiceRow(row) {
     if (!row || row.getAttribute("role") !== "row") return false;
     if (!row.querySelector('[role="slider"]')) return false;
-    return !!row.querySelector("button");
+    // The play control is a <button> on the current client, and some skins
+    // expose it as role="button" instead.
+    return !!(row.querySelector("button") || row.querySelector('[role="button"]'));
   }
 
   function setText(host, text) {
@@ -92,7 +110,7 @@
   }
 
   function decorate(row) {
-    var id = row.getAttribute("data-id") || "";
+    var id = messageIdOf(row);
     var existing = hostOf(row);
     if (!cfg().enabled || !isVoiceRow(row) || !id) {
       if (existing) existing.remove();
@@ -349,7 +367,7 @@
   }
 
   function onClick(row, host) {
-    var id = row.getAttribute("data-id") || host.getAttribute("data-karere-id") || "";
+    var id = messageIdOf(row) || (host && host.getAttribute("data-karere-id")) || "";
     var c = cfg();
     if (!id) return;
     setBusy(host, c.working || "Transcribing…");
