@@ -226,7 +226,9 @@
   }
 
   function messageCollection() {
-    var names = ["WAWebCollections", "WAWebMsgStore"];
+    // WAWebMsgCollection.MsgCollection is the stable path on current builds;
+    // WAWebCollections only sometimes exposes it.
+    var names = ["WAWebCollections", "WAWebMsgCollection", "WAWebMsgStore"];
     for (var i = 0; i < names.length; i++) {
       var mod = requireModule(names[i]);
       if (!mod) continue;
@@ -279,7 +281,11 @@
   }
 
   function isViewOnce(message) {
-    return !!(message && (message.isViewOnce || (message.mediaData && message.mediaData.isViewOnce)));
+    if (!message) return false;
+    if (message.isViewOnce) return true;
+    if (message.mediaData && message.mediaData.isViewOnce) return true;
+    if (message.mediaObject && message.mediaObject.isViewOnce) return true;
+    return false;
   }
 
   function isAudioMessage(message) {
@@ -291,58 +297,338 @@
     return type === "document" && /^audio\//i.test(String(mime));
   }
 
-  function asBlob(value, mime) {
-    if (!value) return null;
-    if (typeof Blob === "function" && value instanceof Blob) return value;
+  // Real client (late 2025): decrypted bytes live on msg.mediaObject.mediaBlob,
+  // not mediaData.mediaBlob, and also in the filehash caches. They can show up
+  // a moment after downloadMedia resolves. Nothing here is logged.
+  var BLOB_PATHS = [
+    ["mediaObject", "mediaBlob"],
+    ["mediaData", "mediaBlob"],
+    ["mediaData", "file"],
+    ["mediaObject", "mediaBlob", "blob"],
+    ["_data", "mediaData", "mediaBlob"],
+    ["mediaBlob"],
+  ];
+  var UNWRAP_KEYS = ["decrypted", "blob", "data", "buffer", "file", "mediaBlob"];
+  var CACHE_MODULES = [
+    "WAWebMediaInMemoryBlobCache",
+    "WAWebMediaBlobCache",
+    "WAWebInMemoryMediaBlobCache",
+    "WAWebLruMediaStore",
+    "WAWebMediaLruStore",
+    "WAWebMediaStore",
+    "WAWebLruStore",
+  ];
+  var RETRY_MS = [150, 300, 500];
+
+  function mimeOf(message) {
+    return (
+      (message && message.mimetype) ||
+      (message && message.mediaData && message.mediaData.mimetype) ||
+      (message && message.mediaObject && message.mediaObject.mimetype) ||
+      "audio/ogg"
+    );
+  }
+
+  function nested(obj, path) {
+    var cur = obj;
+    for (var i = 0; i < path.length; i++) {
+      if (!cur || (typeof cur !== "object" && typeof cur !== "function")) return undefined;
+      cur = cur[path[i]];
+    }
+    return cur;
+  }
+
+  function looksLikeBlob(value) {
+    if (!value || (typeof value !== "object" && typeof value !== "function")) return false;
     try {
-      if (value instanceof ArrayBuffer) return new Blob([value], { type: mime || "audio/ogg" });
-      if (ArrayBuffer.isView && ArrayBuffer.isView(value)) {
-        return new Blob([value], { type: mime || "audio/ogg" });
-      }
+      if (typeof Blob === "function" && value instanceof Blob) return true;
+      if (typeof File === "function" && value instanceof File) return true;
     } catch (e) {}
-    return null;
+    return typeof value.size === "number" && typeof value.type === "string" && typeof value.slice === "function";
   }
 
-  function forceBlob(message) {
-    var holder = message && message.mediaData && message.mediaData.mediaBlob;
-    if (!holder || typeof holder.forceToBlob !== "function") return Promise.resolve(null);
+  function isBinary(value) {
     try {
-      var ret = holder.forceToBlob();
-      if (ret && typeof ret.then === "function") {
-        return ret.then(function (value) {
-          return asBlob(value, message.mimetype);
-        }, function () {
-          return null;
-        });
-      }
-      return Promise.resolve(asBlob(ret, message.mimetype));
-    } catch (e) {
-      return Promise.resolve(null);
-    }
+      if (typeof ArrayBuffer !== "undefined" && value instanceof ArrayBuffer) return true;
+      if (ArrayBuffer.isView && ArrayBuffer.isView(value)) return true;
+    } catch (e) {}
+    return false;
   }
 
-  function callDownload(message) {
-    function attempt(fn) {
-      try {
-        var ret = fn();
-        if (ret && typeof ret.then === "function") return ret;
-        return Promise.resolve(ret);
-      } catch (e) {
-        return Promise.reject(e);
+  // Duck-typed Blob/File, ArrayBuffer, typed arrays, or up to two layers of
+  // {decrypted|blob|data|buffer|file|mediaBlob}.
+  function toBlob(value, mime, depth) {
+    return Promise.resolve(value).then(
+      function (resolved) {
+        if (looksLikeBlob(resolved)) return resolved;
+        if (isBinary(resolved)) {
+          try {
+            return new Blob([resolved], { type: mime || "audio/ogg" });
+          } catch (e) {
+            return null;
+          }
+        }
+        if (depth >= 2 || !resolved || typeof resolved !== "object") return null;
+        var chain = Promise.resolve(null);
+        for (var i = 0; i < UNWRAP_KEYS.length; i++) {
+          (function (key) {
+            chain = chain.then(function (found) {
+              if (found) return found;
+              if (!Object.prototype.hasOwnProperty.call(resolved, key)) return null;
+              var inner = resolved[key];
+              if (inner == null || inner === resolved) return null;
+              return toBlob(inner, mime, depth + 1);
+            });
+          })(UNWRAP_KEYS[i]);
+        }
+        return chain;
+      },
+      function () {
+        return null;
       }
+    );
+  }
+
+  function attachedBlob(message, mime) {
+    var chain = Promise.resolve(null);
+    for (var p = 0; p < BLOB_PATHS.length; p++) {
+      (function (path) {
+        chain = chain.then(function (found) {
+          if (found) return found;
+          var candidate = nested(message, path);
+          if (candidate == null) return null;
+          var force = candidate && typeof candidate.forceToBlob === "function" ? candidate.forceToBlob : null;
+          var read = force
+            ? Promise.resolve()
+                .then(function () {
+                  return force.call(candidate);
+                })
+                .then(
+                  function (value) {
+                    return toBlob(value, mime, 0);
+                  },
+                  function () {
+                    return null;
+                  }
+                )
+            : Promise.resolve(null);
+          return read.then(function (blob) {
+            if (blob) return blob;
+            return toBlob(candidate, mime, 0);
+          });
+        });
+      })(BLOB_PATHS[p]);
     }
-    if (typeof message.downloadMedia !== "function") return Promise.reject(new Error("no-download"));
-    return attempt(function () {
-      return message.downloadMedia({
-        downloadEvenIfExpensive: true,
-        rmrReason: 1,
-        isUserInitiated: true,
-      });
-    }).catch(function () {
-      return attempt(function () {
-        return message.downloadMedia();
-      });
+    return chain;
+  }
+
+  function filehashOf(message) {
+    var paths = [
+      ["mediaData", "filehash"],
+      ["mediaObject", "filehash"],
+      ["_data", "mediaData", "filehash"],
+    ];
+    for (var i = 0; i < paths.length; i++) {
+      var value = nested(message, paths[i]);
+      if (typeof value === "string" && value) return value;
+    }
+    return "";
+  }
+
+  function cacheGet(mod, filehash) {
+    if (!mod) return Promise.resolve(null);
+    var fn = null;
+    if (typeof mod.getBlob === "function") fn = mod.getBlob;
+    else if (typeof mod.get === "function") fn = mod.get;
+    else if (typeof mod.getMedia === "function") fn = mod.getMedia;
+    else if (typeof mod.fetch === "function") fn = mod.fetch;
+    if (!fn) return Promise.resolve(null);
+    return Promise.resolve()
+      .then(function () {
+        return fn.call(mod, filehash);
+      })
+      .then(
+        function (value) {
+          return value;
+        },
+        function () {
+          return null;
+        }
+      );
+  }
+
+  function cacheBlob(message, mime, diag) {
+    var filehash = filehashOf(message);
+    if (!filehash) return Promise.resolve(null);
+    var chain = Promise.resolve(null);
+    for (var i = 0; i < CACHE_MODULES.length; i++) {
+      (function (name) {
+        chain = chain.then(function (found) {
+          if (found) return found;
+          var mod = requireModule(name);
+          if (!mod) return null;
+          return cacheGet(mod, filehash).then(function (value) {
+            if (value == null) return null;
+            return toBlob(value, mime, 0).then(function (blob) {
+              if (blob) diag.cacheHit = true;
+              return blob;
+            });
+          });
+        });
+      })(CACHE_MODULES[i]);
+    }
+    return chain;
+  }
+
+  function fromModel(message, mime, diag) {
+    return attachedBlob(message, mime).then(function (blob) {
+      if (blob) {
+        diag.stage = "attached";
+        return blob;
+      }
+      diag.stage = "cache";
+      return cacheBlob(message, mime, diag);
     });
+  }
+
+  function requestDownload(message, diag) {
+    diag.downloadMedia = typeof message.downloadMedia === "function";
+    if (!diag.downloadMedia) return Promise.resolve();
+    return Promise.resolve()
+      .then(function () {
+        return message.downloadMedia({
+          downloadEvenIfExpensive: true,
+          rmrReason: 1,
+          isUserInitiated: true,
+        });
+      })
+      .then(
+        function () {},
+        function () {
+          diag.downloadThrew = true;
+        }
+      );
+  }
+
+  function downloadWithManager(message, mime, diag) {
+    var mod = requireModule("WAWebDownloadManager");
+    diag.manager = !!(
+      mod &&
+      (typeof mod.downloadAndMaybeDecrypt === "function" || typeof mod.downloadAndDecrypt === "function")
+    );
+    if (!diag.manager) return Promise.resolve(null);
+    var mediaData = (message && message.mediaData) || {};
+    var params = {};
+    var keys = [
+      "directPath",
+      "encFilehash",
+      "filehash",
+      "mediaKey",
+      "mediaKeyTimestamp",
+      "fileEncSha256",
+      "fileSha256",
+    ];
+    for (var i = 0; i < keys.length; i++) {
+      var value = mediaData[keys[i]];
+      if (value == null && message) value = message[keys[i]];
+      if (value != null) params[keys[i]] = value;
+    }
+    if (params.directPath == null || params.filehash == null) return Promise.resolve(null);
+    params.type = mediaData.type || (message && message.type) || "ptt";
+    params.mimetype = mime;
+    var names = ["downloadAndMaybeDecrypt", "downloadAndDecrypt"];
+    var chain = Promise.resolve(null);
+    for (var n = 0; n < names.length; n++) {
+      (function (name) {
+        chain = chain.then(function (found) {
+          if (found) return found;
+          if (typeof mod[name] !== "function") return null;
+          return Promise.resolve()
+            .then(function () {
+              return mod[name].call(mod, params);
+            })
+            .then(
+              function (result) {
+                return toBlob(result, mime, 0);
+              },
+              function () {
+                return null;
+              }
+            );
+        });
+      })(names[n]);
+    }
+    return chain;
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, ms);
+    });
+  }
+
+  function yes(value) {
+    return value ? "yes" : "no";
+  }
+
+  // Stage plus yes/no flags only. No message id, text, filehash, or keys.
+  function reportNoBlob(message, diag) {
+    var mediaObject = !!(message && message.mediaObject && message.mediaObject.mediaBlob);
+    var mediaData = !!(message && message.mediaData && message.mediaData.mediaBlob);
+    try {
+      console.error(
+        "karere voice: no audio blob" +
+          " stage=" + (diag.stage || "none") +
+          " mediaObject=" + yes(mediaObject) +
+          " mediaData=" + yes(mediaData) +
+          " downloadMedia=" + yes(diag.downloadMedia) +
+          " downloadThrew=" + yes(diag.downloadThrew) +
+          " cache=" + yes(diag.cacheHit) +
+          " manager=" + yes(diag.manager)
+      );
+    } catch (e) {}
+  }
+
+  function readAudio(message) {
+    var mime = mimeOf(message);
+    var diag = {
+      stage: "attached",
+      downloadMedia: typeof message.downloadMedia === "function",
+      downloadThrew: false,
+      cacheHit: false,
+      manager: false,
+    };
+    return fromModel(message, mime, diag)
+      .then(function (blob) {
+        if (blob) return blob;
+        diag.stage = "download";
+        return requestDownload(message, diag).then(function () {
+          return fromModel(message, mime, diag);
+        });
+      })
+      .then(function (blob) {
+        if (blob) return blob;
+        diag.stage = "retry";
+        var chain = Promise.resolve(null);
+        for (var i = 0; i < RETRY_MS.length; i++) {
+          (function (delay) {
+            chain = chain.then(function (found) {
+              if (found) return found;
+              return wait(delay).then(function () {
+                return fromModel(message, mime, diag);
+              });
+            });
+          })(RETRY_MS[i]);
+        }
+        return chain;
+      })
+      .then(function (blob) {
+        if (blob) return { blob: blob, diag: diag };
+        diag.stage = "manager";
+        return downloadWithManager(message, mime, diag).then(function (managed) {
+          return { blob: managed, diag: diag };
+        });
+      });
   }
 
   function blobToBase64(blob) {
@@ -387,24 +673,20 @@
     }
     var requestId = id + ":" + Date.now();
     host.setAttribute("data-karere-request", requestId);
-    forceBlob(message)
-      .then(function (cached) {
-        if (cached) return cached;
-        return callDownload(message).then(function (result) {
-          var direct = asBlob(result, message.mimetype);
-          if (direct) return direct;
-          return forceBlob(message);
-        });
-      })
-      .then(function (blob) {
-        if (!blob) throw new Error("no-blob");
+    readAudio(message)
+      .then(function (result) {
+        var blob = result && result.blob;
+        if (!blob) {
+          reportNoBlob(message, (result && result.diag) || {});
+          throw new Error("no-blob");
+        }
         var maxBytes = c.maxBytes || 8 * 1024 * 1024;
         if (blob.size > maxBytes) {
           fail(host, id, c.tooBig);
           return null;
         }
         return blobToBase64(blob).then(function (b64) {
-          return { b64: b64, mime: blob.type || message.mimetype || "audio/ogg" };
+          return { b64: b64, mime: blob.type || mimeOf(message) };
         });
       })
       .then(function (payload) {
