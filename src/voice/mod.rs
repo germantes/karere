@@ -17,6 +17,7 @@ mod engine;
 mod model;
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{OnceLock, mpsc};
 
 use base64::Engine as _;
@@ -28,10 +29,16 @@ use serde::Serialize;
 
 use model::ModelChoice;
 
-/// Page-side cap, also enforced here. A voice note is far smaller than this.
+/// IPC payload caps. Audio stays in memory for the request and is never written
+/// to disk; these limits reject an oversized page message before decode.
 const MAX_AUDIO_BYTES: usize = 8 * 1024 * 1024;
 const MAX_B64_CHARS: usize = MAX_AUDIO_BYTES.saturating_mul(4) / 3 + 8;
 const MAX_ID_CHARS: usize = 512;
+const MAX_MIME_CHARS: usize = 128;
+
+/// Set when Preferences deletes the model files, so the worker drops the
+/// in-memory whisper context on its next turn.
+static FORGET_MODEL: AtomicBool = AtomicBool::new(false);
 
 /// Whisper language codes offered in Preferences, in combo order.
 /// `"auto"` asks the model to detect the language. Every code is multilingual
@@ -125,8 +132,11 @@ pub(crate) fn request_transcription(
         });
         return;
     }
-    if request_id.chars().count() > MAX_ID_CHARS || message_id.chars().count() > MAX_ID_CHARS {
-        log::warn!("voice request ignored: id too long");
+    if request_id.chars().count() > MAX_ID_CHARS
+        || message_id.chars().count() > MAX_ID_CHARS
+        || mime.len() > MAX_MIME_CHARS
+    {
+        log::warn!("voice request ignored: field exceeds the IPC cap");
         return;
     }
     if audio_base64.len() > MAX_B64_CHARS {
@@ -245,6 +255,40 @@ fn config_script(s: &VoiceStrings) -> String {
     )
 }
 
+/// Human-readable list of models on disk, for the Preferences row.
+pub(crate) fn downloaded_models_summary() -> String {
+    let installed = model::installed(&model_dir());
+    if installed.is_empty() {
+        return gettext("No speech model downloaded");
+    }
+    installed
+        .into_iter()
+        .map(|(choice, bytes)| {
+            let name = match choice {
+                ModelChoice::Base => gettext("Base"),
+                ModelChoice::Small => gettext("Small"),
+            };
+            let mb = bytes.div_ceil(1024 * 1024);
+            gettext("{name}, {size} MB")
+                .replace("{name}", &name)
+                .replace("{size}", &mb.to_string())
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
+/// Delete downloaded ggml files and ask the worker to drop the loaded model.
+/// Returns how many model files were removed. Transcripts and audio are not on disk.
+pub(crate) fn delete_downloaded_models() -> usize {
+    let removed = model::delete_all(&model_dir());
+    FORGET_MODEL.store(true, Ordering::Release);
+    removed
+}
+
+pub(crate) fn has_downloaded_model() -> bool {
+    !model::installed(&model_dir()).is_empty()
+}
+
 /// `<user data>/<app id>/whisper`. Inside Flatpak that is
 /// `~/.var/app/<app id>/data/<app id>/whisper/`.
 pub(crate) fn model_dir() -> PathBuf {
@@ -297,6 +341,9 @@ fn sender() -> Option<&'static mpsc::Sender<Job>> {
 fn worker(rx: mpsc::Receiver<Job>) {
     let mut loaded: Option<engine::Loaded> = None;
     while let Ok(job) = rx.recv() {
+        if FORGET_MODEL.swap(false, Ordering::AcqRel) {
+            loaded = None;
+        }
         let outcome =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_job(&mut loaded, &job)));
         match outcome {

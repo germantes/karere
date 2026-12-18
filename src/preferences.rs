@@ -164,6 +164,10 @@ mod imp {
         pub row_voice_model: TemplateChild<adw::ComboRow>,
         #[template_child]
         pub row_voice_language: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub row_voice_files: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub btn_voice_delete: TemplateChild<gtk::Button>,
 
         #[template_child]
         pub row_master_toggle: TemplateChild<adw::SwitchRow>,
@@ -470,6 +474,44 @@ mod imp {
                     .flags(gio::SettingsBindFlags::GET)
                     .build();
             }
+
+            self.refresh_voice_files();
+            let obj = self.obj().downgrade();
+            self.btn_voice_delete.connect_clicked(move |_| {
+                let Some(obj) = obj.upgrade() else {
+                    return;
+                };
+                let dialog = adw::AlertDialog::new(
+                    Some(&gettext("Delete downloaded speech models?")),
+                    Some(&gettext(
+                        "Karere will download a model again the next time you transcribe a voice message.",
+                    )),
+                );
+                dialog.add_response("cancel", &gettext("Cancel"));
+                dialog.add_response("delete", &gettext("Delete"));
+                dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+                dialog.set_default_response(Some("cancel"));
+                dialog.set_close_response("cancel");
+                let weak = obj.downgrade();
+                dialog.connect_response(None, move |_, response| {
+                    if response != "delete" {
+                        return;
+                    }
+                    let removed = crate::voice::delete_downloaded_models();
+                    log::info!("voice models deleted: {removed} file(s)");
+                    if let Some(obj) = weak.upgrade() {
+                        obj.imp().refresh_voice_files();
+                    }
+                });
+                dialog.present(Some(&obj));
+            });
+        }
+
+        fn refresh_voice_files(&self) {
+            self.row_voice_files
+                .set_subtitle(&crate::voice::downloaded_models_summary());
+            self.btn_voice_delete
+                .set_sensitive(crate::voice::has_downloaded_model());
         }
 
         fn bind_spellcheck(&self, settings: &gio::Settings) {

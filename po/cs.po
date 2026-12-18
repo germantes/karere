@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 20:44+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 20:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,11 @@ msgstr "O aplikaci"
 msgid "About dialog showing application information"
 msgstr "Dialog o aplikaci zobrazující informace o aplikaci"
 
-#: data/ui/preferences.ui:409
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "Přístupnost"
 
-#: data/ui/preferences.ui:433
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "Přiblížení pro přístupnost"
 
@@ -62,7 +62,7 @@ msgstr "Jazyk aplikace. Vyžaduje restart."
 msgid "Application preferences and settings dialog"
 msgstr "Dialog předvoleb a nastavení aplikace"
 
-#: data/ui/preferences.ui:440
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "Použito na všechny webové pohledy"
 
@@ -83,12 +83,12 @@ msgstr "Automaticky"
 msgid "Auto-Detect Language"
 msgstr "Automaticky detekovat jazyk"
 
-#: data/ui/preferences.ui:366
+#: data/ui/preferences.ui:379
 #, fuzzy
 msgid "Auto-detect"
 msgstr "Automaticky detekovat jazyk"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:375
 msgid "Auto-detect, or force a language. Spanish works with either model."
 msgstr ""
 
@@ -104,7 +104,7 @@ msgstr "Automaticky opravovat běžné pravopisné chyby"
 msgid "Base (about 142 MB)"
 msgstr ""
 
-#: data/ui/preferences.ui:372
+#: data/ui/preferences.ui:385
 msgid "Basque"
 msgstr ""
 
@@ -131,7 +131,7 @@ msgstr ""
 "jednotlivé účty a rychlejší a kompatibilnější vykreslovací engine při "
 "zachování stejného nativního prostředí GTK4/libadwaita."
 
-#: data/ui/preferences.ui:370
+#: data/ui/preferences.ui:383
 msgid "Catalan"
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr "Vyberte barevné schéma aplikace"
 msgid "Choose…"
 msgstr "Vybrat…"
 
-#: data/ui/preferences.ui:396
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "Vymazat vše"
 
@@ -187,9 +187,13 @@ msgstr "Tmavý"
 msgid "Decrease the zoom level"
 msgstr "Snížit úroveň přiblížení"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "Výchozí (Stažené)"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -228,11 +232,16 @@ msgstr "Složka pro stahování"
 msgid "Download Notifications"
 msgstr "Oznámení o stahování"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "Stahování"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "Stahování"
 
-#: data/ui/preferences.ui:376
+#: data/ui/preferences.ui:389
 msgid "Dutch"
 msgstr ""
 
@@ -252,7 +261,7 @@ msgstr "Povolit kontrolu pravopisu"
 msgid "Enabled"
 msgstr "Zapnuto"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:381
 msgid "English"
 msgstr ""
 
@@ -268,7 +277,7 @@ msgstr "Najít na stránce"
 msgid "Find in page"
 msgstr "Najít na stránce"
 
-#: data/ui/preferences.ui:422
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "Indikátory zaměření"
 
@@ -280,7 +289,7 @@ msgstr "Podle systému"
 msgid "Force Reload"
 msgstr "Vynutit načtení"
 
-#: data/ui/preferences.ui:373
+#: data/ui/preferences.ui:386
 msgid "French"
 msgstr ""
 
@@ -296,7 +305,7 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "Klient WhatsApp Web pro GTK4"
 
-#: data/ui/preferences.ui:371
+#: data/ui/preferences.ui:384
 msgid "Galician"
 msgstr ""
 
@@ -304,7 +313,7 @@ msgstr ""
 msgid "General"
 msgstr "Obecné"
 
-#: data/ui/preferences.ui:374
+#: data/ui/preferences.ui:387
 msgid "German"
 msgstr ""
 
@@ -312,7 +321,7 @@ msgstr ""
 msgid "Header Bar Language Control"
 msgstr "Ovládání jazyka v záhlaví"
 
-#: data/ui/preferences.ui:455
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "Ovládání přiblížení v záhlaví"
 
@@ -324,7 +333,7 @@ msgstr "Jak se zobrazují oznámení o stahování"
 msgid "How much of the message to show"
 msgstr "Kolik ze zprávy zobrazit"
 
-#: data/ui/preferences.ui:467
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "Zlepšit kompatibilitu s asistenčními technologiemi — vyžaduje restart"
 
@@ -340,7 +349,7 @@ msgstr "Zvýšit úroveň přiblížení"
 msgid "Inspect Element"
 msgstr "Prozkoumat prvek"
 
-#: data/ui/preferences.ui:375
+#: data/ui/preferences.ui:388
 msgid "Italian"
 msgstr ""
 
@@ -348,7 +357,7 @@ msgstr ""
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "Přejít na účet 1–9 (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
 #: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
@@ -380,7 +389,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "Klávesové zkratky a funkce pro produktivitu"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "Jazyk"
 
@@ -437,7 +446,7 @@ msgstr "Zprávy"
 msgid "Minimize Window"
 msgstr "Minimalizovat okno"
 
-#: data/ui/preferences.ui:417
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "Minimalizovat animace a přechody"
 
@@ -445,7 +454,7 @@ msgstr "Minimalizovat animace a přechody"
 msgid "Minimize the window"
 msgstr "Minimalizovat okno"
 
-#: data/ui/preferences.ui:439
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "Minimální úroveň přiblížení"
 
@@ -453,7 +462,7 @@ msgstr "Minimální úroveň přiblížení"
 msgid "Mobile Layout"
 msgstr "Mobilní rozvržení"
 
-#: data/ui/preferences.ui:413
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "Pohyb a zaměření"
 
@@ -472,6 +481,10 @@ msgstr "Další účet"
 #: data/ui/window.ui:137
 msgid "Next match"
 msgstr "Další shoda"
+
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
 
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
@@ -524,7 +537,7 @@ msgstr "Vyberte prvek k prozkoumání"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "Přehrávat zvuk oznámení WhatsApp u nových zpráv"
 
-#: data/ui/preferences.ui:369
+#: data/ui/preferences.ui:382
 msgid "Portuguese"
 msgstr ""
 
@@ -545,7 +558,7 @@ msgstr "Předchozí účet"
 msgid "Previous match"
 msgstr "Předchozí shoda"
 
-#: data/ui/preferences.ui:388
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "Soukromí"
 
@@ -569,7 +582,7 @@ msgstr "Ukončit aplikaci"
 msgid "Quit Karere"
 msgstr "Ukončit Karere"
 
-#: data/ui/preferences.ui:416
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "Omezit pohyb"
 
@@ -615,11 +628,11 @@ msgstr "Běžet na pozadí"
 msgid "Run on Startup"
 msgstr "Spustit při přihlášení"
 
-#: data/ui/preferences.ui:466
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "Optimalizace pro čtečky obrazovky"
 
-#: data/ui/preferences.ui:463
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "Podpora čteček obrazovky"
 
@@ -627,7 +640,7 @@ msgstr "Podpora čteček obrazovky"
 msgid "Search the current page"
 msgstr "Prohledat aktuální stránku"
 
-#: data/ui/preferences.ui:434
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "Nastavit minimální úroveň přiblížení pro všechny účty"
 
@@ -659,11 +672,11 @@ msgstr "Zobrazit rozbalovací nabídku jazyka kontroly pravopisu v záhlaví"
 msgid "Show this shortcuts dialog"
 msgstr "Zobrazit tento dialog se zkratkami"
 
-#: data/ui/preferences.ui:423
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr "Zobrazovat viditelné obrysy kolem zaměřených prvků"
 
-#: data/ui/preferences.ui:456
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "Zobrazit tlačítka přiblížení v záhlaví"
 
@@ -675,7 +688,7 @@ msgstr ""
 "Jednopanelové rozvržení. Automaticky: na mobilních prostředích nebo úzkých "
 "oknech; Zapnuto/Vypnuto: vynutit zapnutí nebo vypnutí při jakékoli velikosti"
 
-#: data/ui/preferences.ui:392
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "Oprávnění webů"
 
@@ -697,7 +710,7 @@ msgstr "Plynulý výkon s hardwarovou akcelerací"
 msgid "Sounds"
 msgstr "Zvuky"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:380
 msgid "Spanish"
 msgstr ""
 
@@ -733,7 +746,7 @@ msgstr "Spustit minimalizovaně bez zobrazení okna"
 msgid "Startup"
 msgstr "Spuštění"
 
-#: data/ui/preferences.ui:393
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "Uložená rozhodnutí o povolení či zamítnutí pro weby"
 
@@ -818,7 +831,7 @@ msgstr "Okno"
 msgid "Window Close Behavior"
 msgstr "Chování při zavření okna"
 
-#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "Přiblížení"
 
@@ -859,24 +872,24 @@ msgstr "whatsapp;chat;zpravy;web;komunikace;"
 msgid "Karere starting"
 msgstr "Spouštění Karere"
 
-#: src/web_view/clipboard_dnd.rs:114
+#: src/web_view/clipboard_dnd.rs:112
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:624
+#: src/web_view/clipboard_dnd.rs:601
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:626
+#: src/web_view/clipboard_dnd.rs:603
 #, fuzzy
 msgid "Choose File…"
 msgstr "Vybrat…"
 
-#: src/web_view/clipboard_dnd.rs:642
+#: src/web_view/clipboard_dnd.rs:619
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:643
+#: src/web_view/clipboard_dnd.rs:620
 msgid "Attach"
 msgstr ""
 
@@ -910,7 +923,7 @@ msgid "Waiting for QR scan…"
 msgstr "Čekání na sken QR kódu…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:778 src/tray.rs:106
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
@@ -918,88 +931,89 @@ msgstr[0] "nepřečtené"
 msgstr[1] "nepřečtené"
 msgstr[2] "nepřečtené"
 
-#: src/window.rs:796
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:800
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "Oznámení"
 
-#: src/window.rs:833
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "Upravit účet"
 
-#: src/window.rs:849
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "Odebrat účet"
 
-#: src/window.rs:851
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "Nelze odebrat jediný účet"
 
-#: src/window.rs:939
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "Dosažen maximální počet 9 účtů"
 
-#: src/window.rs:965
+#: src/window.rs:970
 msgid "Label"
 msgstr "Štítek"
 
-#: src/window.rs:980
+#: src/window.rs:985
 msgid "Name"
 msgstr "Jméno"
 
-#: src/window.rs:984
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:990
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "Umístění"
 
-#: src/window.rs:992
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:993
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/window.rs:1040
+#: src/window.rs:1045
 msgid "Save"
 msgstr "Uložit"
 
-#: src/window.rs:1048
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "Upravit účet"
 
-#: src/window.rs:1091
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "Odebrat účet?"
 
-#: src/window.rs:1094
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1100
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "Odebrat"
 
-#: src/window.rs:1412
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1457
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
@@ -1022,16 +1036,16 @@ msgstr "Zobrazit okno"
 msgid "Download complete"
 msgstr "Složka pro stahování"
 
-#: src/window.rs:1845
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "Složka pro stahování"
 
-#: src/window.rs:1850
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1853
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
@@ -1039,7 +1053,7 @@ msgstr ""
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:542
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -1049,25 +1063,25 @@ msgstr ""
 "bezproblémovou integraci do desktopu s komplexními možnostmi logování a "
 "hlášení pádů"
 
-#: src/actions.rs:561
+#: src/actions.rs:556
 msgid "Source"
 msgstr "Zdroj"
 
-#: src/actions.rs:564
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "Zvláštní poděkování"
 
-#: src/actions.rs:597
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:652
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:656
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
@@ -1085,115 +1099,137 @@ msgstr "Zobrazit okno"
 msgid "About Karere"
 msgstr "O aplikaci Karere"
 
-#: src/preferences.rs:104
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "Restartovat Karere?"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "Později"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "Restartovat nyní"
 
-#: src/preferences.rs:298
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Změna jazyka se projeví po restartu aplikace Karere."
 
-#: src/preferences.rs:333
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "Výchozí systémový"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "Změna jazyka se projeví po restartu aplikace Karere."
 
-#: src/preferences.rs:406
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:547
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:548
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:549
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:559
+#: src/preferences.rs:598
 msgid "Remove this decision"
 msgstr ""
 
-#: src/voice/mod.rs:215
+#: src/voice/mod.rs:225
 msgid "Transcribe"
 msgstr ""
 
-#: src/voice/mod.rs:216
+#: src/voice/mod.rs:226
 msgid "Transcribing…"
 msgstr ""
 
-#: src/voice/mod.rs:217
+#: src/voice/mod.rs:227
 msgid "Downloading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:218
+#: src/voice/mod.rs:228
 msgid "Loading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:219
+#: src/voice/mod.rs:229
 msgid "Couldn't find this voice message. Scroll it into view and try again."
 msgstr ""
 
-#: src/voice/mod.rs:220
+#: src/voice/mod.rs:230
 msgid "View-once voice messages are not transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:221
+#: src/voice/mod.rs:231
 msgid "This is not a voice message."
 msgstr ""
 
-#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
 msgid "Couldn't read this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:223 src/voice/mod.rs:441
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
 msgid "This voice message is too large to transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:404
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
 msgid "Only the first 15 minutes were transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:438
+#: src/voice/mod.rs:485
 msgid "Voice transcription is turned off in Preferences."
 msgstr ""
 
-#: src/voice/mod.rs:443
+#: src/voice/mod.rs:490
 msgid ""
 "Couldn't download the speech model. Check your connection and try again."
 msgstr ""
 
-#: src/voice/mod.rs:446
+#: src/voice/mod.rs:493
 msgid ""
 "The speech model file looks damaged. It will be downloaded again the next "
 "time you transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:448
+#: src/voice/mod.rs:495
 msgid "Couldn't load the speech model."
 msgstr ""
 
-#: src/voice/mod.rs:449
+#: src/voice/mod.rs:496
 msgid "Couldn't transcribe this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:450
+#: src/voice/mod.rs:497
 msgid "No speech recognized."
 msgstr ""
 

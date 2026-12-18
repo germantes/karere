@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 20:44+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 21:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,11 +31,11 @@ msgstr "關於"
 msgid "About dialog showing application information"
 msgstr "顯示應用程式資訊的關於對話框"
 
-#: data/ui/preferences.ui:409
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "輔助使用"
 
-#: data/ui/preferences.ui:433
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "輔助使用縮放"
 
@@ -63,7 +63,7 @@ msgstr "應用程式語言。需要重新啟動。"
 msgid "Application preferences and settings dialog"
 msgstr "應用程式偏好設定與設定對話框"
 
-#: data/ui/preferences.ui:440
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "套用於所有 webview"
 
@@ -84,12 +84,12 @@ msgstr "自動"
 msgid "Auto-Detect Language"
 msgstr "自動偵測語言"
 
-#: data/ui/preferences.ui:366
+#: data/ui/preferences.ui:379
 #, fuzzy
 msgid "Auto-detect"
 msgstr "自動偵測語言"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:375
 msgid "Auto-detect, or force a language. Spanish works with either model."
 msgstr ""
 
@@ -105,7 +105,7 @@ msgstr "自動修正常見拼字錯誤"
 msgid "Base (about 142 MB)"
 msgstr ""
 
-#: data/ui/preferences.ui:372
+#: data/ui/preferences.ui:385
 msgid "Basque"
 msgstr ""
 
@@ -131,7 +131,7 @@ msgstr ""
 "援、每帳號縮放，以及更快速、相容性更高的算繪引擎，同時保留相同的原生 GTK4/"
 "libadwaita 外殼。"
 
-#: data/ui/preferences.ui:370
+#: data/ui/preferences.ui:383
 msgid "Catalan"
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr "選擇應用程式的色彩配置"
 msgid "Choose…"
 msgstr "選擇…"
 
-#: data/ui/preferences.ui:396
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "全部清除"
 
@@ -187,9 +187,13 @@ msgstr "深色"
 msgid "Decrease the zoom level"
 msgstr "降低縮放等級"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "預設（下載）"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -228,11 +232,16 @@ msgstr "下載目錄"
 msgid "Download Notifications"
 msgstr "下載通知"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "下載"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "下載"
 
-#: data/ui/preferences.ui:376
+#: data/ui/preferences.ui:389
 msgid "Dutch"
 msgstr ""
 
@@ -252,7 +261,7 @@ msgstr "啟用拼字檢查"
 msgid "Enabled"
 msgstr "啟用"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:381
 msgid "English"
 msgstr ""
 
@@ -268,7 +277,7 @@ msgstr "在頁面中尋找"
 msgid "Find in page"
 msgstr "在頁面中尋找"
 
-#: data/ui/preferences.ui:422
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "焦點指示器"
 
@@ -280,7 +289,7 @@ msgstr "跟隨系統"
 msgid "Force Reload"
 msgstr "強制重新載入"
 
-#: data/ui/preferences.ui:373
+#: data/ui/preferences.ui:386
 msgid "French"
 msgstr ""
 
@@ -296,7 +305,7 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "GTK4 WhatsApp Web 用戶端"
 
-#: data/ui/preferences.ui:371
+#: data/ui/preferences.ui:384
 msgid "Galician"
 msgstr ""
 
@@ -304,7 +313,7 @@ msgstr ""
 msgid "General"
 msgstr "一般"
 
-#: data/ui/preferences.ui:374
+#: data/ui/preferences.ui:387
 msgid "German"
 msgstr ""
 
@@ -312,7 +321,7 @@ msgstr ""
 msgid "Header Bar Language Control"
 msgstr "標題列語言控制項"
 
-#: data/ui/preferences.ui:455
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "標題列縮放控制項"
 
@@ -324,7 +333,7 @@ msgstr "下載通知的顯示方式"
 msgid "How much of the message to show"
 msgstr "顯示多少訊息內容"
 
-#: data/ui/preferences.ui:467
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "改善與輔助技術的相容性——需要重新啟動"
 
@@ -340,7 +349,7 @@ msgstr "提高縮放等級"
 msgid "Inspect Element"
 msgstr "檢查元素"
 
-#: data/ui/preferences.ui:375
+#: data/ui/preferences.ui:388
 msgid "Italian"
 msgstr ""
 
@@ -348,7 +357,7 @@ msgstr ""
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "跳至帳號 1–9（Alt+1 … Alt+9）"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
 #: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
@@ -378,7 +387,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "鍵盤快速鍵與生產力功能"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "語言"
 
@@ -435,7 +444,7 @@ msgstr "訊息"
 msgid "Minimize Window"
 msgstr "最小化視窗"
 
-#: data/ui/preferences.ui:417
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "減少動畫與轉場效果"
 
@@ -443,7 +452,7 @@ msgstr "減少動畫與轉場效果"
 msgid "Minimize the window"
 msgstr "最小化視窗"
 
-#: data/ui/preferences.ui:439
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "最小縮放等級"
 
@@ -451,7 +460,7 @@ msgstr "最小縮放等級"
 msgid "Mobile Layout"
 msgstr "行動版配置"
 
-#: data/ui/preferences.ui:413
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "動態與焦點"
 
@@ -470,6 +479,10 @@ msgstr "下一個帳號"
 #: data/ui/window.ui:137
 msgid "Next match"
 msgstr "下一個符合項"
+
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
 
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
@@ -522,7 +535,7 @@ msgstr "選取要檢查的元素"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "為新訊息播放 WhatsApp 的通知音效"
 
-#: data/ui/preferences.ui:369
+#: data/ui/preferences.ui:382
 msgid "Portuguese"
 msgstr ""
 
@@ -543,7 +556,7 @@ msgstr "上一個帳號"
 msgid "Previous match"
 msgstr "上一個符合項"
 
-#: data/ui/preferences.ui:388
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "隱私權"
 
@@ -567,7 +580,7 @@ msgstr "結束應用程式"
 msgid "Quit Karere"
 msgstr "結束 Karere"
 
-#: data/ui/preferences.ui:416
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "減少動態效果"
 
@@ -613,11 +626,11 @@ msgstr "於背景執行"
 msgid "Run on Startup"
 msgstr "開機時執行"
 
-#: data/ui/preferences.ui:466
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "螢幕閱讀器最佳化"
 
-#: data/ui/preferences.ui:463
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "螢幕閱讀器支援"
 
@@ -625,7 +638,7 @@ msgstr "螢幕閱讀器支援"
 msgid "Search the current page"
 msgstr "搜尋目前頁面"
 
-#: data/ui/preferences.ui:434
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "為所有帳號設定最小縮放等級"
 
@@ -657,11 +670,11 @@ msgstr "在標題列顯示拼字檢查語言下拉選單"
 msgid "Show this shortcuts dialog"
 msgstr "顯示此快速鍵對話框"
 
-#: data/ui/preferences.ui:423
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr "在獲得焦點的元素周圍顯示可見外框"
 
-#: data/ui/preferences.ui:456
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "在標題列顯示縮放按鈕"
 
@@ -673,7 +686,7 @@ msgstr ""
 "單窗格配置。自動：於行動裝置外殼或狹窄視窗啟用；啟用／停用：在任何大小強制開"
 "啟或關閉"
 
-#: data/ui/preferences.ui:392
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "網站權限"
 
@@ -695,7 +708,7 @@ msgstr "搭配硬體加速的流暢效能"
 msgid "Sounds"
 msgstr "音效"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:380
 msgid "Spanish"
 msgstr ""
 
@@ -731,7 +744,7 @@ msgstr "啟動時最小化而不顯示視窗"
 msgid "Startup"
 msgstr "啟動"
 
-#: data/ui/preferences.ui:393
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "已儲存的網站允許／拒絕決定"
 
@@ -816,7 +829,7 @@ msgstr "視窗"
 msgid "Window Close Behavior"
 msgstr "視窗關閉行為"
 
-#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "縮放"
 
@@ -857,24 +870,24 @@ msgstr "whatsapp;chat;messaging;web;communication;聊天;通訊;網頁;"
 msgid "Karere starting"
 msgstr "Karere 啟動中"
 
-#: src/web_view/clipboard_dnd.rs:114
+#: src/web_view/clipboard_dnd.rs:112
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:624
+#: src/web_view/clipboard_dnd.rs:601
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:626
+#: src/web_view/clipboard_dnd.rs:603
 #, fuzzy
 msgid "Choose File…"
 msgstr "選擇…"
 
-#: src/web_view/clipboard_dnd.rs:642
+#: src/web_view/clipboard_dnd.rs:619
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:643
+#: src/web_view/clipboard_dnd.rs:620
 msgid "Attach"
 msgstr ""
 
@@ -908,94 +921,95 @@ msgid "Waiting for QR scan…"
 msgstr "等待掃描 QR 碼…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:778 src/tray.rs:106
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "未讀"
 
-#: src/window.rs:796
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:800
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "通知"
 
-#: src/window.rs:833
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "編輯帳號"
 
-#: src/window.rs:849
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "移除帳號"
 
-#: src/window.rs:851
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "無法移除唯一的帳號"
 
-#: src/window.rs:939
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "已達 9 個帳號上限"
 
-#: src/window.rs:965
+#: src/window.rs:970
 msgid "Label"
 msgstr "標籤"
 
-#: src/window.rs:980
+#: src/window.rs:985
 msgid "Name"
 msgstr "名稱"
 
-#: src/window.rs:984
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:990
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "位置"
 
-#: src/window.rs:992
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:993
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "取消"
 
-#: src/window.rs:1040
+#: src/window.rs:1045
 msgid "Save"
 msgstr "儲存"
 
-#: src/window.rs:1048
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "編輯帳號"
 
-#: src/window.rs:1091
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "移除帳號？"
 
-#: src/window.rs:1094
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1100
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "移除"
 
-#: src/window.rs:1412
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1457
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
@@ -1018,16 +1032,16 @@ msgstr "顯示視窗"
 msgid "Download complete"
 msgstr "下載目錄"
 
-#: src/window.rs:1845
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "下載目錄"
 
-#: src/window.rs:1850
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1853
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
@@ -1035,7 +1049,7 @@ msgstr ""
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:542
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -1044,25 +1058,25 @@ msgstr ""
 "現代化、原生的 GTK4/LibAdwaita WhatsApp Web 包裝器，提供無縫的桌面整合，並具"
 "備完整的記錄與當機回報功能"
 
-#: src/actions.rs:561
+#: src/actions.rs:556
 msgid "Source"
 msgstr "原始碼"
 
-#: src/actions.rs:564
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "特別感謝"
 
-#: src/actions.rs:597
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:652
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:656
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
@@ -1080,115 +1094,137 @@ msgstr "顯示視窗"
 msgid "About Karere"
 msgstr "關於 Karere"
 
-#: src/preferences.rs:104
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "重新啟動 Karere？"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "稍後"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "立即重新啟動"
 
-#: src/preferences.rs:298
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "語言變更將在 Karere 重新啟動後生效。"
 
-#: src/preferences.rs:333
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "系統預設"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "語言變更將在 Karere 重新啟動後生效。"
 
-#: src/preferences.rs:406
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:547
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:548
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:549
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:559
+#: src/preferences.rs:598
 msgid "Remove this decision"
 msgstr ""
 
-#: src/voice/mod.rs:215
+#: src/voice/mod.rs:225
 msgid "Transcribe"
 msgstr ""
 
-#: src/voice/mod.rs:216
+#: src/voice/mod.rs:226
 msgid "Transcribing…"
 msgstr ""
 
-#: src/voice/mod.rs:217
+#: src/voice/mod.rs:227
 msgid "Downloading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:218
+#: src/voice/mod.rs:228
 msgid "Loading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:219
+#: src/voice/mod.rs:229
 msgid "Couldn't find this voice message. Scroll it into view and try again."
 msgstr ""
 
-#: src/voice/mod.rs:220
+#: src/voice/mod.rs:230
 msgid "View-once voice messages are not transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:221
+#: src/voice/mod.rs:231
 msgid "This is not a voice message."
 msgstr ""
 
-#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
 msgid "Couldn't read this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:223 src/voice/mod.rs:441
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
 msgid "This voice message is too large to transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:404
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
 msgid "Only the first 15 minutes were transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:438
+#: src/voice/mod.rs:485
 msgid "Voice transcription is turned off in Preferences."
 msgstr ""
 
-#: src/voice/mod.rs:443
+#: src/voice/mod.rs:490
 msgid ""
 "Couldn't download the speech model. Check your connection and try again."
 msgstr ""
 
-#: src/voice/mod.rs:446
+#: src/voice/mod.rs:493
 msgid ""
 "The speech model file looks damaged. It will be downloaded again the next "
 "time you transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:448
+#: src/voice/mod.rs:495
 msgid "Couldn't load the speech model."
 msgstr ""
 
-#: src/voice/mod.rs:449
+#: src/voice/mod.rs:496
 msgid "Couldn't transcribe this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:450
+#: src/voice/mod.rs:497
 msgid "No speech recognized."
 msgstr ""
 

@@ -302,6 +302,18 @@ template $KarerePreferencesDialog: Adw.PreferencesDialog {
         };
       }
 
+      Adw.ActionRow row_voice_files {
+        title: _("Downloaded Models");
+        subtitle: _("No speech model downloaded");
+
+        [suffix]
+        Gtk.Button btn_voice_delete {
+          label: _("Delete");
+          valign: center;
+          sensitive: false;
+        }
+      }
+
       Adw.ComboRow row_voice_language {
         title: _("Language");
         subtitle: _("Auto-detect, or force a language. Spanish works with either model.");

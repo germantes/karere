@@ -33,6 +33,8 @@ pub(crate) enum ModelChoice {
 }
 
 impl ModelChoice {
+    pub(crate) const ALL: [ModelChoice; 2] = [ModelChoice::Base, ModelChoice::Small];
+
     pub(crate) fn parse(value: &str) -> Self {
         match value {
             "base" => Self::Base,
@@ -195,24 +197,73 @@ fn download(path: &Path, model: ModelChoice) -> Result<(), Fail> {
         file.flush().ok();
         drop(file);
         let digest = hex_encode(&hasher.finalize());
-        if digest != model.sha256() || total != model.byte_len() {
+        if total != model.byte_len() {
             log::warn!(
-                "voice model digest mismatch (got {total} bytes, expected {})",
+                "voice model size mismatch (got {total} bytes, expected {})",
                 model.byte_len()
             );
             return Err(Fail::BadModel);
         }
-        fs::rename(&partial, path).map_err(|e| {
-            log::warn!("voice model rename: {e}");
-            Fail::Download
-        })?;
-        let _ = fs::write(sidecar_path(path), format!("{digest}\n"));
-        Ok(())
+        // The digest is checked before the partial file becomes the model.
+        commit_partial(&partial, path, &digest, model.sha256())
     })();
     if result.is_err() {
         let _ = fs::remove_file(&partial);
     }
     result
+}
+
+/// Publish `partial` as `dest` only when `digest` is the pinned SHA-256.
+/// A mismatch deletes the partial and leaves no model file.
+pub(crate) fn commit_partial(
+    partial: &Path,
+    dest: &Path,
+    digest: &str,
+    expected: &str,
+) -> Result<(), Fail> {
+    if digest != expected {
+        log::warn!("voice model digest mismatch");
+        let _ = fs::remove_file(partial);
+        let _ = fs::remove_file(dest);
+        return Err(Fail::BadModel);
+    }
+    fs::rename(partial, dest).map_err(|e| {
+        log::warn!("voice model rename: {e}");
+        let _ = fs::remove_file(partial);
+        Fail::Download
+    })?;
+    let _ = fs::write(sidecar_path(dest), format!("{digest}\n"));
+    Ok(())
+}
+
+/// Models currently stored in `dir`, with their sizes. Missing files are omitted.
+pub(crate) fn installed(dir: &Path) -> Vec<(ModelChoice, u64)> {
+    ModelChoice::ALL
+        .into_iter()
+        .filter_map(|choice| {
+            let meta = fs::metadata(model_path(dir, choice)).ok()?;
+            if !meta.is_file() {
+                return None;
+            }
+            Some((choice, meta.len()))
+        })
+        .collect()
+}
+
+/// Delete every downloaded model, its digest sidecar, and any partial download.
+/// Returns the number of model files removed. Audio and transcripts are not stored here.
+pub(crate) fn delete_all(dir: &Path) -> usize {
+    let mut removed = 0usize;
+    for choice in ModelChoice::ALL {
+        let path = model_path(dir, choice);
+        if path.is_file() {
+            removed += 1;
+        }
+        let _ = fs::remove_file(&path);
+        let _ = fs::remove_file(sidecar_path(&path));
+        let _ = fs::remove_file(path.with_extension("partial"));
+    }
+    removed
 }
 
 fn hash_file(path: &Path) -> io::Result<String> {
@@ -263,6 +314,32 @@ mod tests {
             sha256_hex(b"abc"),
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
+    }
+
+    #[test]
+    fn mismatch_removes_the_partial_and_does_not_publish() {
+        let dir = std::env::temp_dir().join(format!("karere-voice-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let partial = dir.join("ggml-base.bin.partial");
+        let dest = dir.join("ggml-base.bin");
+        fs::write(&partial, b"corrupt").unwrap();
+        let err = commit_partial(&partial, &dest, "deadbeef", BASE_SHA256).unwrap_err();
+        assert_eq!(err, Fail::BadModel);
+        assert!(!partial.exists());
+        assert!(!dest.exists());
+
+        fs::write(&partial, b"weights").unwrap();
+        commit_partial(&partial, &dest, BASE_SHA256, BASE_SHA256).unwrap();
+        assert!(!partial.exists());
+        assert_eq!(fs::read(&dest).unwrap(), b"weights");
+        assert!(sidecar_path(&dest).is_file());
+
+        assert_eq!(installed(&dir), vec![(ModelChoice::Base, 7)]);
+        assert_eq!(delete_all(&dir), 1);
+        assert!(installed(&dir).is_empty());
+        assert!(!dest.exists());
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]

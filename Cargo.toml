@@ -58,7 +58,9 @@ zbus = { version = "6", default-features = false, features = ["tokio"] }
 # Local voice-note transcription. whisper.cpp (whisper-rs) runs on CPU.
 # Opus notes are decoded with system libopus. The ggml model is downloaded
 # on demand; native-tls uses the platform OpenSSL already in the GNOME runtime.
-whisper-rs = "0.16"
+# default-features is empty upstream; pin it off so a future default cannot
+# pull CUDA, Vulkan, or another GPU backend into the Flatpak.
+whisper-rs = { version = "0.16", default-features = false }
 opus = "0.3"
 ogg = "0.8"
 sha2 = "0.10"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 20:44+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 21:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,11 @@ msgstr "সম্পর্কে"
 msgid "About dialog showing application information"
 msgstr "অ্যাপ্লিকেশনের তথ্য দেখানো সম্পর্কে ডায়ালগ"
 
-#: data/ui/preferences.ui:409
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "অ্যাক্সেসযোগ্যতা"
 
-#: data/ui/preferences.ui:433
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "অ্যাক্সেসযোগ্যতা জুম"
 
@@ -62,7 +62,7 @@ msgstr "অ্যাপ্লিকেশনের ভাষা। পুনর�
 msgid "Application preferences and settings dialog"
 msgstr "অ্যাপ্লিকেশনের পছন্দ ও সেটিংস ডায়ালগ"
 
-#: data/ui/preferences.ui:440
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "সকল ওয়েবভিউতে প্রয়োগ করা হয়েছে"
 
@@ -83,12 +83,12 @@ msgstr "স্বয়ংক্রিয়"
 msgid "Auto-Detect Language"
 msgstr "স্বয়ংক্রিয়ভাবে ভাষা শনাক্ত করুন"
 
-#: data/ui/preferences.ui:366
+#: data/ui/preferences.ui:379
 #, fuzzy
 msgid "Auto-detect"
 msgstr "স্বয়ংক্রিয়ভাবে ভাষা শনাক্ত করুন"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:375
 msgid "Auto-detect, or force a language. Spanish works with either model."
 msgstr ""
 
@@ -104,7 +104,7 @@ msgstr "সাধারণ বানান ভুল স্বয়ংক্র
 msgid "Base (about 142 MB)"
 msgstr ""
 
-#: data/ui/preferences.ui:372
+#: data/ui/preferences.ui:385
 msgid "Basque"
 msgstr ""
 
@@ -131,7 +131,7 @@ msgstr ""
 "আরও সামঞ্জস্যপূর্ণ রেন্ডারিং ইঞ্জিন নিয়ে আসে, একই নেটিভ GTK4/libadwaita শেল বজায় "
 "রেখে।"
 
-#: data/ui/preferences.ui:370
+#: data/ui/preferences.ui:383
 msgid "Catalan"
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr "অ্যাপ্লিকেশনের রঙের স্কিম 
 msgid "Choose…"
 msgstr "নির্বাচন করুন…"
 
-#: data/ui/preferences.ui:396
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "সব সাফ করুন"
 
@@ -187,9 +187,13 @@ msgstr "গাঢ়"
 msgid "Decrease the zoom level"
 msgstr "জুম স্তর কমান"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "ডিফল্ট (Downloads)"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -228,11 +232,16 @@ msgstr "ডাউনলোড ডিরেক্টরি"
 msgid "Download Notifications"
 msgstr "ডাউনলোড বিজ্ঞপ্তি"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "ডাউনলোড"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "ডাউনলোড"
 
-#: data/ui/preferences.ui:376
+#: data/ui/preferences.ui:389
 msgid "Dutch"
 msgstr ""
 
@@ -252,7 +261,7 @@ msgstr "বানান পরীক্ষা সক্রিয় করুন
 msgid "Enabled"
 msgstr "সক্রিয়"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:381
 msgid "English"
 msgstr ""
 
@@ -268,7 +277,7 @@ msgstr "পৃষ্ঠায় খুঁজুন"
 msgid "Find in page"
 msgstr "পৃষ্ঠায় খুঁজুন"
 
-#: data/ui/preferences.ui:422
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "ফোকাস নির্দেশক"
 
@@ -280,7 +289,7 @@ msgstr "সিস্টেম অনুসরণ করুন"
 msgid "Force Reload"
 msgstr "বাধ্যতামূলক পুনরায় লোড"
 
-#: data/ui/preferences.ui:373
+#: data/ui/preferences.ui:386
 msgid "French"
 msgstr ""
 
@@ -296,7 +305,7 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "GTK4 WhatsApp Web ক্লায়েন্ট"
 
-#: data/ui/preferences.ui:371
+#: data/ui/preferences.ui:384
 msgid "Galician"
 msgstr ""
 
@@ -304,7 +313,7 @@ msgstr ""
 msgid "General"
 msgstr "সাধারণ"
 
-#: data/ui/preferences.ui:374
+#: data/ui/preferences.ui:387
 msgid "German"
 msgstr ""
 
@@ -312,7 +321,7 @@ msgstr ""
 msgid "Header Bar Language Control"
 msgstr "হেডার বার ভাষা নিয়ন্ত্রণ"
 
-#: data/ui/preferences.ui:455
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "হেডার বার জুম নিয়ন্ত্রণ"
 
@@ -324,7 +333,7 @@ msgstr "ডাউনলোড বিজ্ঞপ্তি কীভাবে দ
 msgid "How much of the message to show"
 msgstr "বার্তার কতটুকু দেখাতে হবে"
 
-#: data/ui/preferences.ui:467
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "সহায়ক প্রযুক্তির সাথে সামঞ্জস্য উন্নত করুন — পুনরায় চালু করা প্রয়োজন"
 
@@ -340,7 +349,7 @@ msgstr "জুম স্তর বাড়ান"
 msgid "Inspect Element"
 msgstr "উপাদান পরিদর্শন করুন"
 
-#: data/ui/preferences.ui:375
+#: data/ui/preferences.ui:388
 msgid "Italian"
 msgstr ""
 
@@ -348,7 +357,7 @@ msgstr ""
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "অ্যাকাউন্ট ১–৯-এ যান (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
 #: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
@@ -380,7 +389,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "কীবোর্ড শর্টকাট ও উৎপাদনশীলতা বৈশিষ্ট্য"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "ভাষা"
 
@@ -437,7 +446,7 @@ msgstr "বার্তা"
 msgid "Minimize Window"
 msgstr "উইন্ডো ছোট করুন"
 
-#: data/ui/preferences.ui:417
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "অ্যানিমেশন ও ট্রানজিশন কমান"
 
@@ -445,7 +454,7 @@ msgstr "অ্যানিমেশন ও ট্রানজিশন কমা
 msgid "Minimize the window"
 msgstr "উইন্ডো ছোট করুন"
 
-#: data/ui/preferences.ui:439
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "ন্যূনতম জুম স্তর"
 
@@ -453,7 +462,7 @@ msgstr "ন্যূনতম জুম স্তর"
 msgid "Mobile Layout"
 msgstr "মোবাইল লেআউট"
 
-#: data/ui/preferences.ui:413
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "মোশন এবং ফোকাস"
 
@@ -472,6 +481,10 @@ msgstr "পরবর্তী অ্যাকাউন্ট"
 #: data/ui/window.ui:137
 msgid "Next match"
 msgstr "পরবর্তী মিল"
+
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
 
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
@@ -524,7 +537,7 @@ msgstr "পরিদর্শনের জন্য একটি উপাদা
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "নতুন বার্তার জন্য WhatsApp-এর বিজ্ঞপ্তির শব্দ বাজান"
 
-#: data/ui/preferences.ui:369
+#: data/ui/preferences.ui:382
 msgid "Portuguese"
 msgstr ""
 
@@ -545,7 +558,7 @@ msgstr "পূর্ববর্তী অ্যাকাউন্ট"
 msgid "Previous match"
 msgstr "পূর্ববর্তী মিল"
 
-#: data/ui/preferences.ui:388
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "গোপনীয়তা"
 
@@ -569,7 +582,7 @@ msgstr "অ্যাপ্লিকেশন বন্ধ করুন"
 msgid "Quit Karere"
 msgstr "Karere প্রস্থান করুন"
 
-#: data/ui/preferences.ui:416
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "গতি কমান"
 
@@ -615,11 +628,11 @@ msgstr "ব্যাকগ্রাউন্ডে চালান"
 msgid "Run on Startup"
 msgstr "শুরুতে চালান"
 
-#: data/ui/preferences.ui:466
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "স্ক্রিন রিডার অপ্টিমাইজেশন"
 
-#: data/ui/preferences.ui:463
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "স্ক্রিন রিডার সমর্থন"
 
@@ -627,7 +640,7 @@ msgstr "স্ক্রিন রিডার সমর্থন"
 msgid "Search the current page"
 msgstr "বর্তমান পৃষ্ঠায় অনুসন্ধান করুন"
 
-#: data/ui/preferences.ui:434
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "সকল অ্যাকাউন্টের জন্য একটি ন্যূনতম জুম স্তর নির্ধারণ করুন"
 
@@ -659,11 +672,11 @@ msgstr "হেডার বারে বানান পরীক্ষার �
 msgid "Show this shortcuts dialog"
 msgstr "এই শর্টকাট ডায়ালগ দেখান"
 
-#: data/ui/preferences.ui:423
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr "ফোকাসকৃত উপাদানের চারপাশে দৃশ্যমান আউটলাইন দেখান"
 
-#: data/ui/preferences.ui:456
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "হেডার বারে জুম বোতাম দেখান"
 
@@ -675,7 +688,7 @@ msgstr ""
 "একক-প্যানেল লেআউট। স্বয়ংক্রিয়: মোবাইল শেল বা সংকীর্ণ উইন্ডোতে; সক্রিয়/নিষ্ক্রিয়: "
 "যেকোনো আকারে চালু বা বন্ধ করতে বাধ্য করে"
 
-#: data/ui/preferences.ui:392
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "সাইটের অনুমতি"
 
@@ -697,7 +710,7 @@ msgstr "হার্ডওয়্যার ত্বরণ সহকারে 
 msgid "Sounds"
 msgstr "শব্দ"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:380
 msgid "Spanish"
 msgstr ""
 
@@ -733,7 +746,7 @@ msgstr "উইন্ডো না দেখিয়ে ছোট করে শ�
 msgid "Startup"
 msgstr "শুরু"
 
-#: data/ui/preferences.ui:393
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "ওয়েবসাইটের জন্য সংরক্ষিত অনুমতি/অস্বীকৃতির সিদ্ধান্ত"
 
@@ -818,7 +831,7 @@ msgstr "উইন্ডো"
 msgid "Window Close Behavior"
 msgstr "উইন্ডো বন্ধের আচরণ"
 
-#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "জুম"
 
@@ -859,24 +872,24 @@ msgstr "whatsapp;chat;messaging;web;communication;"
 msgid "Karere starting"
 msgstr "Karere শুরু হচ্ছে"
 
-#: src/web_view/clipboard_dnd.rs:114
+#: src/web_view/clipboard_dnd.rs:112
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:624
+#: src/web_view/clipboard_dnd.rs:601
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:626
+#: src/web_view/clipboard_dnd.rs:603
 #, fuzzy
 msgid "Choose File…"
 msgstr "নির্বাচন করুন…"
 
-#: src/web_view/clipboard_dnd.rs:642
+#: src/web_view/clipboard_dnd.rs:619
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:643
+#: src/web_view/clipboard_dnd.rs:620
 msgid "Attach"
 msgstr ""
 
@@ -910,95 +923,96 @@ msgid "Waiting for QR scan…"
 msgstr "QR স্ক্যানের অপেক্ষায়…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:778 src/tray.rs:106
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "অপঠিত"
 msgstr[1] "অপঠিত"
 
-#: src/window.rs:796
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:800
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "বিজ্ঞপ্তি"
 
-#: src/window.rs:833
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "অ্যাকাউন্ট সম্পাদনা করুন"
 
-#: src/window.rs:849
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "অ্যাকাউন্ট সরান"
 
-#: src/window.rs:851
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "একমাত্র অ্যাকাউন্ট সরানো যায় না"
 
-#: src/window.rs:939
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "সর্বোচ্চ ৯টি অ্যাকাউন্টের সীমায় পৌঁছেছে"
 
-#: src/window.rs:965
+#: src/window.rs:970
 msgid "Label"
 msgstr "লেবেল"
 
-#: src/window.rs:980
+#: src/window.rs:985
 msgid "Name"
 msgstr "নাম"
 
-#: src/window.rs:984
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:990
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "অবস্থান"
 
-#: src/window.rs:992
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:993
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "বাতিল"
 
-#: src/window.rs:1040
+#: src/window.rs:1045
 msgid "Save"
 msgstr "সংরক্ষণ"
 
-#: src/window.rs:1048
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "অ্যাকাউন্ট সম্পাদনা করুন"
 
-#: src/window.rs:1091
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "অ্যাকাউন্ট সরাবেন?"
 
-#: src/window.rs:1094
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1100
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "সরান"
 
-#: src/window.rs:1412
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1457
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
@@ -1021,16 +1035,16 @@ msgstr "উইন্ডো দেখান"
 msgid "Download complete"
 msgstr "ডাউনলোড ডিরেক্টরি"
 
-#: src/window.rs:1845
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "ডাউনলোড ডিরেক্টরি"
 
-#: src/window.rs:1850
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1853
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
@@ -1038,7 +1052,7 @@ msgstr ""
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:542
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -1047,25 +1061,25 @@ msgstr ""
 "WhatsApp Web-এর জন্য একটি আধুনিক, নেটিভ GTK4/LibAdwaita র‍্যাপার যা বিস্তৃত লগিং ও "
 "ক্র্যাশ রিপোর্টিং সক্ষমতা সহ নিরবচ্ছিন্ন ডেস্কটপ একীকরণ প্রদান করে"
 
-#: src/actions.rs:561
+#: src/actions.rs:556
 msgid "Source"
 msgstr "সোর্স"
 
-#: src/actions.rs:564
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "বিশেষ ধন্যবাদ"
 
-#: src/actions.rs:597
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:652
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:656
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
@@ -1083,115 +1097,137 @@ msgstr "উইন্ডো দেখান"
 msgid "About Karere"
 msgstr "Karere সম্পর্কে"
 
-#: src/preferences.rs:104
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "Karere পুনরায় চালু করবেন?"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "পরে"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "এখনই পুনরায় চালু করুন"
 
-#: src/preferences.rs:298
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Karere পুনরায় চালু হওয়ার পর ভাষা পরিবর্তন কার্যকর হবে।"
 
-#: src/preferences.rs:333
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "সিস্টেম ডিফল্ট"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "Karere পুনরায় চালু হওয়ার পর ভাষা পরিবর্তন কার্যকর হবে।"
 
-#: src/preferences.rs:406
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:547
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:548
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:549
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:559
+#: src/preferences.rs:598
 msgid "Remove this decision"
 msgstr ""
 
-#: src/voice/mod.rs:215
+#: src/voice/mod.rs:225
 msgid "Transcribe"
 msgstr ""
 
-#: src/voice/mod.rs:216
+#: src/voice/mod.rs:226
 msgid "Transcribing…"
 msgstr ""
 
-#: src/voice/mod.rs:217
+#: src/voice/mod.rs:227
 msgid "Downloading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:218
+#: src/voice/mod.rs:228
 msgid "Loading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:219
+#: src/voice/mod.rs:229
 msgid "Couldn't find this voice message. Scroll it into view and try again."
 msgstr ""
 
-#: src/voice/mod.rs:220
+#: src/voice/mod.rs:230
 msgid "View-once voice messages are not transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:221
+#: src/voice/mod.rs:231
 msgid "This is not a voice message."
 msgstr ""
 
-#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
 msgid "Couldn't read this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:223 src/voice/mod.rs:441
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
 msgid "This voice message is too large to transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:404
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
 msgid "Only the first 15 minutes were transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:438
+#: src/voice/mod.rs:485
 msgid "Voice transcription is turned off in Preferences."
 msgstr ""
 
-#: src/voice/mod.rs:443
+#: src/voice/mod.rs:490
 msgid ""
 "Couldn't download the speech model. Check your connection and try again."
 msgstr ""
 
-#: src/voice/mod.rs:446
+#: src/voice/mod.rs:493
 msgid ""
 "The speech model file looks damaged. It will be downloaded again the next "
 "time you transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:448
+#: src/voice/mod.rs:495
 msgid "Couldn't load the speech model."
 msgstr ""
 
-#: src/voice/mod.rs:449
+#: src/voice/mod.rs:496
 msgid "Couldn't transcribe this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:450
+#: src/voice/mod.rs:497
 msgid "No speech recognized."
 msgstr ""
 

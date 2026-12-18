@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 20:44+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 20:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -29,11 +29,11 @@ msgstr "பற்றி"
 msgid "About dialog showing application information"
 msgstr "பயன்பாட்டு தகவலைக் காட்டும் பற்றி உரையாடல்"
 
-#: data/ui/preferences.ui:409
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "அணுகல்தன்மை"
 
-#: data/ui/preferences.ui:433
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "அணுகல்தன்மை பெரிதாக்கல்"
 
@@ -61,7 +61,7 @@ msgstr "பயன்பாட்டு மொழி. மறுதொடக்க
 msgid "Application preferences and settings dialog"
 msgstr "பயன்பாட்டு விருப்பத்தேர்வுகள் மற்றும் அமைப்புகள் உரையாடல்"
 
-#: data/ui/preferences.ui:440
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "அனைத்து வலைப் பார்வைகளுக்கும் பயன்படுத்தப்படும்"
 
@@ -82,12 +82,12 @@ msgstr "தானியங்கி"
 msgid "Auto-Detect Language"
 msgstr "மொழியை தானாகக் கண்டறி"
 
-#: data/ui/preferences.ui:366
+#: data/ui/preferences.ui:379
 #, fuzzy
 msgid "Auto-detect"
 msgstr "மொழியை தானாகக் கண்டறி"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:375
 msgid "Auto-detect, or force a language. Spanish works with either model."
 msgstr ""
 
@@ -103,7 +103,7 @@ msgstr "பொதுவான எழுத்துப்பிழைகளை�
 msgid "Base (about 142 MB)"
 msgstr ""
 
-#: data/ui/preferences.ui:372
+#: data/ui/preferences.ui:385
 msgid "Basque"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgstr ""
 "மற்றும் வேகமான, மேலும் இணக்கமான வழங்கல் இயந்திரத்தைக் கொண்டுவருகிறது, அதே நேட்டிவ் GTK4/"
 "libadwaita ஷெல்லை வைத்துக்கொண்டே."
 
-#: data/ui/preferences.ui:370
+#: data/ui/preferences.ui:383
 msgid "Catalan"
 msgstr ""
 
@@ -154,7 +154,7 @@ msgstr "பயன்பாட்டின் வண்ண திட்டத்�
 msgid "Choose…"
 msgstr "தேர்வுசெய்…"
 
-#: data/ui/preferences.ui:396
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "அனைத்தையும் அழி"
 
@@ -186,9 +186,13 @@ msgstr "இருண்ட"
 msgid "Decrease the zoom level"
 msgstr "பெரிதாக்க அளவைக் குறை"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:433 src/preferences.rs:442
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "இயல்புநிலை (பதிவிறக்கங்கள்)"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -227,11 +231,16 @@ msgstr "பதிவிறக்க அடைவு"
 msgid "Download Notifications"
 msgstr "பதிவிறக்க அறிவிப்புகள்"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "பதிவிறக்கங்கள்"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "பதிவிறக்கங்கள்"
 
-#: data/ui/preferences.ui:376
+#: data/ui/preferences.ui:389
 msgid "Dutch"
 msgstr ""
 
@@ -251,7 +260,7 @@ msgstr "எழுத்துப்பிழை சரிபார்ப்ப�
 msgid "Enabled"
 msgstr "இயக்கப்பட்டது"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:381
 msgid "English"
 msgstr ""
 
@@ -267,7 +276,7 @@ msgstr "பக்கத்தில் கண்டறி"
 msgid "Find in page"
 msgstr "பக்கத்தில் கண்டறி"
 
-#: data/ui/preferences.ui:422
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "கவன காட்டிகள்"
 
@@ -279,7 +288,7 @@ msgstr "கணினியைப் பின்தொடர்"
 msgid "Force Reload"
 msgstr "வலுக்கட்டாயமாக மீளேற்று"
 
-#: data/ui/preferences.ui:373
+#: data/ui/preferences.ui:386
 msgid "French"
 msgstr ""
 
@@ -295,7 +304,7 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "GTK4 WhatsApp Web கிளையன்ட்"
 
-#: data/ui/preferences.ui:371
+#: data/ui/preferences.ui:384
 msgid "Galician"
 msgstr ""
 
@@ -303,7 +312,7 @@ msgstr ""
 msgid "General"
 msgstr "பொது"
 
-#: data/ui/preferences.ui:374
+#: data/ui/preferences.ui:387
 msgid "German"
 msgstr ""
 
@@ -311,7 +320,7 @@ msgstr ""
 msgid "Header Bar Language Control"
 msgstr "தலைப்புப் பட்டை மொழிக் கட்டுப்பாடு"
 
-#: data/ui/preferences.ui:455
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "தலைப்புப் பட்டை பெரிதாக்க கட்டுப்பாடுகள்"
 
@@ -323,7 +332,7 @@ msgstr "பதிவிறக்க அறிவிப்புகள் எவ�
 msgid "How much of the message to show"
 msgstr "செய்தியில் எவ்வளவு காட்ட வேண்டும்"
 
-#: data/ui/preferences.ui:467
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "துணை தொழில்நுட்பங்களுடன் இணக்கத்தனத்தை மேம்படுத்து — மறுதொடக்கம் தேவை"
 
@@ -339,7 +348,7 @@ msgstr "பெரிதாக்க அளவை அதிகரி"
 msgid "Inspect Element"
 msgstr "கூறை பரிசோதி"
 
-#: data/ui/preferences.ui:375
+#: data/ui/preferences.ui:388
 msgid "Italian"
 msgstr ""
 
@@ -347,7 +356,7 @@ msgstr ""
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "கணக்கு 1–9 க்கு தாவு (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:537 src/tray.rs:80
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
 #: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
@@ -379,7 +388,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "விசைப்பலகை குறுக்குவழிகள் மற்றும் உற்பத்தித்திறன் அம்சங்கள்"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "மொழி"
 
@@ -436,7 +445,7 @@ msgstr "செய்திகள்"
 msgid "Minimize Window"
 msgstr "சாளரத்தை சிறிதாக்கு"
 
-#: data/ui/preferences.ui:417
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "அசைவூட்டங்களும் மாற்றங்களும் குறை"
 
@@ -444,7 +453,7 @@ msgstr "அசைவூட்டங்களும் மாற்றங்க�
 msgid "Minimize the window"
 msgstr "சாளரத்தை சிறிதாக்கு"
 
-#: data/ui/preferences.ui:439
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "குறைந்தபட்ச பெரிதாக்க அளவு"
 
@@ -452,7 +461,7 @@ msgstr "குறைந்தபட்ச பெரிதாக்க அளவ�
 msgid "Mobile Layout"
 msgstr "மொபைல் அமைப்பு"
 
-#: data/ui/preferences.ui:413
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "அசைவு மற்றும் கவனம்"
 
@@ -471,6 +480,10 @@ msgstr "அடுத்த கணக்கு"
 #: data/ui/window.ui:137
 msgid "Next match"
 msgstr "அடுத்த பொருத்தம்"
+
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
 
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
@@ -525,7 +538,7 @@ msgstr "பரிசோதிக்க ஒரு கூறைத் தேர்
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "புதிய செய்திகளுக்கு WhatsApp இன் அறிவிப்பு ஒலியை இயக்கு"
 
-#: data/ui/preferences.ui:369
+#: data/ui/preferences.ui:382
 msgid "Portuguese"
 msgstr ""
 
@@ -546,7 +559,7 @@ msgstr "முந்தைய கணக்கு"
 msgid "Previous match"
 msgstr "முந்தைய பொருத்தம்"
 
-#: data/ui/preferences.ui:388
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "தனியுரிமை"
 
@@ -570,7 +583,7 @@ msgstr "பயன்பாட்டை வெளியேறு"
 msgid "Quit Karere"
 msgstr "Karere ஐ வெளியேறு"
 
-#: data/ui/preferences.ui:416
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "இயக்கத்தைக் குறை"
 
@@ -616,11 +629,11 @@ msgstr "பின்னணியில் இயக்கு"
 msgid "Run on Startup"
 msgstr "தொடக்கத்தில் இயக்கு"
 
-#: data/ui/preferences.ui:466
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "திரை வாசிப்பான் மேம்படுத்தல்கள்"
 
-#: data/ui/preferences.ui:463
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "திரை வாசிப்பான் ஆதரவு"
 
@@ -628,7 +641,7 @@ msgstr "திரை வாசிப்பான் ஆதரவு"
 msgid "Search the current page"
 msgstr "தற்போதைய பக்கத்தைத் தேடு"
 
-#: data/ui/preferences.ui:434
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "அனைத்து கணக்குகளுக்கும் குறைந்தபட்ச பெரிதாக்க அளவை அமை"
 
@@ -660,11 +673,11 @@ msgstr "தலைப்புப் பட்டையில் எழுத்�
 msgid "Show this shortcuts dialog"
 msgstr "இந்த குறுக்குவழிகள் உரையாடலைக் காட்டு"
 
-#: data/ui/preferences.ui:423
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr "கவனத்தில் உள்ள கூறுகளைச் சுற்றி காணக்கூடிய வெளிக்கோடுகளைக் காட்டு"
 
-#: data/ui/preferences.ui:456
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "தலைப்புப் பட்டையில் பெரிதாக்க பொத்தான்களைக் காட்டு"
 
@@ -676,7 +689,7 @@ msgstr ""
 "ஒற்றை-பலக அமைப்பு. தானியங்கி: மொபைல் ஷெல்கள் அல்லது குறுகிய சாளரங்களில்; இயக்கப்பட்டது/"
 "முடக்கப்பட்டது: எந்த அளவிலும் கட்டாயப்படுத்து"
 
-#: data/ui/preferences.ui:392
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "தள அனுமதிகள்"
 
@@ -698,7 +711,7 @@ msgstr "வன்பொருள் முடுக்கத்துடன் �
 msgid "Sounds"
 msgstr "ஒலிகள்"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:380
 msgid "Spanish"
 msgstr ""
 
@@ -734,7 +747,7 @@ msgstr "சாளரத்தைக் காட்டாமல் சிறி�
 msgid "Startup"
 msgstr "தொடக்கம்"
 
-#: data/ui/preferences.ui:393
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "வலைத்தளங்களுக்கான சேமித்த அனுமதி/மறுப்பு முடிவுகள்"
 
@@ -819,7 +832,7 @@ msgstr "சாளரம்"
 msgid "Window Close Behavior"
 msgstr "சாளரம் மூடும் நடத்தை"
 
-#: data/ui/preferences.ui:430 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "பெரிதாக்கல்"
 
@@ -860,24 +873,24 @@ msgstr "whatsapp;chat;messaging;web;communication;"
 msgid "Karere starting"
 msgstr "Karere தொடங்குகிறது"
 
-#: src/web_view/clipboard_dnd.rs:114
+#: src/web_view/clipboard_dnd.rs:112
 msgid "File is too large to attach (limit 48 MB)"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:624
+#: src/web_view/clipboard_dnd.rs:601
 msgid "Karere cannot read files from this folder"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:626
+#: src/web_view/clipboard_dnd.rs:603
 #, fuzzy
 msgid "Choose File…"
 msgstr "தேர்வுசெய்…"
 
-#: src/web_view/clipboard_dnd.rs:642
+#: src/web_view/clipboard_dnd.rs:619
 msgid "Select the File to Attach"
 msgstr ""
 
-#: src/web_view/clipboard_dnd.rs:643
+#: src/web_view/clipboard_dnd.rs:620
 msgid "Attach"
 msgstr ""
 
@@ -911,95 +924,96 @@ msgid "Waiting for QR scan…"
 msgstr "QR ஸ்கேனுக்காகக் காத்திருக்கிறது…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:778 src/tray.rs:106
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "படிக்காதவை"
 msgstr[1] "படிக்காதவை"
 
-#: src/window.rs:796
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:800
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "அறிவிப்புகள்"
 
-#: src/window.rs:833
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "கணக்கைத் திருத்து"
 
-#: src/window.rs:849
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "கணக்கை அகற்று"
 
-#: src/window.rs:851
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "ஒரே கணக்கை அகற்ற முடியாது"
 
-#: src/window.rs:939
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "அதிகபட்சம் 9 கணக்குகள் எட்டப்பட்டன"
 
-#: src/window.rs:965
+#: src/window.rs:970
 msgid "Label"
 msgstr "லேபிள்"
 
-#: src/window.rs:980
+#: src/window.rs:985
 msgid "Name"
 msgstr "பெயர்"
 
-#: src/window.rs:984
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:990
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "இடம்"
 
-#: src/window.rs:992
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:993
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:1039 src/window.rs:1099 src/window.rs:1729
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
-#: src/window.rs:1040
+#: src/window.rs:1045
 msgid "Save"
 msgstr "சேமி"
 
-#: src/window.rs:1048
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "கணக்கைத் திருத்து"
 
-#: src/window.rs:1091
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "கணக்கை அகற்றவா?"
 
-#: src/window.rs:1094
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1100
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "அகற்று"
 
-#: src/window.rs:1412
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1457
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
@@ -1022,16 +1036,16 @@ msgstr "சாளரத்தைக் காட்டு"
 msgid "Download complete"
 msgstr "பதிவிறக்க அடைவு"
 
-#: src/window.rs:1845
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "பதிவிறக்க அடைவு"
 
-#: src/window.rs:1850
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1853
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
@@ -1039,7 +1053,7 @@ msgstr ""
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:542
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -1048,25 +1062,25 @@ msgstr ""
 "WhatsApp Web க்கான நவீன, நேட்டிவ் GTK4/LibAdwaita உறை, விரிவான பதிவெடுத்தல் மற்றும் "
 "செயலிழப்பு அறிக்கையிடல் திறன்களுடன் தடையற்ற டெஸ்க்டாப் ஒருங்கிணைப்பை வழங்குகிறது"
 
-#: src/actions.rs:561
+#: src/actions.rs:556
 msgid "Source"
 msgstr "மூலம்"
 
-#: src/actions.rs:564
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "சிறப்பு நன்றி"
 
-#: src/actions.rs:597
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:652
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:656
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
@@ -1084,115 +1098,137 @@ msgstr "சாளரத்தைக் காட்டு"
 msgid "About Karere"
 msgstr "Karere பற்றி"
 
-#: src/preferences.rs:104
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "Karere-ஐ மீண்டும் தொடங்கவா?"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "பிறகு"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "இப்போது மீண்டும் தொடங்கு"
 
-#: src/preferences.rs:298
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Karere மீண்டும் தொடங்கிய பிறகு மொழி மாற்றம் நடைமுறைக்கு வரும்."
 
-#: src/preferences.rs:333
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "கணினி இயல்புநிலை"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "Karere மீண்டும் தொடங்கிய பிறகு மொழி மாற்றம் நடைமுறைக்கு வரும்."
 
-#: src/preferences.rs:406
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:547
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:548
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:549
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:559
+#: src/preferences.rs:598
 msgid "Remove this decision"
 msgstr ""
 
-#: src/voice/mod.rs:215
+#: src/voice/mod.rs:225
 msgid "Transcribe"
 msgstr ""
 
-#: src/voice/mod.rs:216
+#: src/voice/mod.rs:226
 msgid "Transcribing…"
 msgstr ""
 
-#: src/voice/mod.rs:217
+#: src/voice/mod.rs:227
 msgid "Downloading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:218
+#: src/voice/mod.rs:228
 msgid "Loading speech model…"
 msgstr ""
 
-#: src/voice/mod.rs:219
+#: src/voice/mod.rs:229
 msgid "Couldn't find this voice message. Scroll it into view and try again."
 msgstr ""
 
-#: src/voice/mod.rs:220
+#: src/voice/mod.rs:230
 msgid "View-once voice messages are not transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:221
+#: src/voice/mod.rs:231
 msgid "This is not a voice message."
 msgstr ""
 
-#: src/voice/mod.rs:222 src/voice/mod.rs:439 src/voice/mod.rs:440
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
 msgid "Couldn't read this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:223 src/voice/mod.rs:441
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
 msgid "This voice message is too large to transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:404
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
 msgid "Only the first 15 minutes were transcribed."
 msgstr ""
 
-#: src/voice/mod.rs:438
+#: src/voice/mod.rs:485
 msgid "Voice transcription is turned off in Preferences."
 msgstr ""
 
-#: src/voice/mod.rs:443
+#: src/voice/mod.rs:490
 msgid ""
 "Couldn't download the speech model. Check your connection and try again."
 msgstr ""
 
-#: src/voice/mod.rs:446
+#: src/voice/mod.rs:493
 msgid ""
 "The speech model file looks damaged. It will be downloaded again the next "
 "time you transcribe."
 msgstr ""
 
-#: src/voice/mod.rs:448
+#: src/voice/mod.rs:495
 msgid "Couldn't load the speech model."
 msgstr ""
 
-#: src/voice/mod.rs:449
+#: src/voice/mod.rs:496
 msgid "Couldn't transcribe this voice message."
 msgstr ""
 
-#: src/voice/mod.rs:450
+#: src/voice/mod.rs:497
 msgid "No speech recognized."
 msgstr ""
 

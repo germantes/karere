@@ -12,6 +12,8 @@
 (function () {
   "use strict";
 
+  // A markup change must not throw out of this script and break WhatsApp Web.
+  try {
   if (window.__karereVoiceInstalled) return;
   window.__karereVoiceInstalled = true;
 
@@ -110,6 +112,12 @@
   }
 
   function decorate(row) {
+    try {
+      decorateRow(row);
+    } catch (e) {}
+  }
+
+  function decorateRow(row) {
     var id = messageIdOf(row);
     var existing = hostOf(row);
     if (!cfg().enabled || !isVoiceRow(row) || !id) {
@@ -132,9 +140,11 @@
     host.appendChild(text);
 
     button.addEventListener("click", function (ev) {
-      stop(ev);
-      ev.preventDefault();
-      onClick(row, host);
+      try {
+        stop(ev);
+        ev.preventDefault();
+        onClick(row, host);
+      } catch (e) {}
     });
     ["pointerdown", "mousedown", "mouseup", "pointerup"].forEach(function (type) {
       host.addEventListener(type, stop);
@@ -147,6 +157,12 @@
 
   function scan() {
     scanTimer = null;
+    try {
+      scanRows();
+    } catch (e) {}
+  }
+
+  function scanRows() {
     if (!cfg().enabled) {
       removeAll();
       return;
@@ -717,6 +733,7 @@
   }
 
   window.addEventListener("karere:voice-transcript", function (ev) {
+    try {
     var detail = (ev && ev.detail) || {};
     var host = findHost(detail.requestId, detail.messageId);
     var c = cfg();
@@ -741,8 +758,14 @@
     if (detail.phase === "downloading") label = c.downloading || label;
     else if (detail.phase === "loading") label = c.loading || label;
     setBusy(host, label);
+    } catch (e) {}
   });
 
   window.addEventListener("karere:voice-config", applyConfig);
   applyConfig();
+  } catch (e) {
+    try {
+      console.error("karere voice: script stopped");
+    } catch (e2) {}
+  }
 })();

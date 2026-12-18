@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Voice transcription button**: the message id is read from the first `data-id` inside the row. WhatsApp Web puts that attribute on a descendant of `div[role="row"]`, so the Transcribe button was never added.
 - **Voice transcription audio**: read the decrypted bytes from `mediaObject.mediaBlob` and the filehash caches, and retry after `downloadMedia`, instead of only `mediaData.mediaBlob`.
+- **Downloaded speech models**: Preferences shows what is on disk and can delete it. A model file is kept only after its SHA-256 matches the pinned digest.
 
 ### Added
 - **Local voice-message transcription**: an opt-in Transcribe button on each WhatsApp voice note. Audio is read through WhatsApp's own media download (without playing the note) and transcribed on this computer with whisper.cpp. Spanish is supported via auto-detect or an explicit language. The multilingual speech model (base, about 142 MB, or small, about 466 MB) downloads into the application data directory the first time it is needed. Nothing is sent to a transcription service.
