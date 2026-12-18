@@ -1,5 +1,5 @@
 project('karere', 'rust',
-          version: '4.6.4',
+          version: '4.7.0',
     meson_version: '>= 0.60.0', # custom_target install_tag requires 0.60.0
   default_options: [ 'warning_level=2', 'werror=false', ],
 )
@@ -41,6 +41,10 @@ endif
 # matching app-id (.Devel) + GSettings schema and shows the devel headerbar.
 cargo_env += [ 'KARERE_APP_ID=' + base_id ]
 cargo_env += [ 'KARERE_PROFILE=' + profile ]
+# whisper-rs-sys: use the bindings shipped in the crate (no libclang) and do
+# not pass -march=native, so a Flatpak built on one CPU still runs on another.
+cargo_env += [ 'WHISPER_DONT_GENERATE_BINDINGS=1' ]
+cargo_env += [ 'GGML_NATIVE=OFF' ]
 
 custom_target('cargo-build',
   build_by_default: true,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:30+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 21:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,11 @@ msgstr "Tungkol"
 msgid "About dialog showing application information"
 msgstr "Dialog ng Tungkol na nagpapakita ng impormasyon ng application"
 
-#: data/ui/preferences.ui:354
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "Accessibility"
 
-#: data/ui/preferences.ui:378
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "Accessibility Zoom"
 
@@ -62,7 +62,7 @@ msgstr "Wika ng application. Kailangan ng restart."
 msgid "Application preferences and settings dialog"
 msgstr "Dialog ng mga kagustuhan at setting ng application"
 
-#: data/ui/preferences.ui:385
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "Inilapat sa lahat ng webview"
 
@@ -83,6 +83,15 @@ msgstr "Auto"
 msgid "Auto-Detect Language"
 msgstr "Awtomatikong Tukuyin ang Wika"
 
+#: data/ui/preferences.ui:379
+#, fuzzy
+msgid "Auto-detect"
+msgstr "Awtomatikong Tukuyin ang Wika"
+
+#: data/ui/preferences.ui:375
+msgid "Auto-detect, or force a language. Spanish works with either model."
+msgstr ""
+
 #: data/ui/preferences.ui:52
 msgid "Auto: shown when a system tray is available"
 msgstr "Auto: ipinapakita kapag may available na system tray"
@@ -90,6 +99,14 @@ msgstr "Auto: ipinapakita kapag may available na system tray"
 #: data/ui/preferences.ui:312
 msgid "Automatically fix common spelling mistakes"
 msgstr "Awtomatikong itama ang mga karaniwang maling baybay"
+
+#: data/ui/preferences.ui:352
+msgid "Base (about 142 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:385
+msgid "Basque"
+msgstr ""
 
 #: data/ui/preferences.ui:93
 msgid "Blend the window and header bar with WhatsApp Web's background"
@@ -114,6 +131,10 @@ msgstr ""
 "mga session, per-account na zoom, at mas mabilis, mas tugmang rendering "
 "engine habang pinapanatili ang parehong native na GTK4/libadwaita shell."
 
+#: data/ui/preferences.ui:383
+msgid "Catalan"
+msgstr ""
+
 #: data/ui/preferences.ui:182
 msgid "Change Tray Icon on Message"
 msgstr "Palitan ang Tray Icon sa Mensahe"
@@ -134,7 +155,7 @@ msgstr "Piliin ang color scheme ng application"
 msgid "Choose…"
 msgstr "Pumili…"
 
-#: data/ui/preferences.ui:341
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "Burahin Lahat"
 
@@ -150,7 +171,7 @@ msgstr "Isara ang Window"
 msgid "Close the window"
 msgstr "Isara ang window"
 
-#: data/ui/window.ui:265 src/window.rs:1662
+#: data/ui/window.ui:265 src/window.rs:1730
 msgid "Copy Diagnostic Info"
 msgstr ""
 
@@ -166,9 +187,13 @@ msgstr "Madilim"
 msgid "Decrease the zoom level"
 msgstr "Bawasan ang antas ng zoom"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:426 src/preferences.rs:434
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "Default (Mga Download)"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -195,7 +220,7 @@ msgstr "Ipakita ang nilalaman ng mensahe sa mga abiso"
 msgid "Display the contact name in notifications"
 msgstr "Ipakita ang pangalan ng contact sa mga abiso"
 
-#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:159
+#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:179
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -207,9 +232,18 @@ msgstr "Direktoryo ng Download"
 msgid "Download Notifications"
 msgstr "Mga Abiso ng Download"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "Mga Download"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "Mga Download"
+
+#: data/ui/preferences.ui:389
+msgid "Dutch"
+msgstr ""
 
 #: data/ui/preferences.ui:311
 msgid "Enable Auto-Correct"
@@ -227,6 +261,10 @@ msgstr "Paganahin ang Pagsusuri sa Pagbabaybay"
 msgid "Enabled"
 msgstr "Pinagana"
 
+#: data/ui/preferences.ui:381
+msgid "English"
+msgstr ""
+
 #: data/ui/preferences.ui:145
 msgid "Experimental"
 msgstr ""
@@ -239,7 +277,7 @@ msgstr "Maghanap sa Pahina"
 msgid "Find in page"
 msgstr "Maghanap sa pahina"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "Mga Indicator ng Focus"
 
@@ -250,6 +288,10 @@ msgstr "Sundin ang Sistema"
 #: data/ui/keyboard-shortcuts.ui:22
 msgid "Force Reload"
 msgstr "Pilitin ang Reload"
+
+#: data/ui/preferences.ui:386
+msgid "French"
+msgstr ""
 
 #: data/ui/keyboard-shortcuts.ui:67
 msgid "Fullscreen"
@@ -263,15 +305,23 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "GTK4 WhatsApp Web Client"
 
+#: data/ui/preferences.ui:384
+msgid "Galician"
+msgstr ""
+
 #: data/ui/preferences.ui:13 data/ui/preferences.ui:162
 msgid "General"
 msgstr "Pangkalahatan"
+
+#: data/ui/preferences.ui:387
+msgid "German"
+msgstr ""
 
 #: data/ui/preferences.ui:317
 msgid "Header Bar Language Control"
 msgstr "Kontrol ng Wika sa Header Bar"
 
-#: data/ui/preferences.ui:400
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "Mga Kontrol ng Zoom sa Header Bar"
 
@@ -283,7 +333,7 @@ msgstr "Paano ipinapakita ang mga abiso ng download"
 msgid "How much of the message to show"
 msgstr "Gaano karami sa mensahe ang ipapakita"
 
-#: data/ui/preferences.ui:412
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr ""
 "Pagbutihin ang pagiging tugma sa mga assistive technology — kailangan ng "
@@ -301,12 +351,16 @@ msgstr "Dagdagan ang antas ng zoom"
 msgid "Inspect Element"
 msgstr "Inspeksyunin ang Elemento"
 
+#: data/ui/preferences.ui:388
+msgid "Italian"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:56
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "Tumalon sa account 1–9 (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:534 src/tray.rs:60
-#: src/tray.rs:84 src/tray.rs:92 src/notifications.rs:306
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
+#: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
 
@@ -329,7 +383,7 @@ msgstr ""
 msgid "Key features include:"
 msgstr "Kabilang sa mga pangunahing feature ang:"
 
-#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:172
+#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:192
 msgid "Keyboard Shortcuts"
 msgstr "Mga Keyboard Shortcut"
 
@@ -338,6 +392,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "Mga keyboard shortcut at feature ng produktibidad"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "Wika"
 
@@ -394,7 +449,7 @@ msgstr "Mga Mensahe"
 msgid "Minimize Window"
 msgstr "I-minimize ang Window"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "Bawasan ang mga animation at transition"
 
@@ -402,7 +457,7 @@ msgstr "Bawasan ang mga animation at transition"
 msgid "Minimize the window"
 msgstr "I-minimize ang window"
 
-#: data/ui/preferences.ui:384
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "Pinakamababang Antas ng Zoom"
 
@@ -410,7 +465,7 @@ msgstr "Pinakamababang Antas ng Zoom"
 msgid "Mobile Layout"
 msgstr "Mobile Layout"
 
-#: data/ui/preferences.ui:358
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "Galaw at Focus"
 
@@ -430,6 +485,10 @@ msgstr "Susunod na Account"
 msgid "Next match"
 msgstr "Susunod na tugma"
 
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
+
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
 msgstr "Mga Tunog ng Abiso"
@@ -447,7 +506,7 @@ msgstr "Mga Abiso"
 msgid "Notify when a file download completes"
 msgstr "Mag-abiso kapag natapos ang isang file download"
 
-#: data/ui/preferences.ui:123 src/window.rs:1702 src/window.rs:1758
+#: data/ui/preferences.ui:123 src/window.rs:1770 src/window.rs:1826
 msgid "Open"
 msgstr "Buksan"
 
@@ -483,8 +542,12 @@ msgstr "Pumili ng elemento na ii-inspeksyon"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "I-play ang tunog ng abiso ng WhatsApp para sa mga bagong mensahe"
 
+#: data/ui/preferences.ui:382
+msgid "Portuguese"
+msgstr ""
+
 #: data/ui/window.ui:255 data/ui/preferences.ui:10
-#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:166
+#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:186
 msgid "Preferences"
 msgstr "Mga Kagustuhan"
 
@@ -500,7 +563,7 @@ msgstr "Nakaraang Account"
 msgid "Previous match"
 msgstr "Nakaraang tugma"
 
-#: data/ui/preferences.ui:333
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "Privacy"
 
@@ -513,7 +576,7 @@ msgstr ""
 msgid "Proper clipboard integration for text and images"
 msgstr "Tamang integrasyon ng clipboard para sa teksto at mga larawan"
 
-#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:185
+#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:205
 msgid "Quit"
 msgstr "Lumabas"
 
@@ -525,7 +588,7 @@ msgstr "Lumabas sa Application"
 msgid "Quit Karere"
 msgstr "Lumabas sa Karere"
 
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "Bawasan ang Galaw"
 
@@ -571,11 +634,11 @@ msgstr "Patakbuhin sa Background"
 msgid "Run on Startup"
 msgstr "Patakbuhin sa Pagsisimula"
 
-#: data/ui/preferences.ui:411
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "Mga Optimisasyon sa Screen Reader"
 
-#: data/ui/preferences.ui:408
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "Suporta sa Screen Reader"
 
@@ -583,7 +646,7 @@ msgstr "Suporta sa Screen Reader"
 msgid "Search the current page"
 msgstr "Hanapin ang kasalukuyang pahina"
 
-#: data/ui/preferences.ui:379
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "Magtakda ng pinakamababang antas ng zoom para sa lahat ng account"
 
@@ -599,6 +662,10 @@ msgstr "Ipakita ang Teksto ng Mensahe"
 msgid "Show Sender Name"
 msgstr "Ipakita ang Pangalan ng Nagpadala"
 
+#: data/ui/preferences.ui:342
+msgid "Show a Transcribe button on each voice message"
+msgstr ""
+
 #: data/ui/preferences.ui:177
 msgid "Show notifications for incoming messages"
 msgstr "Ipakita ang mga abiso para sa mga papasok na mensahe"
@@ -611,12 +678,12 @@ msgstr "Ipakita ang spell-check language dropdown sa header bar"
 msgid "Show this shortcuts dialog"
 msgstr "Ipakita ang dialog na ito ng mga shortcut"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr ""
 "Ipakita ang nakikitang mga outline sa paligid ng mga naka-focus na elemento"
 
-#: data/ui/preferences.ui:401
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "Ipakita ang mga button ng zoom sa header bar"
 
@@ -628,9 +695,19 @@ msgstr ""
 "Single-pane na layout. Auto: sa mobile shells o makitid na window; Pinagana/"
 "Hindi Pinagana: pilitin ang on o off sa anumang sukat"
 
-#: data/ui/preferences.ui:337
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "Mga Pahintulot ng Site"
+
+#: data/ui/preferences.ui:353
+msgid "Small (about 466 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:348
+msgid ""
+"Small is slower and about 466 MB, and handles Spanish better. Base is about "
+"142 MB."
+msgstr ""
 
 #: data/io.github.tobagin.karere.metainfo.xml.in:35
 msgid "Smooth performance with hardware acceleration"
@@ -639,6 +716,14 @@ msgstr "Maayos na pagganap na may hardware acceleration"
 #: data/ui/preferences.ui:223
 msgid "Sounds"
 msgstr "Mga Tunog"
+
+#: data/ui/preferences.ui:380
+msgid "Spanish"
+msgstr ""
+
+#: data/ui/preferences.ui:347
+msgid "Speech Model"
+msgstr ""
 
 #: data/ui/preferences.ui:296
 msgid "Spell Checking"
@@ -668,7 +753,7 @@ msgstr "Magsimulang naka-minimize nang hindi ipinapakita ang window"
 msgid "Startup"
 msgstr "Pagsisimula"
 
-#: data/ui/preferences.ui:338
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "Mga naka-store na desisyon ng pagpayag/pagtanggi para sa mga website"
 
@@ -709,9 +794,29 @@ msgstr "Thiago Fernandes"
 msgid "Toggle fullscreen mode"
 msgstr "I-toggle ang fullscreen mode"
 
+#: data/ui/preferences.ui:341
+msgid "Transcribe Voice Messages"
+msgstr ""
+
+#: data/ui/preferences.ui:337
+msgid "Transcription"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:139
 msgid "Turn notification banners and sounds off or on"
 msgstr ""
+
+#: data/ui/preferences.ui:338
+msgid ""
+"Turns a voice message into text on this computer. Nothing is sent to a "
+"transcription service. The speech model downloads the first time you "
+"transcribe."
+msgstr ""
+
+#: data/ui/preferences.ui:333
+#, fuzzy
+msgid "Voice Messages"
+msgstr "Mga hindi nabasang mensahe"
 
 #: data/ui/preferences.ui:38
 msgid "What happens when you close the window"
@@ -733,7 +838,7 @@ msgstr "Window"
 msgid "Window Close Behavior"
 msgstr "Pag-uugali sa Pagsasara ng Window"
 
-#: data/ui/preferences.ui:375 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -770,7 +875,7 @@ msgid "whatsapp;chat;messaging;web;communication;"
 msgstr "whatsapp;chat;messaging;web;communication;"
 
 #. Logged here, not before the split, so CEF subprocesses stay quiet.
-#: src/main.rs:123
+#: src/main.rs:125
 msgid "Karere starting"
 msgstr "Nagsisimula ang Karere"
 
@@ -803,157 +908,158 @@ msgstr ""
 msgid "Copy Link Address"
 msgstr ""
 
-#: src/window.rs:306
+#: src/window.rs:354
 msgid "Account"
 msgstr "Account"
 
-#: src/window.rs:342
+#: src/window.rs:390
 #, fuzzy
 msgid "No connection"
 msgstr "communication"
 
-#: src/window.rs:343
+#: src/window.rs:391
 msgid "Waiting for the network — retrying…"
 msgstr ""
 
-#: src/window.rs:426
+#: src/window.rs:474
 msgid "{active} of {count}"
 msgstr ""
 
-#: src/window.rs:707
+#: src/window.rs:755
 msgid "Waiting for QR scan…"
 msgstr "Naghihintay ng QR scan…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:731 src/tray.rs:86
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "hindi nabasa"
 msgstr[1] "hindi nabasa"
 
-#: src/window.rs:753
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:757
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "Mga Abiso"
 
-#: src/window.rs:790
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "I-edit ang account"
 
-#: src/window.rs:806
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "Alisin ang account"
 
-#: src/window.rs:808
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "Hindi maaalis ang tanging account"
 
-#: src/window.rs:896
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "Naabot na ang maksimum na 9 na account"
 
-#: src/window.rs:922
+#: src/window.rs:970
 msgid "Label"
 msgstr "Label"
 
-#: src/window.rs:937
+#: src/window.rs:985
 msgid "Name"
 msgstr "Pangalan"
 
-#: src/window.rs:941
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:947
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "Lokasyon"
 
-#: src/window.rs:949
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:950
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:996 src/window.rs:1056 src/window.rs:1661
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "Kanselahin"
 
-#: src/window.rs:997
+#: src/window.rs:1045
 msgid "Save"
 msgstr "I-save"
 
-#: src/window.rs:1005
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "I-edit ang Account"
 
-#: src/window.rs:1048
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "Alisin ang account?"
 
-#: src/window.rs:1051
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1057
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "Alisin"
 
-#: src/window.rs:1368
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1411
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
-#: src/window.rs:1663
+#: src/window.rs:1731
 #, fuzzy
 msgid "Open logs"
 msgstr "Buksan"
 
-#: src/window.rs:1697
+#: src/window.rs:1765
 msgid "{name} downloaded"
 msgstr ""
 
-#: src/window.rs:1704
+#: src/window.rs:1772
 #, fuzzy
 msgid "Show in Folder"
 msgstr "Ipakita ang Window"
 
-#: src/window.rs:1749
+#: src/window.rs:1817
 #, fuzzy
 msgid "Download complete"
 msgstr "Direktoryo ng Download"
 
-#: src/window.rs:1776
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "Direktoryo ng Download"
 
-#: src/window.rs:1780
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1783
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
-#: src/actions.rs:198
+#: src/actions.rs:200
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:539
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -963,85 +1069,174 @@ msgstr ""
 "nagbibigay ng maayos na integrasyon sa desktop na may komprehensibong mga "
 "kakayahan sa logging at crash reporting"
 
-#: src/actions.rs:558
+#: src/actions.rs:556
 msgid "Source"
 msgstr "Source"
 
-#: src/actions.rs:561
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "Espesyal na Pasasalamat"
 
-#: src/actions.rs:592
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:645
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:649
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
 msgstr ""
 
-#: src/tray.rs:111
+#: src/tray.rs:131
 msgid "Hide Window"
 msgstr "Itago ang Window"
 
-#: src/tray.rs:113
+#: src/tray.rs:133
 msgid "Show Window"
 msgstr "Ipakita ang Window"
 
-#: src/tray.rs:178
+#: src/tray.rs:198
 msgid "About Karere"
 msgstr "Tungkol sa Karere"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "I-restart ang Karere?"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "Mamaya"
 
-#: src/preferences.rs:107
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "I-restart Ngayon"
 
-#: src/preferences.rs:291
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Magkakabisa ang pagbabago ng wika pagkatapos i-restart ang Karere."
 
-#: src/preferences.rs:326
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "Default ng Sistema"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "Magkakabisa ang pagbabago ng wika pagkatapos i-restart ang Karere."
 
-#: src/preferences.rs:399
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:509
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:510
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:511
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:521
+#: src/preferences.rs:598
 msgid "Remove this decision"
+msgstr ""
+
+#: src/voice/mod.rs:225
+msgid "Transcribe"
+msgstr ""
+
+#: src/voice/mod.rs:226
+msgid "Transcribing…"
+msgstr ""
+
+#: src/voice/mod.rs:227
+msgid "Downloading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:228
+msgid "Loading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:229
+msgid "Couldn't find this voice message. Scroll it into view and try again."
+msgstr ""
+
+#: src/voice/mod.rs:230
+msgid "View-once voice messages are not transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:231
+msgid "This is not a voice message."
+msgstr ""
+
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
+msgid "Couldn't read this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
+msgid "This voice message is too large to transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
+msgid "Only the first 15 minutes were transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:485
+msgid "Voice transcription is turned off in Preferences."
+msgstr ""
+
+#: src/voice/mod.rs:490
+msgid ""
+"Couldn't download the speech model. Check your connection and try again."
+msgstr ""
+
+#: src/voice/mod.rs:493
+msgid ""
+"The speech model file looks damaged. It will be downloaded again the next "
+"time you transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:495
+msgid "Couldn't load the speech model."
+msgstr ""
+
+#: src/voice/mod.rs:496
+msgid "Couldn't transcribe this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:497
+msgid "No speech recognized."
 msgstr ""
 
 #: src/notifications.rs:235
@@ -1156,15 +1351,15 @@ msgstr ""
 msgid "MIDI device access"
 msgstr ""
 
-#: src/handlers/request.rs:127
+#: src/handlers/request.rs:130
 msgid "Web view crashed — reconnecting…"
 msgstr ""
 
-#: src/handlers/request.rs:130
+#: src/handlers/request.rs:133
 msgid "Web view keeps crashing."
 msgstr ""
 
-#: src/handlers/request.rs:132
+#: src/handlers/request.rs:135
 msgid ""
 "The embedded WhatsApp view crashed repeatedly. Open the logs to investigate."
 msgstr ""

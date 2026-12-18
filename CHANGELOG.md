@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Voice transcription button**: the message id is read from the first `data-id` inside the row. WhatsApp Web puts that attribute on a descendant of `div[role="row"]`, so the Transcribe button was never added.
+- **Voice transcription audio**: read the decrypted bytes from `mediaObject.mediaBlob` and the filehash caches, and retry after `downloadMedia`, instead of only `mediaData.mediaBlob`.
+- **Downloaded speech models**: Preferences shows what is on disk and can delete it. A model file is kept only after its SHA-256 matches the pinned digest.
+
+### Added
+- **Local voice-message transcription**: an opt-in Transcribe button on each WhatsApp voice note. Audio is read through WhatsApp's own media download (without playing the note) and transcribed on this computer with whisper.cpp. Spanish is supported via auto-detect or an explicit language. The multilingual speech model (base, about 142 MB, or small, about 466 MB) downloads into the application data directory the first time it is needed. Nothing is sent to a transcription service.
+
+## [4.7.0] - 2026-12-08
+
+### Added
+- **Detached video call windows (#217)**: clicking WhatsApp Web's "Open in a separate window" button during a call now opens a dedicated secondary Karere window (with HiDPI scaling, fullscreen support, theme syncing, and clean bidirectional close) instead of triggering an "Allow pop-ups" dialog. The call window stays active even when the main window is hidden or minimized to the tray.
+
+### Changed
+- **Browser engine updated to CEF 156.0.31 / Chromium 156.0.8078.100** (from CEF 156.0.26 / Chromium 156.0.8078.88): includes upstream CEF #4313 (accelerated-frame completion fix) alongside Karere's proprietary-codec and OSR patches.
+
+## [4.6.5] - 2026-12-06
+
+### Fixed
+- **Page-realm `ServiceWorkerRegistration.showNotification` bypassed Karere (#216)**: intercept `ServiceWorkerRegistration.prototype.showNotification` and `getNotifications` in the page realm (not only inside the service worker), so page-originated service-worker notifications are routed through Karere's portal pipeline instead of being dropped inside the Flatpak sandbox.
+- **Stalled notification icon fetches (#216)**: bound avatar `fetch()` + `FileReader` resolution in both the page and service-worker bridges to 1.5 s with `AbortController`, falling back to the app icon rather than silently dropping the notification.
+- **Notification shim double-wrapping and proxy binding (#216)**: prevent the renderer fallback observer (`10-notification-observer.js`) from overwriting CDP's `PAGE_PATCH`, and bind `Notification.requestPermission` to the underlying constructor on the proxy.
+
 ## [4.6.4] - 2026-11-27
 
 ### Added

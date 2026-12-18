@@ -278,6 +278,66 @@ template $KarerePreferencesDialog: Adw.PreferencesDialog {
   }
 
   Adw.PreferencesPage {
+    title: _("Voice Messages");
+    icon-name: "audio-input-microphone-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Transcription");
+      description: _("Turns a voice message into text on this computer. Nothing is sent to a transcription service. The speech model downloads the first time you transcribe.");
+
+      Adw.SwitchRow row_voice_enable {
+        title: _("Transcribe Voice Messages");
+        subtitle: _("Show a Transcribe button on each voice message");
+      }
+
+      Adw.ComboRow row_voice_model {
+        title: _("Speech Model");
+        subtitle: _("Small is slower and about 466 MB, and handles Spanish better. Base is about 142 MB.");
+
+        model: Gtk.StringList {
+          strings [
+            _("Base (about 142 MB)"),
+            _("Small (about 466 MB)"),
+          ]
+        };
+      }
+
+      Adw.ActionRow row_voice_files {
+        title: _("Downloaded Models");
+        subtitle: _("No speech model downloaded");
+
+        [suffix]
+        Gtk.Button btn_voice_delete {
+          label: _("Delete");
+          valign: center;
+          sensitive: false;
+        }
+      }
+
+      Adw.ComboRow row_voice_language {
+        title: _("Language");
+        subtitle: _("Auto-detect, or force a language. Spanish works with either model.");
+
+        model: Gtk.StringList {
+          strings [
+            _("Auto-detect"),
+            _("Spanish"),
+            _("English"),
+            _("Portuguese"),
+            _("Catalan"),
+            _("Galician"),
+            _("Basque"),
+            _("French"),
+            _("German"),
+            _("Italian"),
+            _("Dutch"),
+          ]
+        };
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
     title: _("Privacy");
     icon-name: "security-high-symbolic";
 

@@ -76,6 +76,34 @@ impl KarereWindow {
         self.imp().toast_overlay.add_toast(adw::Toast::new(text));
     }
 
+    /// Whether the main web view is currently using accelerated shared-texture
+    /// OSR (respects both the GL probe and any runtime software fallback).
+    pub fn shared_texture_enabled(&self) -> bool {
+        self.imp()
+            .web_view
+            .borrow()
+            .as_ref()
+            .map_or_else(crate::web_view::accel_osr_enabled, |w| {
+                w.shared_texture_enabled()
+            })
+    }
+
+    /// Push the voice-transcription preference into every account browser.
+    pub(crate) fn run_voice_script(&self, script: &str) {
+        if let Some(web) = self.imp().web_view.borrow().as_ref() {
+            web.run_js_all(script);
+        }
+    }
+
+    /// Run `script` in the browser with this CEF id, if this window owns it.
+    pub(crate) fn run_js_on_browser(&self, browser_id: i32, script: &str) -> bool {
+        self.imp()
+            .web_view
+            .borrow()
+            .as_ref()
+            .is_some_and(|web| web.run_js_on_browser(browser_id, script))
+    }
+
     /// Run `script` in `account_id`'s browser, foreground or not (notification
     /// click routing for a specific account).
     pub fn run_account_js(&self, account_id: &str, script: &str) {
@@ -83,6 +111,24 @@ impl KarereWindow {
             web.run_js_in_account(account_id, script);
         }
     }
+}
+
+/// Run `script` in whichever window owns CEF browser `browser_id`.
+pub(crate) fn run_js_in_browser(browser_id: i32, script: &str) -> bool {
+    let Some(app) = gtk::gio::Application::default() else {
+        return false;
+    };
+    let Ok(app) = app.downcast::<gtk::Application>() else {
+        return false;
+    };
+    for win in app.windows() {
+        if let Ok(win) = win.downcast::<KarereWindow>()
+            && win.run_js_on_browser(browser_id, script)
+        {
+            return true;
+        }
+    }
+    false
 }
 
 mod imp {
@@ -256,6 +302,7 @@ mod imp {
             self.setup_search();
             self.setup_focus_withdraw();
             self.setup_spellcheck();
+            self.setup_voice();
             self.setup_account_switcher();
             self.setup_fullscreen_headerbar();
 
@@ -267,8 +314,9 @@ mod imp {
                 self,
                 move |win| {
                     // First, so CEF work requested by the re-show below is
-                    // already under the normal backstop.
-                    crate::cef_pump::set_idle_mode(!win.is_visible());
+                    // already under the normal backstop (also stays active while
+                    // a detached call popup window is still visible).
+                    crate::application::sync_pump_idle_mode();
                     crate::tray::set_window_visible(win.is_visible());
                     if let Some(web) = this.web_view.borrow().as_ref() {
                         web.set_window_visible(win.is_visible());
@@ -285,7 +333,7 @@ mod imp {
                 }
             ));
             crate::tray::set_window_visible(window.is_visible());
-            crate::cef_pump::set_idle_mode(!window.is_visible());
+            crate::application::sync_pump_idle_mode();
         }
     }
 
@@ -1426,11 +1474,14 @@ mod imp {
                 return; // teardown already in flight
             }
             self.closing.set(true);
-            // Held so the wait below also covers the DevTools browser.
+            // Held so the wait below also covers the DevTools browser and any
+            // open secondary popup windows.
             let devtools = self.devtools_view.borrow().clone();
             self.close_devtools();
+            crate::popup_window::close_all_for_quit();
             let web_opt = self.web_view.borrow().clone();
             let Some(web) = web_opt else {
+                crate::popup_window::destroy_all_remaining();
                 self.obj().destroy();
                 return;
             };
@@ -1446,14 +1497,17 @@ mod imp {
                     return glib::ControlFlow::Break;
                 };
                 let closed = web_weak.upgrade().is_none_or(|web| web.is_browser_closed())
-                    && devtools.as_ref().is_none_or(|dv| dv.is_browser_closed());
+                    && devtools.as_ref().is_none_or(|dv| dv.is_browser_closed())
+                    && crate::popup_window::all_closed();
                 if closed {
+                    crate::popup_window::destroy_all_remaining();
                     win.destroy();
                     glib::ControlFlow::Break
                 } else if started.elapsed() >= CLOSE_TIMEOUT {
                     log::warn!(
                         "quit: browsers did not report closed within {CLOSE_TIMEOUT:?}; tearing down anyway"
                     );
+                    crate::popup_window::destroy_all_remaining();
                     win.destroy();
                     glib::ControlFlow::Break
                 } else {
@@ -1476,6 +1530,20 @@ mod imp {
             if let Some(main) = self.web_view.borrow().as_ref() {
                 let main = main.clone();
                 glib::idle_add_local_once(move || main.queue_render());
+            }
+        }
+
+        /// Re-inject the voice-transcription flag when its preferences change.
+        fn setup_voice(&self) {
+            let settings = gio::Settings::new(APP_ID);
+            for key in [
+                "enable-voice-transcription",
+                "voice-transcription-model",
+                "voice-transcription-language",
+            ] {
+                settings.connect_changed(Some(key), move |_, _| {
+                    crate::voice::broadcast_config();
+                });
             }
         }
 

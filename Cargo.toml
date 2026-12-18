@@ -1,6 +1,6 @@
 [package]
 name = "karere"
-version = "4.6.4"
+version = "4.7.0"
 edition = "2024"
 rust-version = "1.95"
 description = "GTK4 + libadwaita + CEF native WhatsApp client (Karere v4)"
@@ -38,7 +38,7 @@ libadwaita = { version = "0.9", features = ["v1_6"] }
 glib = "0.22"
 gio = "0.22"
 gdk-pixbuf = "0.22"
-cef = "156.4"
+cef = "156.7"
 gl = "0.14"
 libloading = "0.9"
 libc = "0.2"
@@ -55,6 +55,16 @@ ashpd = { version = "0.14", default-features = false, features = ["gtk4", "backg
 tokio = { version = "1", features = ["rt-multi-thread"] }
 ksni = "0.3"
 zbus = { version = "6", default-features = false, features = ["tokio"] }
+# Local voice-note transcription. whisper.cpp (whisper-rs) runs on CPU.
+# Opus notes are decoded with system libopus. The ggml model is downloaded
+# on demand; native-tls uses the platform OpenSSL already in the GNOME runtime.
+# default-features is empty upstream; pin it off so a future default cannot
+# pull CUDA, Vulkan, or another GPU backend into the Flatpak.
+whisper-rs = { version = "0.16", default-features = false }
+opus = "0.3"
+ogg = "0.8"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
 
 [build-dependencies]
 glib-build-tools = "0.22"

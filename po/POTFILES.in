@@ -5,6 +5,7 @@ src/window.rs
 src/actions.rs
 src/tray.rs
 src/preferences.rs
+src/voice/mod.rs
 src/notifications.rs
 src/spellcheck_ui.rs
 src/handlers/permission.rs

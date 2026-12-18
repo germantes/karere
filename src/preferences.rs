@@ -80,15 +80,12 @@ fn bind_switch(settings: &gio::Settings, key: &str, row: &adw::SwitchRow) {
         .build();
 }
 
-/// The active window's live webview, if any.
+/// The primary window's live webview, if any.
 fn active_web_view() -> Option<crate::web_view::KarereWebView> {
     let app = gio::Application::default()?
         .downcast::<gtk::Application>()
         .ok()?;
-    let win = app
-        .active_window()?
-        .downcast::<crate::window::KarereWindow>()
-        .ok()?;
+    let win = crate::application::main_window(&app)?;
     win.imp().web_view.borrow().clone()
 }
 
@@ -160,6 +157,17 @@ mod imp {
         pub btn_user_css: TemplateChild<gtk::Button>,
         #[template_child]
         pub row_gpu_render: TemplateChild<adw::SwitchRow>,
+
+        #[template_child]
+        pub row_voice_enable: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub row_voice_model: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub row_voice_language: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub row_voice_files: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub btn_voice_delete: TemplateChild<gtk::Button>,
 
         #[template_child]
         pub row_master_toggle: TemplateChild<adw::SwitchRow>,
@@ -247,6 +255,7 @@ mod imp {
             self.bind_notifications(&settings);
             self.bind_downloads(&settings);
             self.bind_spellcheck(&settings);
+            self.bind_voice(&settings);
             self.bind_privacy();
             self.bind_accessibility(&settings);
         }
@@ -435,6 +444,74 @@ mod imp {
             } else {
                 self.row_download.set_subtitle(&dir);
             }
+        }
+
+        fn bind_voice(&self, settings: &gio::Settings) {
+            bind_switch(
+                settings,
+                "enable-voice-transcription",
+                &self.row_voice_enable,
+            );
+            bind_combo_string(
+                settings,
+                "voice-transcription-model",
+                &self.row_voice_model,
+                &["base", "small"],
+            );
+            bind_combo_string(
+                settings,
+                "voice-transcription-language",
+                &self.row_voice_language,
+                crate::voice::LANGUAGE_VALUES,
+            );
+            // Model and language only matter while the feature is on.
+            for row in [
+                self.row_voice_model.upcast_ref::<gtk::Widget>(),
+                self.row_voice_language.upcast_ref::<gtk::Widget>(),
+            ] {
+                settings
+                    .bind("enable-voice-transcription", row, "sensitive")
+                    .flags(gio::SettingsBindFlags::GET)
+                    .build();
+            }
+
+            self.refresh_voice_files();
+            let obj = self.obj().downgrade();
+            self.btn_voice_delete.connect_clicked(move |_| {
+                let Some(obj) = obj.upgrade() else {
+                    return;
+                };
+                let dialog = adw::AlertDialog::new(
+                    Some(&gettext("Delete downloaded speech models?")),
+                    Some(&gettext(
+                        "Karere will download a model again the next time you transcribe a voice message.",
+                    )),
+                );
+                dialog.add_response("cancel", &gettext("Cancel"));
+                dialog.add_response("delete", &gettext("Delete"));
+                dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+                dialog.set_default_response(Some("cancel"));
+                dialog.set_close_response("cancel");
+                let weak = obj.downgrade();
+                dialog.connect_response(None, move |_, response| {
+                    if response != "delete" {
+                        return;
+                    }
+                    let removed = crate::voice::delete_downloaded_models();
+                    log::info!("voice models deleted: {removed} file(s)");
+                    if let Some(obj) = weak.upgrade() {
+                        obj.imp().refresh_voice_files();
+                    }
+                });
+                dialog.present(Some(&obj));
+            });
+        }
+
+        fn refresh_voice_files(&self) {
+            self.row_voice_files
+                .set_subtitle(&crate::voice::downloaded_models_summary());
+            self.btn_voice_delete
+                .set_sensitive(crate::voice::has_downloaded_model());
         }
 
         fn bind_spellcheck(&self, settings: &gio::Settings) {

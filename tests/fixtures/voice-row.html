@@ -1,0 +1,26 @@
+<!-- Shape of a real WhatsApp Web voice row (classes and tracking stripped).
+     data-id is not on div[role=row]. The message hash is the first [data-id]
+     in tree order; a quoted message's data-id comes later, inside the bubble.
+     div[role="row"] > div > div[data-id] > … > [role="slider"] -->
+<div id="main">
+  <div role="row" id="voice">
+    <div>
+      <div data-id="AC12SYNTH0000000000000000000000" data-testid="conv-msg-AC12SYNTH0000000000000000000000">
+        <div data-testid="ptt_audio_body">
+          <button type="button" aria-label="Reproduzir mensagem de voz"></button>
+          <div role="slider" aria-label="Controle deslizante de progresso do recado de voz" aria-valuetext="0:00/0:03"></div>
+        </div>
+        <div data-id="QUOTED00SYNTHETIC000000000000000"><span>oii</span></div>
+      </div>
+    </div>
+  </div>
+  <div role="row" id="legacy" data-id="LEGACYHASH000000000000000000000">
+    <button type="button" aria-label="Play voice message"></button>
+    <div role="slider" aria-valuetext="0:01/0:08"></div>
+  </div>
+  <div role="row" id="text">
+    <div data-id="TEXTROW000000000000000000000000">
+      <span>hello</span>
+    </div>
+  </div>
+</div>

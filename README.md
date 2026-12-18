@@ -24,12 +24,10 @@ WebKitGTK could not play WhatsApp Web's video attachments (a platform-level limi
 by all WebKitGTK browsers). Chromium handles them natively. The CEF build ships with
 proprietary codecs (H.264/AAC), so **video attachments now play in-app**.
 
-### 🆕 What's New in 4.6.4
+### 🆕 What's New in 4.7.0
 
-- **Copy Image from the media viewer (#215)**: right-clicking an image now offers "Copy Image" and copies it to the system clipboard.
-- **Orca message reading (#204)**: page nodes now expose `GtkAccessibleText` and focusable message rows carry spoken labels so Orca reads messages via keyboard navigation and Flat Review.
-- Lower retained heap memory through periodic reclamation of unused glibc pages (#213).
-- Correct text sizes and visible navigation icons in narrow windows, including dark themes (#214).
+- **Detached video call windows (#217)**: WhatsApp Web's "Open in a separate window" call pop-out now opens in a dedicated secondary Karere window that stays active even when the main window is minimized or hidden to the tray.
+- **CEF 156.0.31 / Chromium 156.0.8078.100**: updated browser engine including upstream accelerated-frame completion fixes alongside Karere's proprietary-codec and OSR patches.
 
 > **Migration from v3.** None. v3 stored sessions under WebKit's data manager; v4 uses CEF
 > `RequestContext` directories and a new account record format. On first v4 launch, re-scan the
@@ -57,6 +55,9 @@ For the full release history, see [CHANGELOG.md](CHANGELOG.md).
 - **Keyboard Navigation**: Use the entire app without a mouse.
 - **Visual Aids**: Zoom controls and reduced motion.
 - **Auto-Correct**: Automatic text replacement, which can be turned off in Preferences
+
+### Voice messages
+- **Local transcription**: Preferences → Voice Messages turns on a Transcribe button on each voice note. Karere reads the audio without playing it and transcribes it on this computer (whisper.cpp). Off by default. Spanish works with auto-detect or with Spanish selected. The speech model downloads once into the app data directory (`…/whisper/ggml-small.bin`, about 466 MB, or `ggml-base.bin`, about 142 MB). No audio leaves the machine for transcription.
 
 ### Spell Checking
 - **Multi-Language Support**: 52 languages from Chromium's spellcheck dictionaries (the list is `KNOWN_LANGUAGES` in `src/spellcheck.rs`)
@@ -87,6 +88,8 @@ flatpak run io.github.tobagin.karere.Devel
 
 **Build dependency**: the UI is authored in [Blueprint](https://gnome.pages.gitlab.gnome.org/blueprint-compiler/) (`data/ui/*.blp`, including `preferences.blp` and `keyboard-shortcuts.blp`) and compiled to `.ui` at build time. `blueprint-compiler` must be on `PATH` for a local `cargo build`; the Flatpak SDK (`org.gnome.Sdk//51`) already ships it, so the Flatpak build needs no manifest change.
 
+**Voice transcription** links the system `libopus` (Debian/Ubuntu: `libopus-dev`) and OpenSSL (`libssl-dev`). The Flatpak build uses the copies in the GNOME SDK and runtime, so the manifest does not add a sandbox permission. `./build.sh --dev` compiles whisper.cpp from the vendored `whisper-rs` crate (`WHISPER_DONT_GENERATE_BINDINGS=1`, `GGML_NATIVE=OFF`). The ggml weights are not part of the package; Karere downloads the chosen model on first use.
+
 **Running outside Flatpak**: a local `cargo run` enables Chromium's own sandbox (it is only disabled inside the Flatpak sandbox). This requires unprivileged user namespaces; on kernels or distributions that disable them, CEF will refuse to start. Enable them with `sysctl kernel.unprivileged_userns_clone=1` (Debian-style) or `sysctl user.max_user_namespaces=10000` (some hardened configs). Non-Flatpak packaging remains unsupported.
 
 **Note**: After installation, you'll need to scan the QR code with your mobile WhatsApp to connect.
@@ -110,6 +113,7 @@ Access preferences through the application menu or keyboard shortcut (`Ctrl+,`) 
 - **Accessibility**: Keyboard shortcuts, focus indicators, reduced motion, zoom settings, screen reader optimization
 - **Notifications**: Native notification preferences, preview settings, background notifications
 - **Spell Checking**: Multi-language spell checking with auto-detect
+- **Voice Messages**: Opt-in on-device transcription of voice notes (model size and language)
 
 ### Custom CSS
 

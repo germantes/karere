@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:30+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 20:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,11 +31,11 @@ msgstr "Про програму"
 msgid "About dialog showing application information"
 msgstr "Вікно «Про програму» з інформацією про програму"
 
-#: data/ui/preferences.ui:354
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: data/ui/preferences.ui:378
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "Масштаб доступності"
 
@@ -63,7 +63,7 @@ msgstr "Мова застосунку. Потрібен перезапуск."
 msgid "Application preferences and settings dialog"
 msgstr "Вікно параметрів і налаштувань програми"
 
-#: data/ui/preferences.ui:385
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "Застосовується до всіх вебвікон"
 
@@ -84,6 +84,15 @@ msgstr "Авто"
 msgid "Auto-Detect Language"
 msgstr "Автовизначення мови"
 
+#: data/ui/preferences.ui:379
+#, fuzzy
+msgid "Auto-detect"
+msgstr "Автовизначення мови"
+
+#: data/ui/preferences.ui:375
+msgid "Auto-detect, or force a language. Spanish works with either model."
+msgstr ""
+
 #: data/ui/preferences.ui:52
 msgid "Auto: shown when a system tray is available"
 msgstr "Авто: показується, коли доступний системний лоток"
@@ -91,6 +100,14 @@ msgstr "Авто: показується, коли доступний систе
 #: data/ui/preferences.ui:312
 msgid "Automatically fix common spelling mistakes"
 msgstr "Автоматично виправляти поширені орфографічні помилки"
+
+#: data/ui/preferences.ui:352
+msgid "Base (about 142 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:385
+msgid "Basque"
+msgstr ""
 
 #: data/ui/preferences.ui:93
 msgid "Blend the window and header bar with WhatsApp Web's background"
@@ -115,6 +132,10 @@ msgstr ""
 "масштаб для кожного облікового запису та швидший, сумісніший рушій "
 "відтворення, зберігаючи при цьому ту саму нативну оболонку GTK4/libadwaita."
 
+#: data/ui/preferences.ui:383
+msgid "Catalan"
+msgstr ""
+
 #: data/ui/preferences.ui:182
 msgid "Change Tray Icon on Message"
 msgstr "Змінювати значок у лотку при повідомленні"
@@ -135,7 +156,7 @@ msgstr "Виберіть кольорову схему програми"
 msgid "Choose…"
 msgstr "Вибрати…"
 
-#: data/ui/preferences.ui:341
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "Очистити все"
 
@@ -151,7 +172,7 @@ msgstr "Закрити вікно"
 msgid "Close the window"
 msgstr "Закрити вікно"
 
-#: data/ui/window.ui:265 src/window.rs:1662
+#: data/ui/window.ui:265 src/window.rs:1730
 msgid "Copy Diagnostic Info"
 msgstr ""
 
@@ -167,9 +188,13 @@ msgstr "Темна"
 msgid "Decrease the zoom level"
 msgstr "Зменшити рівень масштабу"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:426 src/preferences.rs:434
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "Типова (Завантаження)"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -196,7 +221,7 @@ msgstr "Показувати вміст повідомлення у сповіщ
 msgid "Display the contact name in notifications"
 msgstr "Показувати ім’я контакту у сповіщеннях"
 
-#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:159
+#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:179
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -208,9 +233,18 @@ msgstr "Тека завантажень"
 msgid "Download Notifications"
 msgstr "Сповіщення про завантаження"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "Завантаження"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "Завантаження"
+
+#: data/ui/preferences.ui:389
+msgid "Dutch"
+msgstr ""
 
 #: data/ui/preferences.ui:311
 msgid "Enable Auto-Correct"
@@ -228,6 +262,10 @@ msgstr "Увімкнути перевірку орфографії"
 msgid "Enabled"
 msgstr "Увімкнено"
 
+#: data/ui/preferences.ui:381
+msgid "English"
+msgstr ""
+
 #: data/ui/preferences.ui:145
 msgid "Experimental"
 msgstr ""
@@ -240,7 +278,7 @@ msgstr "Знайти на сторінці"
 msgid "Find in page"
 msgstr "Знайти на сторінці"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "Індикатори фокуса"
 
@@ -251,6 +289,10 @@ msgstr "Як у системі"
 #: data/ui/keyboard-shortcuts.ui:22
 msgid "Force Reload"
 msgstr "Примусове перезавантаження"
+
+#: data/ui/preferences.ui:386
+msgid "French"
+msgstr ""
 
 #: data/ui/keyboard-shortcuts.ui:67
 msgid "Fullscreen"
@@ -264,15 +306,23 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "Клієнт WhatsApp Web на GTK4"
 
+#: data/ui/preferences.ui:384
+msgid "Galician"
+msgstr ""
+
 #: data/ui/preferences.ui:13 data/ui/preferences.ui:162
 msgid "General"
 msgstr "Загальне"
+
+#: data/ui/preferences.ui:387
+msgid "German"
+msgstr ""
 
 #: data/ui/preferences.ui:317
 msgid "Header Bar Language Control"
 msgstr "Керування мовою на панелі заголовка"
 
-#: data/ui/preferences.ui:400
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "Керування масштабом на панелі заголовка"
 
@@ -284,7 +334,7 @@ msgstr "Як показуються сповіщення про завантаж
 msgid "How much of the message to show"
 msgstr "Скільки повідомлення показувати"
 
-#: data/ui/preferences.ui:412
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr "Покращити сумісність із допоміжними технологіями — потрібен перезапуск"
 
@@ -300,12 +350,16 @@ msgstr "Збільшити рівень масштабу"
 msgid "Inspect Element"
 msgstr "Інспектувати елемент"
 
+#: data/ui/preferences.ui:388
+msgid "Italian"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:56
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "Перейти до облікового запису 1–9 (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:534 src/tray.rs:60
-#: src/tray.rs:84 src/tray.rs:92 src/notifications.rs:306
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
+#: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
 
@@ -327,7 +381,7 @@ msgstr ""
 msgid "Key features include:"
 msgstr "Ключові можливості:"
 
-#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:172
+#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:192
 msgid "Keyboard Shortcuts"
 msgstr "Комбінації клавіш"
 
@@ -336,6 +390,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "Комбінації клавіш і функції продуктивності"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "Мова"
 
@@ -392,7 +447,7 @@ msgstr "Повідомлення"
 msgid "Minimize Window"
 msgstr "Згорнути вікно"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "Мінімізувати анімації та переходи"
 
@@ -400,7 +455,7 @@ msgstr "Мінімізувати анімації та переходи"
 msgid "Minimize the window"
 msgstr "Згорнути вікно"
 
-#: data/ui/preferences.ui:384
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "Мінімальний рівень масштабу"
 
@@ -408,7 +463,7 @@ msgstr "Мінімальний рівень масштабу"
 msgid "Mobile Layout"
 msgstr "Мобільний макет"
 
-#: data/ui/preferences.ui:358
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "Рух і фокус"
 
@@ -428,6 +483,10 @@ msgstr "Наступний обліковий запис"
 msgid "Next match"
 msgstr "Наступний збіг"
 
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
+
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
 msgstr "Звуки сповіщень"
@@ -445,7 +504,7 @@ msgstr "Сповіщення"
 msgid "Notify when a file download completes"
 msgstr "Сповіщати про завершення завантаження файлу"
 
-#: data/ui/preferences.ui:123 src/window.rs:1702 src/window.rs:1758
+#: data/ui/preferences.ui:123 src/window.rs:1770 src/window.rs:1826
 msgid "Open"
 msgstr "Відкрити"
 
@@ -479,8 +538,12 @@ msgstr "Виберіть елемент для інспектування"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "Відтворювати звук сповіщення WhatsApp для нових повідомлень"
 
+#: data/ui/preferences.ui:382
+msgid "Portuguese"
+msgstr ""
+
 #: data/ui/window.ui:255 data/ui/preferences.ui:10
-#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:166
+#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:186
 msgid "Preferences"
 msgstr "Параметри"
 
@@ -496,7 +559,7 @@ msgstr "Попередній обліковий запис"
 msgid "Previous match"
 msgstr "Попередній збіг"
 
-#: data/ui/preferences.ui:333
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "Конфіденційність"
 
@@ -509,7 +572,7 @@ msgstr ""
 msgid "Proper clipboard integration for text and images"
 msgstr "Належна інтеграція буфера обміну для тексту та зображень"
 
-#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:185
+#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:205
 msgid "Quit"
 msgstr "Вийти"
 
@@ -521,7 +584,7 @@ msgstr "Вийти з програми"
 msgid "Quit Karere"
 msgstr "Вийти з Karere"
 
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "Зменшити рух"
 
@@ -567,11 +630,11 @@ msgstr "Працювати у фоні"
 msgid "Run on Startup"
 msgstr "Запускати під час входу"
 
-#: data/ui/preferences.ui:411
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "Оптимізація для зчитувача екрана"
 
-#: data/ui/preferences.ui:408
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "Підтримка зчитувача екрана"
 
@@ -579,7 +642,7 @@ msgstr "Підтримка зчитувача екрана"
 msgid "Search the current page"
 msgstr "Шукати на поточній сторінці"
 
-#: data/ui/preferences.ui:379
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "Встановити мінімальний рівень масштабу для всіх облікових записів"
 
@@ -595,6 +658,10 @@ msgstr "Показувати текст повідомлення"
 msgid "Show Sender Name"
 msgstr "Показувати ім’я відправника"
 
+#: data/ui/preferences.ui:342
+msgid "Show a Transcribe button on each voice message"
+msgstr ""
+
 #: data/ui/preferences.ui:177
 msgid "Show notifications for incoming messages"
 msgstr "Показувати сповіщення про вхідні повідомлення"
@@ -607,11 +674,11 @@ msgstr "Показувати спадне меню мови перевірки �
 msgid "Show this shortcuts dialog"
 msgstr "Показати це вікно комбінацій клавіш"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr "Показувати видимі контури навколо сфокусованих елементів"
 
-#: data/ui/preferences.ui:401
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "Показувати кнопки масштабу на панелі заголовка"
 
@@ -623,9 +690,19 @@ msgstr ""
 "Однопанельний макет. Авто: на мобільних оболонках або у вузьких вікнах; "
 "Увімкнено/Вимкнено: примусово ввімкнути чи вимкнути за будь-якого розміру"
 
-#: data/ui/preferences.ui:337
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "Дозволи сайтів"
+
+#: data/ui/preferences.ui:353
+msgid "Small (about 466 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:348
+msgid ""
+"Small is slower and about 466 MB, and handles Spanish better. Base is about "
+"142 MB."
+msgstr ""
 
 #: data/io.github.tobagin.karere.metainfo.xml.in:35
 msgid "Smooth performance with hardware acceleration"
@@ -634,6 +711,14 @@ msgstr "Плавна продуктивність з апаратним прис
 #: data/ui/preferences.ui:223
 msgid "Sounds"
 msgstr "Звуки"
+
+#: data/ui/preferences.ui:380
+msgid "Spanish"
+msgstr ""
+
+#: data/ui/preferences.ui:347
+msgid "Speech Model"
+msgstr ""
 
 #: data/ui/preferences.ui:296
 msgid "Spell Checking"
@@ -663,7 +748,7 @@ msgstr "Запускати згорнутим, не показуючи вікн�
 msgid "Startup"
 msgstr "Запуск"
 
-#: data/ui/preferences.ui:338
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "Збережені рішення про дозвіл/заборону для вебсайтів"
 
@@ -704,9 +789,29 @@ msgstr "Thiago Fernandes"
 msgid "Toggle fullscreen mode"
 msgstr "Перемкнути повноекранний режим"
 
+#: data/ui/preferences.ui:341
+msgid "Transcribe Voice Messages"
+msgstr ""
+
+#: data/ui/preferences.ui:337
+msgid "Transcription"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:139
 msgid "Turn notification banners and sounds off or on"
 msgstr ""
+
+#: data/ui/preferences.ui:338
+msgid ""
+"Turns a voice message into text on this computer. Nothing is sent to a "
+"transcription service. The speech model downloads the first time you "
+"transcribe."
+msgstr ""
+
+#: data/ui/preferences.ui:333
+#, fuzzy
+msgid "Voice Messages"
+msgstr "Непрочитані повідомлення"
 
 #: data/ui/preferences.ui:38
 msgid "What happens when you close the window"
@@ -728,7 +833,7 @@ msgstr "Вікно"
 msgid "Window Close Behavior"
 msgstr "Поведінка під час закриття вікна"
 
-#: data/ui/preferences.ui:375 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "Масштаб"
 
@@ -765,7 +870,7 @@ msgid "whatsapp;chat;messaging;web;communication;"
 msgstr "whatsapp;чат;обмін повідомленнями;веб;спілкування;"
 
 #. Logged here, not before the split, so CEF subprocesses stay quiet.
-#: src/main.rs:123
+#: src/main.rs:125
 msgid "Karere starting"
 msgstr "Запуск Karere"
 
@@ -798,29 +903,29 @@ msgstr ""
 msgid "Copy Link Address"
 msgstr ""
 
-#: src/window.rs:306
+#: src/window.rs:354
 msgid "Account"
 msgstr "Обліковий запис"
 
-#: src/window.rs:342
+#: src/window.rs:390
 #, fuzzy
 msgid "No connection"
 msgstr "спілкування"
 
-#: src/window.rs:343
+#: src/window.rs:391
 msgid "Waiting for the network — retrying…"
 msgstr ""
 
-#: src/window.rs:426
+#: src/window.rs:474
 msgid "{active} of {count}"
 msgstr ""
 
-#: src/window.rs:707
+#: src/window.rs:755
 msgid "Waiting for QR scan…"
 msgstr "Очікування сканування QR…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:731 src/tray.rs:86
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
@@ -828,128 +933,129 @@ msgstr[0] "непрочитані"
 msgstr[1] "непрочитані"
 msgstr[2] "непрочитані"
 
-#: src/window.rs:753
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:757
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "Сповіщення"
 
-#: src/window.rs:790
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "Редагувати обліковий запис"
 
-#: src/window.rs:806
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "Видалити обліковий запис"
 
-#: src/window.rs:808
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "Не можна видалити єдиний обліковий запис"
 
-#: src/window.rs:896
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "Досягнуто максимуму в 9 облікових записів"
 
-#: src/window.rs:922
+#: src/window.rs:970
 msgid "Label"
 msgstr "Мітка"
 
-#: src/window.rs:937
+#: src/window.rs:985
 msgid "Name"
 msgstr "Ім’я"
 
-#: src/window.rs:941
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "WhatsApp ID"
 
-#: src/window.rs:947
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "Розташування"
 
-#: src/window.rs:949
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:950
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:996 src/window.rs:1056 src/window.rs:1661
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: src/window.rs:997
+#: src/window.rs:1045
 msgid "Save"
 msgstr "Зберегти"
 
-#: src/window.rs:1005
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "Редагувати обліковий запис"
 
-#: src/window.rs:1048
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "Видалити обліковий запис?"
 
-#: src/window.rs:1051
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1057
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "Видалити"
 
-#: src/window.rs:1368
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1411
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
-#: src/window.rs:1663
+#: src/window.rs:1731
 #, fuzzy
 msgid "Open logs"
 msgstr "Відкрити"
 
-#: src/window.rs:1697
+#: src/window.rs:1765
 msgid "{name} downloaded"
 msgstr ""
 
-#: src/window.rs:1704
+#: src/window.rs:1772
 #, fuzzy
 msgid "Show in Folder"
 msgstr "Показати вікно"
 
-#: src/window.rs:1749
+#: src/window.rs:1817
 #, fuzzy
 msgid "Download complete"
 msgstr "Тека завантажень"
 
-#: src/window.rs:1776
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "Тека завантажень"
 
-#: src/window.rs:1780
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1783
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
-#: src/actions.rs:198
+#: src/actions.rs:200
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:539
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -959,85 +1065,174 @@ msgstr ""
 "бездоганну інтеграцію з робочим столом з повними можливостями журналювання "
 "та звітування про збої"
 
-#: src/actions.rs:558
+#: src/actions.rs:556
 msgid "Source"
 msgstr "Джерело"
 
-#: src/actions.rs:561
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "Особлива подяка"
 
-#: src/actions.rs:592
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:645
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:649
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
 msgstr ""
 
-#: src/tray.rs:111
+#: src/tray.rs:131
 msgid "Hide Window"
 msgstr "Сховати вікно"
 
-#: src/tray.rs:113
+#: src/tray.rs:133
 msgid "Show Window"
 msgstr "Показати вікно"
 
-#: src/tray.rs:178
+#: src/tray.rs:198
 msgid "About Karere"
 msgstr "Про Karere"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "Перезапустити Karere?"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "Пізніше"
 
-#: src/preferences.rs:107
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "Перезапустити зараз"
 
-#: src/preferences.rs:291
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "Зміна мови набуде чинності після перезапуску Karere."
 
-#: src/preferences.rs:326
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "Системна за замовчуванням"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "Зміна мови набуде чинності після перезапуску Karere."
 
-#: src/preferences.rs:399
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:509
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:510
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:511
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:521
+#: src/preferences.rs:598
 msgid "Remove this decision"
+msgstr ""
+
+#: src/voice/mod.rs:225
+msgid "Transcribe"
+msgstr ""
+
+#: src/voice/mod.rs:226
+msgid "Transcribing…"
+msgstr ""
+
+#: src/voice/mod.rs:227
+msgid "Downloading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:228
+msgid "Loading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:229
+msgid "Couldn't find this voice message. Scroll it into view and try again."
+msgstr ""
+
+#: src/voice/mod.rs:230
+msgid "View-once voice messages are not transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:231
+msgid "This is not a voice message."
+msgstr ""
+
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
+msgid "Couldn't read this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
+msgid "This voice message is too large to transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
+msgid "Only the first 15 minutes were transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:485
+msgid "Voice transcription is turned off in Preferences."
+msgstr ""
+
+#: src/voice/mod.rs:490
+msgid ""
+"Couldn't download the speech model. Check your connection and try again."
+msgstr ""
+
+#: src/voice/mod.rs:493
+msgid ""
+"The speech model file looks damaged. It will be downloaded again the next "
+"time you transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:495
+msgid "Couldn't load the speech model."
+msgstr ""
+
+#: src/voice/mod.rs:496
+msgid "Couldn't transcribe this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:497
+msgid "No speech recognized."
 msgstr ""
 
 #: src/notifications.rs:235
@@ -1152,15 +1347,15 @@ msgstr ""
 msgid "MIDI device access"
 msgstr ""
 
-#: src/handlers/request.rs:127
+#: src/handlers/request.rs:130
 msgid "Web view crashed — reconnecting…"
 msgstr ""
 
-#: src/handlers/request.rs:130
+#: src/handlers/request.rs:133
 msgid "Web view keeps crashing."
 msgstr ""
 
-#: src/handlers/request.rs:132
+#: src/handlers/request.rs:135
 msgid ""
 "The embedded WhatsApp view crashed repeatedly. Open the logs to investigate."
 msgstr ""

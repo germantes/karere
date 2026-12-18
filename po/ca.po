@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: karere\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:30+0000\n"
+"POT-Creation-Date: 2026-12-18 08:58+0000\n"
 "PO-Revision-Date: 2026-06-06 20:03+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,11 @@ msgstr "Quant a"
 msgid "About dialog showing application information"
 msgstr "Diàleg «Quant a» que mostra informació de l'aplicació"
 
-#: data/ui/preferences.ui:354
+#: data/ui/preferences.ui:422
 msgid "Accessibility"
 msgstr "Accessibilitat"
 
-#: data/ui/preferences.ui:378
+#: data/ui/preferences.ui:446
 msgid "Accessibility Zoom"
 msgstr "Zoom d'accessibilitat"
 
@@ -62,7 +62,7 @@ msgstr "Idioma de l'aplicació. Cal reiniciar."
 msgid "Application preferences and settings dialog"
 msgstr "Diàleg de preferències i opcions de l'aplicació"
 
-#: data/ui/preferences.ui:385
+#: data/ui/preferences.ui:453
 msgid "Applied to all webviews"
 msgstr "S'aplica a totes les webviews"
 
@@ -83,6 +83,15 @@ msgstr "Auto"
 msgid "Auto-Detect Language"
 msgstr "Detecta l'idioma automàticament"
 
+#: data/ui/preferences.ui:379
+#, fuzzy
+msgid "Auto-detect"
+msgstr "Detecta l'idioma automàticament"
+
+#: data/ui/preferences.ui:375
+msgid "Auto-detect, or force a language. Spanish works with either model."
+msgstr ""
+
 #: data/ui/preferences.ui:52
 msgid "Auto: shown when a system tray is available"
 msgstr "Auto: es mostra quan hi ha una safata del sistema disponible"
@@ -90,6 +99,14 @@ msgstr "Auto: es mostra quan hi ha una safata del sistema disponible"
 #: data/ui/preferences.ui:312
 msgid "Automatically fix common spelling mistakes"
 msgstr "Corregeix automàticament les errades ortogràfiques habituals"
+
+#: data/ui/preferences.ui:352
+msgid "Base (about 142 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:385
+msgid "Basque"
+msgstr ""
 
 #: data/ui/preferences.ui:93
 msgid "Blend the window and header bar with WhatsApp Web's background"
@@ -114,6 +131,10 @@ msgstr ""
 "sessions aïllades, zoom per compte i un motor de renderització més ràpid i "
 "compatible mantenint el mateix embolcall natiu de GTK4/libadwaita."
 
+#: data/ui/preferences.ui:383
+msgid "Catalan"
+msgstr ""
+
 #: data/ui/preferences.ui:182
 msgid "Change Tray Icon on Message"
 msgstr "Canvia la icona de la safata en rebre un missatge"
@@ -134,7 +155,7 @@ msgstr "Trieu l'esquema de colors de l'aplicació"
 msgid "Choose…"
 msgstr "Trieu…"
 
-#: data/ui/preferences.ui:341
+#: data/ui/preferences.ui:409
 msgid "Clear All"
 msgstr "Esborra-ho tot"
 
@@ -150,7 +171,7 @@ msgstr "Tanca la finestra"
 msgid "Close the window"
 msgstr "Tanca la finestra"
 
-#: data/ui/window.ui:265 src/window.rs:1662
+#: data/ui/window.ui:265 src/window.rs:1730
 msgid "Copy Diagnostic Info"
 msgstr ""
 
@@ -166,9 +187,13 @@ msgstr "Fosc"
 msgid "Decrease the zoom level"
 msgstr "Disminueix el nivell de zoom"
 
-#: data/ui/preferences.ui:244 src/preferences.rs:426 src/preferences.rs:434
+#: data/ui/preferences.ui:244 src/preferences.rs:435 src/preferences.rs:443
 msgid "Default (Downloads)"
 msgstr "Per defecte (Baixades)"
+
+#: data/ui/preferences.ui:365 src/preferences.rs:491
+msgid "Delete"
+msgstr ""
 
 #: data/ui/preferences.ui:306
 msgid "Detect the writing language automatically"
@@ -195,7 +220,7 @@ msgstr "Mostra el contingut del missatge a les notificacions"
 msgid "Display the contact name in notifications"
 msgstr "Mostra el nom del contacte a les notificacions"
 
-#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:159
+#: data/ui/keyboard-shortcuts.ui:138 src/tray.rs:179
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -207,9 +232,18 @@ msgstr "Directori de baixades"
 msgid "Download Notifications"
 msgstr "Notificacions de baixada"
 
+#: data/ui/preferences.ui:361
+#, fuzzy
+msgid "Downloaded Models"
+msgstr "Baixades"
+
 #: data/ui/preferences.ui:236
 msgid "Downloads"
 msgstr "Baixades"
+
+#: data/ui/preferences.ui:389
+msgid "Dutch"
+msgstr ""
 
 #: data/ui/preferences.ui:311
 msgid "Enable Auto-Correct"
@@ -227,6 +261,10 @@ msgstr "Activa la correcció ortogràfica"
 msgid "Enabled"
 msgstr "Activat"
 
+#: data/ui/preferences.ui:381
+msgid "English"
+msgstr ""
+
 #: data/ui/preferences.ui:145
 msgid "Experimental"
 msgstr ""
@@ -239,7 +277,7 @@ msgstr "Cerca a la pàgina"
 msgid "Find in page"
 msgstr "Cerca a la pàgina"
 
-#: data/ui/preferences.ui:367
+#: data/ui/preferences.ui:435
 msgid "Focus Indicators"
 msgstr "Indicadors de focus"
 
@@ -250,6 +288,10 @@ msgstr "Segueix el sistema"
 #: data/ui/keyboard-shortcuts.ui:22
 msgid "Force Reload"
 msgstr "Força la recàrrega"
+
+#: data/ui/preferences.ui:386
+msgid "French"
+msgstr ""
 
 #: data/ui/keyboard-shortcuts.ui:67
 msgid "Fullscreen"
@@ -263,15 +305,23 @@ msgstr ""
 msgid "GTK4 WhatsApp Web Client"
 msgstr "Client de WhatsApp Web amb GTK4"
 
+#: data/ui/preferences.ui:384
+msgid "Galician"
+msgstr ""
+
 #: data/ui/preferences.ui:13 data/ui/preferences.ui:162
 msgid "General"
 msgstr "General"
+
+#: data/ui/preferences.ui:387
+msgid "German"
+msgstr ""
 
 #: data/ui/preferences.ui:317
 msgid "Header Bar Language Control"
 msgstr "Control d'idioma a la barra de capçalera"
 
-#: data/ui/preferences.ui:400
+#: data/ui/preferences.ui:468
 msgid "Header Bar Zoom Controls"
 msgstr "Controls de zoom a la barra de capçalera"
 
@@ -283,7 +333,7 @@ msgstr "Com es mostren les notificacions de baixada"
 msgid "How much of the message to show"
 msgstr "Quant del missatge cal mostrar"
 
-#: data/ui/preferences.ui:412
+#: data/ui/preferences.ui:480
 msgid "Improve compatibility with assistive technologies — restart required"
 msgstr ""
 "Millora la compatibilitat amb tecnologies d'assistència — cal reiniciar"
@@ -300,12 +350,16 @@ msgstr "Augmenta el nivell de zoom"
 msgid "Inspect Element"
 msgstr "Inspecciona l'element"
 
+#: data/ui/preferences.ui:388
+msgid "Italian"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:56
 msgid "Jump to account 1–9 (Alt+1 … Alt+9)"
 msgstr "Salta al compte 1–9 (Alt+1 … Alt+9)"
 
-#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:534 src/tray.rs:60
-#: src/tray.rs:84 src/tray.rs:92 src/notifications.rs:306
+#: data/ui/window.ui:12 data/ui/window.ui:23 src/actions.rs:532 src/tray.rs:80
+#: src/tray.rs:104 src/tray.rs:112 src/notifications.rs:306
 msgid "Karere"
 msgstr "Karere"
 
@@ -328,7 +382,7 @@ msgstr ""
 msgid "Key features include:"
 msgstr "Les funcions principals inclouen:"
 
-#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:172
+#: data/ui/window.ui:261 data/ui/keyboard-shortcuts.ui:152 src/tray.rs:192
 msgid "Keyboard Shortcuts"
 msgstr "Dreceres de teclat"
 
@@ -337,6 +391,7 @@ msgid "Keyboard shortcuts and productivity features"
 msgstr "Dreceres de teclat i funcions de productivitat"
 
 #: data/ui/preferences.ui:71 data/ui/preferences.ui:323
+#: data/ui/preferences.ui:374
 msgid "Language"
 msgstr "Idioma"
 
@@ -393,7 +448,7 @@ msgstr "Missatges"
 msgid "Minimize Window"
 msgstr "Minimitza la finestra"
 
-#: data/ui/preferences.ui:362
+#: data/ui/preferences.ui:430
 msgid "Minimize animations and transitions"
 msgstr "Minimitza les animacions i transicions"
 
@@ -401,7 +456,7 @@ msgstr "Minimitza les animacions i transicions"
 msgid "Minimize the window"
 msgstr "Minimitza la finestra"
 
-#: data/ui/preferences.ui:384
+#: data/ui/preferences.ui:452
 msgid "Minimum Zoom Level"
 msgstr "Nivell de zoom mínim"
 
@@ -409,7 +464,7 @@ msgstr "Nivell de zoom mínim"
 msgid "Mobile Layout"
 msgstr "Disposició mòbil"
 
-#: data/ui/preferences.ui:358
+#: data/ui/preferences.ui:426
 msgid "Motion and Focus"
 msgstr "Moviment i focus"
 
@@ -430,6 +485,10 @@ msgstr "Compte següent"
 msgid "Next match"
 msgstr "Coincidència següent"
 
+#: data/ui/preferences.ui:362 src/voice/mod.rs:262
+msgid "No speech model downloaded"
+msgstr ""
+
 #: data/ui/preferences.ui:226
 msgid "Notification Sounds"
 msgstr "Sons de notificació"
@@ -447,7 +506,7 @@ msgstr "Notificacions"
 msgid "Notify when a file download completes"
 msgstr "Notifica quan acaba una baixada"
 
-#: data/ui/preferences.ui:123 src/window.rs:1702 src/window.rs:1758
+#: data/ui/preferences.ui:123 src/window.rs:1770 src/window.rs:1826
 msgid "Open"
 msgstr "Obre"
 
@@ -483,8 +542,12 @@ msgstr "Trieu un element per inspeccionar"
 msgid "Play WhatsApp's notification sound for new messages"
 msgstr "Reprodueix el so de notificació de WhatsApp per als missatges nous"
 
+#: data/ui/preferences.ui:382
+msgid "Portuguese"
+msgstr ""
+
 #: data/ui/window.ui:255 data/ui/preferences.ui:10
-#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:166
+#: data/ui/keyboard-shortcuts.ui:145 src/tray.rs:186
 msgid "Preferences"
 msgstr "Preferències"
 
@@ -500,7 +563,7 @@ msgstr "Compte anterior"
 msgid "Previous match"
 msgstr "Coincidència anterior"
 
-#: data/ui/preferences.ui:333
+#: data/ui/preferences.ui:401
 msgid "Privacy"
 msgstr "Privadesa"
 
@@ -512,7 +575,7 @@ msgstr "Controls de privadesa i opcions completes de correcció ortogràfica"
 msgid "Proper clipboard integration for text and images"
 msgstr "Integració adequada del porta-retalls per a text i imatges"
 
-#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:185
+#: data/ui/window.ui:275 data/ui/keyboard-shortcuts.ui:159 src/tray.rs:205
 msgid "Quit"
 msgstr "Surt"
 
@@ -524,7 +587,7 @@ msgstr "Surt de l'aplicació"
 msgid "Quit Karere"
 msgstr "Surt de Karere"
 
-#: data/ui/preferences.ui:361
+#: data/ui/preferences.ui:429
 msgid "Reduce Motion"
 msgstr "Redueix el moviment"
 
@@ -570,11 +633,11 @@ msgstr "Executa en segon pla"
 msgid "Run on Startup"
 msgstr "Executa en iniciar la sessió"
 
-#: data/ui/preferences.ui:411
+#: data/ui/preferences.ui:479
 msgid "Screen Reader Optimizations"
 msgstr "Optimitzacions per a lectors de pantalla"
 
-#: data/ui/preferences.ui:408
+#: data/ui/preferences.ui:476
 msgid "Screen Reader Support"
 msgstr "Compatibilitat amb lectors de pantalla"
 
@@ -582,7 +645,7 @@ msgstr "Compatibilitat amb lectors de pantalla"
 msgid "Search the current page"
 msgstr "Cerca a la pàgina actual"
 
-#: data/ui/preferences.ui:379
+#: data/ui/preferences.ui:447
 msgid "Set a minimum zoom level for all accounts"
 msgstr "Estableix un nivell de zoom mínim per a tots els comptes"
 
@@ -598,6 +661,10 @@ msgstr "Mostra el text del missatge"
 msgid "Show Sender Name"
 msgstr "Mostra el nom del remitent"
 
+#: data/ui/preferences.ui:342
+msgid "Show a Transcribe button on each voice message"
+msgstr ""
+
 #: data/ui/preferences.ui:177
 msgid "Show notifications for incoming messages"
 msgstr "Mostra notificacions dels missatges entrants"
@@ -610,11 +677,11 @@ msgstr "Mostra el desplegable d'idioma de correcció a la barra de capçalera"
 msgid "Show this shortcuts dialog"
 msgstr "Mostra aquest diàleg de dreceres"
 
-#: data/ui/preferences.ui:368
+#: data/ui/preferences.ui:436
 msgid "Show visible outlines around focused elements"
 msgstr "Mostra contorns visibles al voltant dels elements enfocats"
 
-#: data/ui/preferences.ui:401
+#: data/ui/preferences.ui:469
 msgid "Show zoom buttons in the header bar"
 msgstr "Mostra els botons de zoom a la barra de capçalera"
 
@@ -626,9 +693,19 @@ msgstr ""
 "Disposició d'un sol panell. Auto: en entorns mòbils o finestres estretes; "
 "Activat/Desactivat: força l'estat a qualsevol mida"
 
-#: data/ui/preferences.ui:337
+#: data/ui/preferences.ui:405
 msgid "Site Permissions"
 msgstr "Permisos de llocs"
+
+#: data/ui/preferences.ui:353
+msgid "Small (about 466 MB)"
+msgstr ""
+
+#: data/ui/preferences.ui:348
+msgid ""
+"Small is slower and about 466 MB, and handles Spanish better. Base is about "
+"142 MB."
+msgstr ""
 
 #: data/io.github.tobagin.karere.metainfo.xml.in:35
 msgid "Smooth performance with hardware acceleration"
@@ -637,6 +714,14 @@ msgstr "Rendiment fluid amb acceleració per maquinari"
 #: data/ui/preferences.ui:223
 msgid "Sounds"
 msgstr "Sons"
+
+#: data/ui/preferences.ui:380
+msgid "Spanish"
+msgstr ""
+
+#: data/ui/preferences.ui:347
+msgid "Speech Model"
+msgstr ""
 
 #: data/ui/preferences.ui:296
 msgid "Spell Checking"
@@ -666,7 +751,7 @@ msgstr "Inicia minimitzat sense mostrar la finestra"
 msgid "Startup"
 msgstr "Inici"
 
-#: data/ui/preferences.ui:338
+#: data/ui/preferences.ui:406
 msgid "Stored allow/deny decisions for websites"
 msgstr "Decisions d'autorització/denegació desades per als llocs web"
 
@@ -707,9 +792,29 @@ msgstr "Thiago Fernandes"
 msgid "Toggle fullscreen mode"
 msgstr "Commuta el mode de pantalla completa"
 
+#: data/ui/preferences.ui:341
+msgid "Transcribe Voice Messages"
+msgstr ""
+
+#: data/ui/preferences.ui:337
+msgid "Transcription"
+msgstr ""
+
 #: data/ui/keyboard-shortcuts.ui:139
 msgid "Turn notification banners and sounds off or on"
 msgstr ""
+
+#: data/ui/preferences.ui:338
+msgid ""
+"Turns a voice message into text on this computer. Nothing is sent to a "
+"transcription service. The speech model downloads the first time you "
+"transcribe."
+msgstr ""
+
+#: data/ui/preferences.ui:333
+#, fuzzy
+msgid "Voice Messages"
+msgstr "Missatges no llegits"
 
 #: data/ui/preferences.ui:38
 msgid "What happens when you close the window"
@@ -731,7 +836,7 @@ msgstr "Finestra"
 msgid "Window Close Behavior"
 msgstr "Comportament en tancar la finestra"
 
-#: data/ui/preferences.ui:375 data/ui/keyboard-shortcuts.ui:90
+#: data/ui/preferences.ui:443 data/ui/keyboard-shortcuts.ui:90
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -768,7 +873,7 @@ msgid "whatsapp;chat;messaging;web;communication;"
 msgstr "whatsapp;xat;missatgeria;web;comunicació;"
 
 #. Logged here, not before the split, so CEF subprocesses stay quiet.
-#: src/main.rs:123
+#: src/main.rs:125
 msgid "Karere starting"
 msgstr "S'està iniciant Karere"
 
@@ -801,157 +906,158 @@ msgstr ""
 msgid "Copy Link Address"
 msgstr ""
 
-#: src/window.rs:306
+#: src/window.rs:354
 msgid "Account"
 msgstr "Compte"
 
-#: src/window.rs:342
+#: src/window.rs:390
 #, fuzzy
 msgid "No connection"
 msgstr "comunicació"
 
-#: src/window.rs:343
+#: src/window.rs:391
 msgid "Waiting for the network — retrying…"
 msgstr ""
 
-#: src/window.rs:426
+#: src/window.rs:474
 msgid "{active} of {count}"
 msgstr ""
 
-#: src/window.rs:707
+#: src/window.rs:755
 msgid "Waiting for QR scan…"
 msgstr "S'està esperant l'escaneig del QR…"
 
 #. Translators: tray tooltip body; {} is the number of unread chats.
-#: src/window.rs:731 src/tray.rs:86
+#: src/window.rs:779 src/tray.rs:106
 #, fuzzy
 msgid "{} unread chat"
 msgid_plural "{} unread chats"
 msgstr[0] "no llegits"
 msgstr[1] "no llegits"
 
-#: src/window.rs:753
+#: src/window.rs:801
 msgid "Notifications muted — click to unmute"
 msgstr ""
 
-#: src/window.rs:757
+#: src/window.rs:805
 #, fuzzy
 msgid "Mute notifications"
 msgstr "Notificacions"
 
-#: src/window.rs:790
+#: src/window.rs:838
 msgid "Edit account"
 msgstr "Edita el compte"
 
-#: src/window.rs:806
+#: src/window.rs:854
 msgid "Remove account"
 msgstr "Elimina el compte"
 
-#: src/window.rs:808
+#: src/window.rs:856
 msgid "Can't remove the only account"
 msgstr "No es pot eliminar l'únic compte"
 
-#: src/window.rs:896
+#: src/window.rs:944
 msgid "Maximum of 9 accounts reached"
 msgstr "S'ha arribat al màxim de 9 comptes"
 
-#: src/window.rs:922
+#: src/window.rs:970
 msgid "Label"
 msgstr "Etiqueta"
 
-#: src/window.rs:937
+#: src/window.rs:985
 msgid "Name"
 msgstr "Nom"
 
-#: src/window.rs:941
+#: src/window.rs:989
 msgid "WhatsApp ID"
 msgstr "Identificador de WhatsApp"
 
-#: src/window.rs:947
+#: src/window.rs:995
 #, fuzzy
 msgid "Position"
 msgstr "Ubicació"
 
-#: src/window.rs:949
+#: src/window.rs:997
 msgid "Move Up"
 msgstr ""
 
-#: src/window.rs:950
+#: src/window.rs:998
 msgid "Move Down"
 msgstr ""
 
-#: src/window.rs:996 src/window.rs:1056 src/window.rs:1661
+#: src/window.rs:1044 src/window.rs:1104 src/window.rs:1729
+#: src/preferences.rs:490
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: src/window.rs:997
+#: src/window.rs:1045
 msgid "Save"
 msgstr "Desa"
 
-#: src/window.rs:1005
+#: src/window.rs:1053
 msgid "Edit Account"
 msgstr "Edita el compte"
 
-#: src/window.rs:1048
+#: src/window.rs:1096
 msgid "Remove account?"
 msgstr "Voleu eliminar el compte?"
 
-#: src/window.rs:1051
+#: src/window.rs:1099
 msgid ""
 "This removes the local session for {name}. To fully unlink the device, open "
 "WhatsApp on your phone, go to Linked devices, select this device and choose "
 "Log out."
 msgstr ""
 
-#: src/window.rs:1057
+#: src/window.rs:1105
 msgid "Remove"
 msgstr "Elimina"
 
-#: src/window.rs:1368
+#: src/window.rs:1416
 msgid "DevTools available only with --debug"
 msgstr ""
 
-#: src/window.rs:1411
+#: src/window.rs:1459
 msgid "DevTools unavailable: {error}"
 msgstr ""
 
-#: src/window.rs:1663
+#: src/window.rs:1731
 #, fuzzy
 msgid "Open logs"
 msgstr "Obre"
 
-#: src/window.rs:1697
+#: src/window.rs:1765
 msgid "{name} downloaded"
 msgstr ""
 
-#: src/window.rs:1704
+#: src/window.rs:1772
 #, fuzzy
 msgid "Show in Folder"
 msgstr "Mostra la finestra"
 
-#: src/window.rs:1749
+#: src/window.rs:1817
 #, fuzzy
 msgid "Download complete"
 msgstr "Directori de baixades"
 
-#: src/window.rs:1776
+#: src/window.rs:1844
 #, fuzzy
 msgid "Download failed: {reason}"
 msgstr "Directori de baixades"
 
-#: src/window.rs:1780
+#: src/window.rs:1848
 msgid "“{name}” could not be saved."
 msgstr ""
 
-#: src/window.rs:1783
+#: src/window.rs:1851
 msgid "OK"
 msgstr ""
 
-#: src/actions.rs:198
+#: src/actions.rs:200
 msgid "Diagnostic info copied"
 msgstr ""
 
-#: src/actions.rs:539
+#: src/actions.rs:537
 #, fuzzy
 msgid ""
 "A modern, native GTK4/LibAdwaita wrapper for WhatsApp Web that provides "
@@ -961,85 +1067,174 @@ msgstr ""
 "proporciona una integració d'escriptori perfecta amb capacitats completes de "
 "registre i d'informe de fallades"
 
-#: src/actions.rs:558
+#: src/actions.rs:556
 msgid "Source"
 msgstr "Codi font"
 
-#: src/actions.rs:561
+#: src/actions.rs:559
 msgid "Special Thanks"
 msgstr "Agraïments especials"
 
-#: src/actions.rs:592
+#: src/actions.rs:590
 msgid "Karere can keep running in the background to deliver messages."
 msgstr ""
 
-#: src/actions.rs:645
+#: src/actions.rs:642
 msgid ""
 "Could not enable running on startup. Allow Karere to run in the background "
 "in your system settings."
 msgstr ""
 
-#: src/actions.rs:649
+#: src/actions.rs:646
 msgid ""
 "This desktop cannot register startup apps for Karere. Add it to your startup "
 "applications with the --background option instead."
 msgstr ""
 
-#: src/tray.rs:111
+#: src/tray.rs:131
 msgid "Hide Window"
 msgstr "Amaga la finestra"
 
-#: src/tray.rs:113
+#: src/tray.rs:133
 msgid "Show Window"
 msgstr "Mostra la finestra"
 
-#: src/tray.rs:178
+#: src/tray.rs:198
 msgid "About Karere"
 msgstr "Quant a Karere"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:102
 msgid "Restart Karere?"
 msgstr "Voleu reiniciar el Karere?"
 
-#: src/preferences.rs:106
+#: src/preferences.rs:103
 msgid "Later"
 msgstr "Més tard"
 
-#: src/preferences.rs:107
+#: src/preferences.rs:104
 msgid "Restart Now"
 msgstr "Reinicia ara"
 
-#: src/preferences.rs:291
+#: src/preferences.rs:300
 #, fuzzy
 msgid "GPU rendering takes effect after Karere restarts."
 msgstr "El canvi d'idioma s'aplicarà després de reiniciar el Karere."
 
-#: src/preferences.rs:326
+#: src/preferences.rs:335
 msgid "System Default"
 msgstr "Per defecte del sistema"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:362
 msgid "The language change takes effect after Karere restarts."
 msgstr "El canvi d'idioma s'aplicarà després de reiniciar el Karere."
 
-#: src/preferences.rs:399
+#: src/preferences.rs:408
 msgid "Select Download Folder"
 msgstr ""
 
-#: src/preferences.rs:509
+#: src/preferences.rs:485
+msgid "Delete downloaded speech models?"
+msgstr ""
+
+#: src/preferences.rs:487
+msgid ""
+"Karere will download a model again the next time you transcribe a voice "
+"message."
+msgstr ""
+
+#: src/preferences.rs:586
 msgid "Allowed"
 msgstr ""
 
-#: src/preferences.rs:510
+#: src/preferences.rs:587
 msgid "Denied"
 msgstr ""
 
-#: src/preferences.rs:511
+#: src/preferences.rs:588
 msgid "Ask"
 msgstr ""
 
-#: src/preferences.rs:521
+#: src/preferences.rs:598
 msgid "Remove this decision"
+msgstr ""
+
+#: src/voice/mod.rs:225
+msgid "Transcribe"
+msgstr ""
+
+#: src/voice/mod.rs:226
+msgid "Transcribing…"
+msgstr ""
+
+#: src/voice/mod.rs:227
+msgid "Downloading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:228
+msgid "Loading speech model…"
+msgstr ""
+
+#: src/voice/mod.rs:229
+msgid "Couldn't find this voice message. Scroll it into view and try again."
+msgstr ""
+
+#: src/voice/mod.rs:230
+msgid "View-once voice messages are not transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:231
+msgid "This is not a voice message."
+msgstr ""
+
+#: src/voice/mod.rs:232 src/voice/mod.rs:486 src/voice/mod.rs:487
+msgid "Couldn't read this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:233 src/voice/mod.rs:488
+msgid "This voice message is too large to transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:268
+msgid "Base"
+msgstr ""
+
+#: src/voice/mod.rs:269
+msgid "Small"
+msgstr ""
+
+#: src/voice/mod.rs:272
+msgid "{name}, {size} MB"
+msgstr ""
+
+#: src/voice/mod.rs:451
+msgid "Only the first 15 minutes were transcribed."
+msgstr ""
+
+#: src/voice/mod.rs:485
+msgid "Voice transcription is turned off in Preferences."
+msgstr ""
+
+#: src/voice/mod.rs:490
+msgid ""
+"Couldn't download the speech model. Check your connection and try again."
+msgstr ""
+
+#: src/voice/mod.rs:493
+msgid ""
+"The speech model file looks damaged. It will be downloaded again the next "
+"time you transcribe."
+msgstr ""
+
+#: src/voice/mod.rs:495
+msgid "Couldn't load the speech model."
+msgstr ""
+
+#: src/voice/mod.rs:496
+msgid "Couldn't transcribe this voice message."
+msgstr ""
+
+#: src/voice/mod.rs:497
+msgid "No speech recognized."
 msgstr ""
 
 #: src/notifications.rs:235
@@ -1154,15 +1349,15 @@ msgstr ""
 msgid "MIDI device access"
 msgstr ""
 
-#: src/handlers/request.rs:127
+#: src/handlers/request.rs:130
 msgid "Web view crashed — reconnecting…"
 msgstr ""
 
-#: src/handlers/request.rs:130
+#: src/handlers/request.rs:133
 msgid "Web view keeps crashing."
 msgstr ""
 
-#: src/handlers/request.rs:132
+#: src/handlers/request.rs:135
 msgid ""
 "The embedded WhatsApp view crashed repeatedly. Open the logs to investigate."
 msgstr ""

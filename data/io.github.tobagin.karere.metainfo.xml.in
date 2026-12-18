@@ -102,6 +102,23 @@
   <translation type="gettext">karere</translation>
 
   <releases>
+    <release version="4.7.0" date="2026-12-08">
+      <description translate="no">
+        <ul>
+          <li>Added support for detached WhatsApp video call windows: clicking "Open in a separate window" now hosts the call in a dedicated secondary Karere window instead of showing an "Allow pop-ups" dialog (#217).</li>
+          <li>Updated the embedded browser engine to CEF 156.0.31 / Chromium 156.0.8078.100 with upstream accelerated-frame completion fixes.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.6.5" date="2026-12-06">
+      <description translate="no">
+        <ul>
+          <li>Intercepted page-originated ServiceWorkerRegistration.showNotification calls so they route through Karere's notification portal bridge instead of being dropped inside the Flatpak sandbox (#216).</li>
+          <li>Added a 1.5-second timeout fallback when fetching notification avatars so stalled icon requests never drop a desktop banner (#216).</li>
+          <li>Prevented the fallback notification observer from overwriting the CDP bridge and fixed Notification.requestPermission proxy binding (#216).</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.6.4" date="2026-11-27">
       <description translate="no">
         <ul>

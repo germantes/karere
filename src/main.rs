@@ -24,10 +24,12 @@ mod malloc_trim;
 mod notifications;
 mod paste;
 mod permissions_store;
+mod popup_window;
 mod preferences;
 mod spellcheck;
 mod spellcheck_ui;
 mod tray;
+mod voice;
 mod web_view;
 mod window;
 
